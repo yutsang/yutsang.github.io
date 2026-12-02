@@ -1,0 +1,171 @@
+### 這一章要拿到什麼
+讀得懂一個證明的骨架，看得出每一步用了哪個假設，也能自己寫出短證明。OR 理論文章的主體就是定理和證明，這一章是之後所有證明章節的共同語言。
+
+### 命題和邏輯聯詞
+命題是一句非真即假的陳述。由命題 $P$、$Q$ 可以組出
+
+| 寫法 | 讀法 | 何時為真 |
+|---|---|---|
+| $\neg P$ | 非 $P$ | $P$ 假 |
+| $P\land Q$ | $P$ 而且 $Q$ | 兩個都真 |
+| $P\lor Q$ | $P$ 或 $Q$ | 至少一個真（可以兩個都真） |
+| $P\Rightarrow Q$ | 若 $P$ 則 $Q$ | 只有「$P$ 真而 $Q$ 假」時為假 |
+| $P\Leftrightarrow Q$ | $P$ 當且僅當 $Q$ | 兩個真假相同 |
+
+最容易卡住的是 $P\Rightarrow Q$ 在 $P$ 為假時算真。把它想成一個承諾：「如果下雨，我帶傘」。沒下雨的日子，帶不帶傘都沒有違約。所以「空集合裡每一個元素都是偶數」是真的，因為找不到違反它的元素。
+
+與 $P\Rightarrow Q$ 有關的三句話要分清楚。
+
+- **逆命題** $Q\Rightarrow P$。和原命題沒有必然關係。
+- **否命題** $\neg P\Rightarrow\neg Q$。和逆命題等價，和原命題也沒有必然關係。
+- **逆否命題** $\neg Q\Rightarrow\neg P$。和原命題**完全等價**。
+
+**例子。**「若 $x$ 是凸函數 $f$ 的局部最小點，則 $x$ 是全域最小點」為真。它的逆命題「全域最小點是局部最小點」恰好也真，但這是另一個要另外證明的事實。換一個：「若 $x^\star$ 是可微函數的局部最小點，則 $\nabla f(x^\star)=0$」為真，逆命題為假（鞍點）。
+
+**充分和必要。** 在 $P\Rightarrow Q$ 中，$P$ 是 $Q$ 的充分條件，$Q$ 是 $P$ 的必要條件。論文寫 *a necessary and sufficient condition* 就是 $\Leftrightarrow$，要兩個方向都證。
+
+### 量詞
+$\forall x$ 讀「對所有 $x$」，$\exists x$ 讀「存在 $x$」。分析和優化的定義幾乎都是幾層量詞疊起來。
+
+**順序不能換。**
+
+$$\forall x\,\exists y:\ y>x\quad\text{（真：每個數都有更大的數）}$$
+
+$$\exists y\,\forall x:\ y>x\quad\text{（假：沒有一個數比所有數大）}$$
+
+第一句的 $y$ 可以依 $x$ 而改，第二句的 $y$ 要一次選定。讀定理時看到常數 $C$、步長、樣本量，第一件事就是問「它可以依賴什麼」。*uniformly in* $x$ 的意思是常數不隨 $x$ 改。
+
+**否定的規則。** 把 $\neg$ 往裡面推，$\forall$ 和 $\exists$ 互換，最後否定內層。
+
+$$\neg\,(\forall x\,P(x))\equiv \exists x\,\neg P(x),\qquad \neg\,(\exists x\,P(x))\equiv\forall x\,\neg P(x)$$
+
+另外 $\neg(P\Rightarrow Q)\equiv P\land\neg Q$。
+
+**例子。** 數列 $a_n\to L$ 的定義是
+
+$$\forall\varepsilon>0\ \exists N\ \forall n\ge N:\ |a_n-L|<\varepsilon$$
+
+照規則否定，得到「$a_n$ 不收斂到 $L$」的意思：
+
+$$\exists\varepsilon>0\ \forall N\ \exists n\ge N:\ |a_n-L|\ge\varepsilon$$
+
+白話是：有一個固定的距離 $\varepsilon$，不管走多遠，後面總還有項落在這個距離之外。
+
+### 直接證明
+由假設出發，一步步推到結論。大部分證明的第一步是**把定義寫開**。
+
+**命題。** 任意多個凸集的交集是凸集。
+
+**證明。** 設 $C_i$（$i\in I$）都是凸集，$C=\bigcap_{i\in I}C_i$。取任意 $x,y\in C$ 和 $\lambda\in[0,1]$。對每個 $i\in I$，$x,y\in C_i$，由 $C_i$ 凸得 $\lambda x+(1-\lambda)y\in C_i$。這對所有 $i$ 成立，所以 $\lambda x+(1-\lambda)y\in C$。$\qquad\blacksquare$
+
+注意 $I$ 可以是無限甚至不可數，證明一字不改。由此得知多面體（有限個半空間的交）和半正定矩陣的集合（$\{Q: x^\top Qx\ge0\}$ 對所有 $x$ 的交）都是凸集。
+
+**命題。** 兩個凸函數之和是凸函數。
+
+**證明。** 對任意 $x,y$ 和 $\lambda\in[0,1]$，記 $z=\lambda x+(1-\lambda)y$。由 $f$、$g$ 的凸性，
+$$f(z)\le\lambda f(x)+(1-\lambda)f(y),\qquad g(z)\le\lambda g(x)+(1-\lambda)g(y)$$
+兩式相加就是 $f+g$ 的凸性不等式。$\qquad\blacksquare$
+
+### 證逆否命題
+要證 $P\Rightarrow Q$，改證 $\neg Q\Rightarrow\neg P$。當 $\neg Q$ 給你一個具體可用的東西時，這個方法較順手。
+
+**命題。** 若 $n^2$ 是偶數，則 $n$ 是偶數。
+
+**證明。** 證逆否命題。設 $n$ 是奇數，$n=2k+1$。則 $n^2=4k^2+4k+1=2(2k^2+2k)+1$，是奇數。$\qquad\blacksquare$
+
+**OR 例子。** 弱對偶說：原問題 $\max c^\top x$（$Ax\le b,\ x\ge0$）和對偶 $\min b^\top y$（$A^\top y\ge c,\ y\ge0$）的任何可行解都滿足 $c^\top x\le b^\top y$。推論「原問題無上界 $\Rightarrow$ 對偶不可行」用逆否最清楚：若對偶有一個可行的 $y$，那麼 $b^\top y$ 就是原問題的一個上界。
+
+### 反證法
+假設結論不成立，推出矛盾。
+
+**命題。** 質數有無限多個。
+
+**證明。** 假設只有有限個 $p_1,\dots,p_k$。令 $N=p_1p_2\cdots p_k+1$。$N>1$，所以有某個質因數，它只能是某個 $p_i$。但 $N$ 除以 $p_i$ 餘 $1$。矛盾。$\qquad\blacksquare$
+
+**命題。** 嚴格凸函數在凸集上最多有一個最小點。
+
+**證明。** 假設有兩個不同的最小點 $x\ne y$，最小值同為 $m$。因為集合凸，中點 $z=\tfrac12(x+y)$ 可行。嚴格凸給出 $f(z)<\tfrac12 f(x)+\tfrac12 f(y)=m$，和 $m$ 是最小值矛盾。$\qquad\blacksquare$
+
+寫反證法時，第一句要清楚寫出「假設」什麼，而且那句話要恰好是結論的否定。
+
+### 分情況
+把所有可能分成幾類，逐類證明。分類必須蓋住全部情況。
+
+**命題。** $\max(a,b)=\dfrac{a+b+|a-b|}{2}$。
+
+**證明。** 若 $a\ge b$，則 $|a-b|=a-b$，右邊等於 $a$。若 $a<b$，則 $|a-b|=b-a$，右邊等於 $b$。兩種情況右邊都等於較大者。$\qquad\blacksquare$
+
+兩類情況對稱時可以寫「不失一般性設 $a\ge b$」(*without loss of generality, WLOG*)。用這句話前要確認交換 $a$、$b$ 後問題真的一樣。
+
+### 數學歸納法
+要證 $P(n)$ 對所有 $n\ge n_0$ 成立：先證 $P(n_0)$，再證 $P(k)\Rightarrow P(k+1)$。
+
+**例子。** $1+2+\dots+n=\dfrac{n(n+1)}2$。
+
+$n=1$ 時兩邊都是 $1$。設 $n=k$ 成立，則
+$$1+\dots+k+(k+1)=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$$
+正是 $n=k+1$ 的式子。$\qquad\blacksquare$
+
+**例子（有限 Jensen 不等式）。** 若 $f$ 凸，$\lambda_i\ge0$ 且 $\sum\lambda_i=1$，則 $f\big(\sum_{i=1}^n\lambda_ix_i\big)\le\sum_{i=1}^n\lambda_if(x_i)$。
+
+**證明。** 對 $n$ 歸納。$n=1$ 顯然。設 $n-1$ 個點時成立。若 $\lambda_n=1$，其他權重都是零，顯然。否則令 $y=\sum_{i<n}\frac{\lambda_i}{1-\lambda_n}x_i$，這些係數非負且和為 $1$。由兩點的凸性
+$$f\big((1-\lambda_n)y+\lambda_nx_n\big)\le(1-\lambda_n)f(y)+\lambda_nf(x_n)$$
+再對 $f(y)$ 用歸納假設，代入即得。$\qquad\blacksquare$
+
+**強歸納法**容許假設 $P(n_0),\dots,P(k)$ 全部成立去證 $P(k+1)$。**良序原理**（非空的正整數集合一定有最小元素）和歸納法等價，常見用法是「假設有反例，取最小的反例，推出更小的反例」。
+
+演算法的正確性證明大多是歸納：找一個每次迭代後都保持成立的性質（*invariant*，不變量），證明它開始時成立、每步保持、結束時推出想要的結論。
+
+### 存在性和唯一性
+**構造式**證明直接給出那個物件。**非構造式**證明只說明它一定存在。
+
+**例子。** 存在無理數 $a$、$b$ 使 $a^b$ 是有理數。
+
+**證明。** 看 $s=\sqrt2^{\sqrt2}$。若 $s$ 是有理數，取 $a=b=\sqrt2$。若 $s$ 是無理數，取 $a=s$、$b=\sqrt2$，則 $a^b=\sqrt2^{2}=2$。$\qquad\blacksquare$
+
+這個證明沒有告訴你是哪一種情況，仍然完全正確。OR 裡的 Weierstrass 定理（最小值存在）、Brouwer 不動點定理都屬於非構造式，要另外設計演算法才找得到那個點。
+
+**唯一性**的標準做法：假設有兩個，證明它們相等。
+
+### 反例
+要推翻「對所有 $x$，$P(x)$」，只需一個反例。
+
+**猜想。** 每個元素都是正數的對稱矩陣一定半正定。**反例** $\begin{pmatrix}1&2\\2&1\end{pmatrix}$，取 $x=(1,-1)^\top$ 得 $x^\top Qx=-2<0$。
+
+好的反例越小越簡單越好。找反例時由 $2\times2$、一維、三個節點開始試。讀論文時把定理的某個假設拿掉，自己找反例，是弄懂那個假設最快的方法。
+
+### 等價命題
+*The following are equivalent* 通常用一個圈來證：(a)⇒(b)⇒(c)⇒(a)。證完圈上任意兩個都互相推得。
+
+### 怎樣想出一個證明
+1. 寫下假設和結論，把每個名詞換成定義。
+2. 由結論倒推：「要證這個，只需證甚麼？」
+3. 試小例子，一維、兩個點、$n=2$。
+4. 檢查有沒有用到全部假設。沒用到的假設多半代表哪裡錯了，或定理可以加強。
+5. 卡住時換方法：逆否、反證、歸納、構造。
+6. 想通之後重寫一次，順序由假設到結論。草稿的順序往往是反過來的。
+
+**一個完整示範。** 要證：凸函數 $f$ 在凸集 $C$ 上的局部最小點 $x^\star$ 是全域最小點。
+
+草稿：局部最小的意思是附近沒有更小的值。假如遠處有 $y$ 使 $f(y)<f(x^\star)$，凸性說線段上的值不超過兩端的加權平均，那麼靠近 $x^\star$ 的線段點也會比 $f(x^\star)$ 小。矛盾。
+
+正式寫法：
+
+> 因為 $x^\star$ 是局部最小，存在 $r>0$ 使所有 $z\in C$、$\|z-x^\star\|\le r$ 都有 $f(z)\ge f(x^\star)$。假設存在 $y\in C$ 使 $f(y)<f(x^\star)$（於是 $y\ne x^\star$）。取 $\lambda=\min\{1,\ r/\|y-x^\star\|\}$，令 $z=(1-\lambda)x^\star+\lambda y$。$C$ 凸故 $z\in C$，而 $\|z-x^\star\|=\lambda\|y-x^\star\|\le r$。由凸性
+> $$f(z)\le(1-\lambda)f(x^\star)+\lambda f(y)<f(x^\star)$$
+> 最後一步用了 $\lambda>0$。這和局部最小矛盾。$\ \blacksquare$
+
+留意正式版多交代了三件草稿略過的事：$\lambda$ 怎樣選、$z$ 為甚麼可行、嚴格不等號從哪裡來。
+
+### 常見錯誤
+- **由結論出發推出真話，就宣稱結論成立。** 推導方向反了，除非每一步都可逆。
+- **用例子代替證明。** 驗了一百個 $n$ 都對，不等於對所有 $n$。
+- **證了逆命題。**
+- **量詞次序搞反**，例如先選 $N$ 再選 $\varepsilon$。
+- **除以可能為零的量**，或對可能為負的數取平方根、兩邊乘負數不改不等號。
+- **「顯然」後面藏著主要困難。** 自己寫的時候，凡是想寫「顯然」的地方試著寫出一行理由。
+
+### 延伸閱讀
+- [Book of Proof](https://richardhammack.github.io/BookOfProof/Main.pdf)（Hammack，免費）：第 2 章邏輯、第 4 章直接證明、第 5 章逆否、第 6 章反證、第 7 章非條件命題、第 9 章反駁、第 10 章歸納法
+- [Mathematics for Computer Science](https://courses.csail.mit.edu/6.042/spring18/mcs.pdf)（MIT，免費）：第 1 章甚麼是證明、第 3 章邏輯公式、第 5 章歸納法
+- [MIT 6.042J 課程頁](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/)

@@ -1,0 +1,52 @@
+### 這一章要拿到什麼
+線上梯度下降、Hedge 的 regret 證明，以及競爭分析的兩個經典證明。先讀「線上學習與 regret」「Bandits」。
+
+### 線上凸優化
+每輪 $t$：選 $x_t\in C$，看到凸損失 $f_t$，付出 $f_t(x_t)$。
+$$R_T=\sum_{t=1}^Tf_t(x_t)-\min_{x\in C}\sum_{t=1}^Tf_t(x)$$
+對手可以任意選 $f_t$，沒有任何機率假設。
+
+**定理（OGD）。** $C$ 直徑 $\le D$，次梯度 $\|g_t\|\le G$。$x_{t+1}=\Pi_C(x_t-\eta g_t)$，$\eta=D/(G\sqrt T)$，則 $R_T\le DG\sqrt T$。
+
+**證明。** 對任意 $x\in C$，
+$$\|x_{t+1}-x\|^2\le\|x_t-x\|^2-2\eta g_t^\top(x_t-x)+\eta^2G^2$$
+凸性給 $f_t(x_t)-f_t(x)\le g_t^\top(x_t-x)$。相加、望遠鏡消去：
+$$R_T\le\frac{D^2}{2\eta}+\frac{\eta G^2T}2=DG\sqrt T\qquad\blacksquare$$
+
+和投影次梯度的收斂證明逐字相同，只是函數每步換一個。反過來，**online-to-batch**：$f_t$ 是獨立抽樣時，平均點的期望超額風險不超過 $\mathbb{E}R_T/T$。
+
+不知道 $T$ 時用 $\eta_t=D/(G\sqrt t)$，得 $\tfrac32DG\sqrt T$。強凸損失用 $\eta_t=1/(\mu t)$ 得 $O(\log T)$。
+
+### Hedge
+$n$ 個專家，損失 $\ell_{t,i}\in[0,1]$。權重 $w_{1,i}=1$，每輪按 $p_{t,i}\propto w_{t,i}$ 隨機跟一個，然後 $w_{t+1,i}=w_{t,i}e^{-\eta\ell_{t,i}}$。
+
+**定理。** 期望 regret $\le\dfrac{\ln n}\eta+\dfrac{\eta T}8$，取 $\eta=\sqrt{8\ln n/T}$ 得 $\sqrt{(T\ln n)/2}$。
+
+**證明。** 令 $W_t=\sum_iw_{t,i}$。上界：$\dfrac{W_{t+1}}{W_t}=\sum_ip_{t,i}e^{-\eta\ell_{t,i}}$。這是 $p_t$ 下的矩母函數，Hoeffding 引理給
+$$\ln\frac{W_{t+1}}{W_t}\le-\eta\,p_t^\top\ell_t+\frac{\eta^2}8$$
+下界：$W_{T+1}\ge\max_iw_{T+1,i}=e^{-\eta\min_iL_i}$，$L_i$ 是專家 $i$ 總損失，$W_1=n$。兩邊合起來：
+$$-\eta\min_iL_i-\ln n\le-\eta\sum_tp_t^\top\ell_t+\frac{\eta^2T}8$$
+整理即得。$\qquad\blacksquare$
+
+這個**勢函數**手法還能解零和賽局、近似解 LP、boosting。下界是 $\Omega(\sqrt{T\ln n})$。
+
+### Bandit 回饋
+只看到自己選的那個損失。用**重要性加權**估計 $\hat\ell_{t,i}=\ell_{t,i}\mathbf1\{I_t=i\}/p_{t,i}$（無偏），餵給 Hedge，得 EXP3，regret $O(\sqrt{Tn\ln n})$。多付的 $\sqrt n$ 是探索的代價。
+
+**下界方法**：構造兩個很難區分的環境（用 KL 散度量），任何算法在其中一個必然付出。隨機 bandit 的 minimax 下界是 $\Omega(\sqrt{nT})$。
+
+### 競爭分析
+和事先知道全部輸入的**最優離線**比較：$\text{ALG}\le c\cdot\text{OPT}+$常數。
+
+**滑雪租借。** 租每天 1，買一次 $B$，不知道滑多少天。策略：租到第 $B-1$ 天，第 $B$ 天買。
+**定理。** 競爭比 $\le2-1/B$。
+**證明。** 天數 $d<B$ 時付 $d$，最優也是 $d$。$d\ge B$ 時付 $(B-1)+B=2B-1$，最優是 $B$。$\qquad\blacksquare$
+確定性策略做不到更好；隨機化可到 $e/(e-1)\approx1.58$。
+
+**秘書問題。** 隨機次序看 $n$ 人，要即時決定。先觀察前 $n/e$ 人不選，之後第一個超過之前全部的就選，選到最好那位的機率趨向 $1/e$。
+
+**線上二部匹配。** 任意極大匹配的貪心是 $\tfrac12$-競爭；Karp–Vazirani–Vazirani 的 Ranking 算法在對抗性到達下期望 $1-1/e$，而且是最好的。網約車派單和廣告分配的理論起點。
+
+### 延伸閱讀
+- [Hazan《Online Convex Optimization》](https://arxiv.org/abs/1909.05207)
+- [Lattimore & Szepesvári《Bandit Algorithms》](https://tor-lattimore.com/downloads/book/book.pdf)

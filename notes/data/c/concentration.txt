@@ -1,0 +1,64 @@
+### 這一章要拿到什麼
+「樣本平均離真值多遠的機率有多小」。學習理論、SAA 樣本量、bandit 的信賴界、隨機算法分析的共同工具。
+
+### 由 Markov 開始
+**Markov。** $X\ge0$，$t>0$：$\mathbb{P}(X\ge t)\le\mathbb{E}X/t$。**證明**：$t\mathbf1\{X\ge t\}\le X$ 取期望。$\qquad\blacksquare$
+
+**Chebyshev。** 對 $(X-\mu)^2$ 用 Markov：$\mathbb{P}(|X-\mu|\ge t)\le\operatorname{Var}X/t^2$。
+
+**Chernoff 方法。** 對任意 $s>0$，$\mathbb{P}(X\ge t)\le e^{-st}\,\mathbb{E}e^{sX}$，再對 $s$ 取最小。獨立和的矩母函數會分解成乘積，所以得到指數衰減。
+
+### Hoeffding
+**引理。** $\mathbb{E}X=0$、$X\in[a,b]$，則 $\mathbb{E}e^{sX}\le e^{s^2(b-a)^2/8}$。
+
+**證明。** 令 $\psi(s)=\log\mathbb{E}e^{sX}$。$\psi(0)=0$，$\psi'(0)=\mathbb{E}X=0$。$\psi''(s)$ 是在傾斜分佈 $dQ\propto e^{sX}dP$ 下 $X$ 的方差。取值在 $[a,b]$ 的變量方差至多 $(b-a)^2/4$。Taylor：$\psi(s)\le\tfrac{s^2}2\cdot\tfrac{(b-a)^2}4$。$\qquad\blacksquare$
+
+**不等式。** $X_i$ 獨立，$X_i\in[a_i,b_i]$，$S=\sum(X_i-\mathbb{E}X_i)$，則
+$$\mathbb{P}(S\ge t)\le\exp\Big(-\frac{2t^2}{\sum(b_i-a_i)^2}\Big)$$
+
+**證明。** Chernoff 加引理：$\mathbb{P}(S\ge t)\le\exp(-st+s^2\sum(b_i-a_i)^2/8)$，取 $s=4t/\sum(b_i-a_i)^2$。$\qquad\blacksquare$
+
+$[0,1]$ 上 $n$ 個樣本：$\mathbb{P}(|\bar X-\mu|\ge\varepsilon)\le2e^{-2n\varepsilon^2}$。反解：要以機率 $1-\delta$ 準到 $\varepsilon$，需要
+$$n\ge\frac{\ln(2/\delta)}{2\varepsilon^2}$$
+$\varepsilon=0.01$、$\delta=0.05$ 時 $n\approx18{,}445$。精度要求提高 10 倍，樣本要 100 倍；信心提高只花對數代價。
+
+### 次高斯和次指數
+$X$ 是 **$\sigma$-次高斯**：$\mathbb{E}e^{s(X-\mu)}\le e^{s^2\sigma^2/2}$ 對所有 $s$。有界變量、高斯變量都是。獨立和的 $\sigma^2$ 相加。
+
+**次指數**只要求矩母函數在 $0$ 附近有類似界（指數分佈、高斯平方屬於此類）。尾部先是高斯型，遠處是指數型。
+
+**Bernstein。** $|X_i-\mu_i|\le b$、方差和 $v$：
+$$\mathbb{P}(S\ge t)\le\exp\Big(-\frac{t^2}{2(v+bt/3)}\Big)$$
+方差遠小於範圍平方時比 Hoeffding 好很多。稀有事件、快速率（$1/n$ 而不是 $1/\sqrt n$）的分析要用它。
+
+重尾分佈（只有有限方差）沒有指數尾界，樣本平均要換成 median-of-means 或截尾估計。
+
+### 聯合界和最大值
+**命題。** $X_1,\dots,X_N$ 各自 $\sigma$-次高斯、期望零（**不需獨立**），則 $\mathbb{E}\max_iX_i\le\sigma\sqrt{2\ln N}$。
+
+**證明。** 由 Jensen，$e^{s\,\mathbb{E}\max X_i}\le\mathbb{E}e^{s\max X_i}\le\sum_i\mathbb{E}e^{sX_i}\le Ne^{s^2\sigma^2/2}$。取對數除以 $s$，令 $s=\sqrt{2\ln N}/\sigma$。$\qquad\blacksquare$
+
+同時照顧 $N$ 樣東西只多花 $\ln N$。
+
+### 用在 SAA
+可行解集合 $X$ 有限，成本 $F(x,\xi)\in[0,1]$。對每個 $x$ 用 Hoeffding 再用聯合界：
+$$\mathbb{P}\Big(\max_{x\in X}|\hat f_N(x)-f(x)|>\varepsilon\Big)\le2|X|e^{-2N\varepsilon^2}$$
+所以 $N\ge\dfrac{\ln(2|X|/\delta)}{2\varepsilon^2}$ 時，以機率至少 $1-\delta$，SAA 解 $\hat x$ 滿足 $f(\hat x)\le\min f+2\varepsilon$（最後一步見「積分與極限交換」的三行命題）。
+
+$|X|=2^{50}$（50 個 0/1 決定）只讓 $\ln|X|$ 約 $35$，樣本量是線性依賴維度，不是指數。
+
+**連續可行域**用 **$\eta$-網**：直徑 $D$ 的 $d$ 維球可以用約 $(3D/\eta)^d$ 個點覆蓋到距離 $\eta$ 以內。若 $F$ 對 $x$ Lipschitz，就先在網上做聯合界，再用 Lipschitz 補間隙，得 $N=O\big(d\log(1/\varepsilon)/\varepsilon^2\big)$。
+
+### 用在 UCB
+$K$ 臂 bandit，報酬在 $[0,1]$。臂 $i$ 拉了 $n_i$ 次，指標 $\hat\mu_i+\sqrt{\dfrac{2\ln t}{n_i}}$。固定 $n_i$ 時由 Hoeffding，真值超出 $\hat\mu_i$ 上下這個寬度的機率至多 $2t^{-4}$（嚴格證明還要對 $n_i$ 的所有可能值做聯合界）。在「區間都正確」的事件上，次優臂 $i$ 被選中要求 $2\sqrt{2\ln t/n_i}\ge\Delta_i$（$\Delta_i$ 是和最優臂的差距），即 $n_i\le8\ln t/\Delta_i^2$。所以 regret 是 $O\big(\sum_i\ln T/\Delta_i\big)$。
+
+### McDiarmid
+$X_i$ 獨立，$f$ 改動第 $i$ 個輸入最多變 $c_i$，則 $\mathbb{P}(f-\mathbb{E}f\ge t)\le\exp(-2t^2/\sum c_i^2)$。它是對 Doob 鞅用 Azuma 的結果，可以處理最大值、經驗風險上確界、隨機圖的色數等非線性量。
+
+### 常見誤解
+- CLT 是漸近近似，尾部很遠處可以差很多倍；Hoeffding 是每個 $n$ 都成立的界，但可能保守。
+- 聯合界要在**看數據之前**固定好集合。看完數據才挑的假設要算進整個候選集合。
+
+### 延伸閱讀
+- [Vershynin《High-Dimensional Probability》第二版草稿](https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-2.pdf)（免費）：第 2 章（2.2 Hoeffding、2.6 次高斯、2.9 Bernstein）、4.2 網和覆蓋
+- [Mathematics for Computer Science](https://courses.csail.mit.edu/6.042/spring18/mcs.pdf)：第 20 章偏離均值

@@ -1,0 +1,47 @@
+### 這一章要拿到什麼
+把「如果…就…」「二選一」「最多 k 個」這類條件寫成線性限制，會比較同一問題的兩種寫法。建模是 OR 的基本功，也常是應用論文的主要貢獻之一。
+
+### 邏輯條件
+$\delta,\delta_i\in\{0,1\}$。
+
+| 條件 | 寫法 |
+|---|---|
+| 甲或乙至少一個 | $\delta_1+\delta_2\ge1$ |
+| 選甲就要選乙 | $\delta_1\le\delta_2$ |
+| 恰好選 $k$ 個 | $\sum\delta_i=k$ |
+| $\delta=\delta_1\delta_2$ | $\delta\le\delta_1,\ \delta\le\delta_2,\ \delta\ge\delta_1+\delta_2-1$ |
+| $\delta=1\Rightarrow a^\top x\le b$ | $a^\top x\le b+M(1-\delta)$ |
+| 二選一 $a^\top x\le b$ 或 $d^\top x\le e$ | 各加一條上式，$\delta_1+\delta_2\ge1$ |
+
+$M$ 是 $a^\top x-b$ 在可行域上的最大值，要由變數界算出來。很多求解器有 **indicator constraint**，可以不手寫 $M$。
+
+### 常見非線性
+- **固定成本**：$x\le Uy$，目標加 $Ky$。
+- **半連續**（要麼不做，要做至少 $L$）：$Ly\le x\le Uy$。
+- **絕對值** $\min|e|$：$\min t$，$-t\le e\le t$。
+- **min-max**：$\min\max_if_i$ 寫成 $\min t$，$f_i\le t$。
+- **0/1 乘連續** $z=\delta x$，$0\le x\le U$：$z\le U\delta$、$z\le x$、$z\ge x-U(1-\delta)$、$z\ge0$。
+- **分式目標** $\dfrac{c^\top x+c_0}{d^\top x+d_0}$（分母正）：Charnes–Cooper 變換 $y=tx$、$t=1/(d^\top x+d_0)$，變成 LP。
+
+絕對值和 min-max 的技巧只在方向正確時有效。**最大化** $|e|$ 不是凸問題，需要二元變數。
+
+### 兩個比較寫法的例子
+**排程的不重疊**（工作 $i,j$ 同一機器）
+- *Disjunctive*：開始時間 $s$，$s_j\ge s_i+p_i-M(1-z_{ij})$ 和反向。變數少，LP 鬆弛弱。
+- *Time-indexed*：$x_{jt}=1$ 表示 $j$ 在 $t$ 開始。鬆弛強很多，變數隨時間刻度膨脹。
+
+**TSP 的子迴路消除**
+- *MTZ*：加次序變數 $u_i$，對出發點以外的 $i\ne j$ 要求 $u_i-u_j+n\,x_{ij}\le n-1$。限制 $O(n^2)$ 條，鬆弛弱。
+- *DFJ*（子集合割）：限制指數多，用分離逐步加，鬆弛強得多。實務最佳求解用這個。
+
+### 檢查清單
+1. 每個符號有定義和單位。
+2. 用最小的手算實例驗算一次最優解合理。
+3. 刪掉一條限制看解怎樣變，確認每條都在做事。
+4. 檢查係數量級（$10^{-6}$ 到 $10^6$ 混用有數值麻煩）。
+5. 不可行時用 IIS（最小不可行子系統）找衝突。
+6. 對稱的決策加破除限制。
+
+### 延伸閱讀
+- [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)：4.1 至 4.3（等價改寫）
+- [MIT 15.053](https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/)

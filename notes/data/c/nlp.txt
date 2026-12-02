@@ -1,0 +1,76 @@
+### 這一章要拿到什麼
+非線性優化求解器在做甚麼：線搜尋、擬牛頓、信賴域、罰函數、增廣 Lagrangian、ADMM。以及 KKT 甚麼時候可以不成立。
+
+### 下降法的框架
+$x_{k+1}=x_k+\alpha_kd_k$，$d_k$ 是下降方向（$\nabla f^\top d<0$）。
+
+**Armijo 條件**（充分下降）：$f(x+\alpha d)\le f(x)+c_1\alpha\nabla f(x)^\top d$，$c_1$ 常取 $10^{-4}$。回溯法由 $\alpha=1$ 開始減半直到滿足。
+
+**Wolfe 曲率條件**：$\nabla f(x+\alpha d)^\top d\ge c_2\nabla f(x)^\top d$，$c_1<c_2<1$，防止步長太短。
+
+| 方向 | $d_k$ | 每步成本 | 收斂 |
+|---|---|---|---|
+| 最速下降 | $-\nabla f$ | 低 | 線性，受條件數拖慢 |
+| Newton | $-(\nabla^2f)^{-1}\nabla f$ | 高 | 局部二次 |
+| 擬牛頓 | $-H_k\nabla f$ | 中 | 超線性 |
+| 共軛梯度 | 和前一方向組合 | 低 | 二次函數上最多 $n$ 步 |
+
+**BFGS** 用梯度差累積曲率資訊。令 $s=x_{k+1}-x_k$、$y=\nabla f_{k+1}-\nabla f_k$、$\rho=1/(y^\top s)$，
+$$H_{k+1}=(I-\rho sy^\top)H_k(I-\rho ys^\top)+\rho ss^\top$$
+它滿足 secant 條件 $H_{k+1}y=s$；$y^\top s>0$（Wolfe 條件保證）時保持正定。**L-BFGS** 只存最近 $m$ 對 $(s,y)$，記憶體 $O(mn)$，是大型光滑問題的預設選擇。
+
+**信賴域**換個次序：先定半徑 $\Delta$，解 $\min_{\|d\|\le\Delta}g^\top d+\tfrac12d^\top Bd$，比較實際下降和模型預測下降的比值，好就放大 $\Delta$，差就縮小。Hessian 不定時比線搜尋穩。
+
+### KKT 和限制規範
+$$\min f(x)\quad\text{s.t.}\ g_i(x)\le0,\ h_j(x)=0$$
+KKT：$\nabla f+\sum\lambda_i\nabla g_i+\sum\nu_j\nabla h_j=0$；$g\le0$、$h=0$；$\lambda\ge0$；$\lambda_ig_i=0$。
+
+局部最小點滿足 KKT **要有條件**。
+
+**反例。** $\min x$ s.t. $x^2\le0$。唯一可行點 $x=0$ 當然最優，但 $1+\lambda\cdot2x=1\ne0$，沒有任何乘子。
+
+常見限制規範（在候選點 $x^\star$）：
+
+- **LICQ**：active 限制的梯度線性獨立。乘子唯一。
+- **MFCQ**：等式梯度獨立，而且有方向 $d$ 使 $\nabla h^\top d=0$、active 的 $\nabla g_i^\top d<0$。乘子集有界。
+- **Slater**（凸問題）：有嚴格可行點。
+- 限制全部是仿射的：不需要額外條件。
+
+凸問題加上 KKT 是充分條件，不需要限制規範。非凸問題 KKT 只是必要條件，要看二階條件：在**臨界錐**（不讓目標一階改變的可行方向）上，Lagrangian 的 Hessian 半正定是必要、正定是充分。
+
+雙層規劃把下層換成 KKT 時，互補條件使 MFCQ 在每個可行點都失敗。這類問題（MPEC）需要特別的方法。
+
+### 乘子的意義
+$v(u)=\min\{f(x):g(x)\le u\}$。在正則條件下 $\nabla v(0)=-\lambda^\star$。乘子是限制放寬一單位帶來的目標改善率，和 LP 的影子價格一致。
+
+### 罰函數和增廣 Lagrangian
+**二次罰函數**：$\min f(x)+\tfrac\rho2\|h(x)\|^2$。$\rho\to\infty$ 才能滿足限制，子問題的條件數同時變壞。
+
+**$\ell_1$ 精確罰**：$f+\rho\sum|h_j|$，$\rho$ 大於最大乘子絕對值時，原問題的嚴格局部解就是罰問題的局部解，代價是不可微。
+
+**增廣 Lagrangian**：
+$$L_\rho(x,\nu)=f(x)+\nu^\top h(x)+\tfrac\rho2\|h(x)\|^2$$
+交替做 $x_{k+1}\approx\arg\min_xL_\rho(x,\nu_k)$ 和 $\nu_{k+1}=\nu_k+\rho\,h(x_{k+1})$。因為乘子在學習，$\rho$ 不必趨向無限大。
+
+### ADMM
+問題 $\min f(x)+g(z)$ s.t. $Ax+Bz=c$。用縮放乘子 $u$：
+$$x_{k+1}=\arg\min_x f(x)+\tfrac\rho2\|Ax+Bz_k-c+u_k\|^2$$
+$$z_{k+1}=\arg\min_z g(z)+\tfrac\rho2\|Ax_{k+1}+Bz-c+u_k\|^2$$
+$$u_{k+1}=u_k+Ax_{k+1}+Bz_{k+1}-c$$
+
+**Lasso 例子** $\min\tfrac12\|Dx-d\|^2+\lambda\|z\|_1$ s.t. $x-z=0$：
+$$x\leftarrow(D^\top D+\rho I)^{-1}\big(D^\top d+\rho(z-u)\big),\quad z\leftarrow S_{\lambda/\rho}(x+u),\quad u\leftarrow u+x-z$$
+$S_\tau(v)=\operatorname{sign}(v)\max(|v|-\tau,0)$ 是軟閾值。矩陣只需分解一次。
+
+ADMM 適合可分解的大問題（多情景隨機規劃的 progressive hedging 是近親），得到中等精度很快，高精度較慢。兩塊以上直接推廣一般不保證收斂。
+
+### SQP 和內點
+**SQP**：每步解一個二次規劃子問題（目標用 Lagrangian 的二次模型，限制線性化）。熱啟動好，適合最優控制。**內點法**（IPOPT）把不等式放進障礙，適合大型稀疏問題。兩者都只保證找到**局部**解（或 KKT 點）。
+
+### 常見誤解
+- 求解器說 *locally optimal*，非凸問題下可能離全域最優很遠。換起始點再跑。
+- 用有限差分梯度加 BFGS，雜訊大時會失敗。有模擬雜訊要用隨機逼近或無導數方法。
+
+### 延伸閱讀
+- [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)：第 9、10 章，5.5 最優條件
+- [Boyd 等《ADMM》專著](https://web.stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf)（免費）：第 2、3 章

@@ -1,0 +1,117 @@
+### 這一章要拿到什麼
+投影定理、分離超平面、Farkas 引理、次梯度、共軛函數和強對偶的完整推理鏈。優化理論文章裡的對偶、最優條件、重寫技巧，根源都在這幾個定理。建議先讀「凸性與最優條件」和「開集、緊緻與連續函數」。
+
+### 凸集和保凸運算
+$C$ 是**凸集**：$x,y\in C$、$\lambda\in[0,1]$ 時 $\lambda x+(1-\lambda)y\in C$。**錐**：$x\in C$、$t\ge0$ 時 $tx\in C$。
+
+保凸的運算有任意交、仿射映射的像和原像、直積、Minkowski 和 $C+D$。聯集一般不保凸。
+
+$S$ 的**凸包** $\operatorname{conv}S$ 是包含 $S$ 的最小凸集，等於所有有限凸組合。
+
+### 投影定理
+**定理。** $C\subseteq\mathbb{R}^n$ 非空閉凸，$b$ 任意。(i) $C$ 中有唯一的點 $p$ 離 $b$ 最近。(ii) $p\in C$ 是它當且僅當
+$$(b-p)^\top(z-p)\le0\quad\forall z\in C$$
+
+**證明。** 存在：$\|z-b\|^2$ 在閉集 $C$ 上連續且 coercive。唯一：它嚴格凸。
+(ii) 必要性。取 $z\in C$，$t\in(0,1]$ 時 $p+t(z-p)\in C$，所以
+$$\|b-p\|^2\le\|b-p-t(z-p)\|^2=\|b-p\|^2-2t(b-p)^\top(z-p)+t^2\|z-p\|^2$$
+消去、除以 $t$，令 $t\downarrow0$。
+充分性。$\|b-z\|^2=\|b-p\|^2-2(b-p)^\top(z-p)+\|z-p\|^2\ge\|b-p\|^2$。$\qquad\blacksquare$
+
+幾何：由 $p$ 指向 $b$ 的向量和指向 $C$ 中任何點的向量成鈍角。投影還是**非擴張**的，$\|\Pi_C(a)-\Pi_C(b)\|\le\|a-b\|$（把兩個變分不等式相加再用 Cauchy–Schwarz）。投影梯度法的分析靠這一點。
+
+### 分離超平面
+**定理（點和閉凸集）。** $C$ 非空閉凸，$b\notin C$。存在 $a\ne0$ 和 $\beta$ 使
+$$a^\top z\le\beta<a^\top b\quad\forall z\in C$$
+
+**證明。** 令 $p=\Pi_C(b)$，$a=b-p\ne0$。由投影不等式 $a^\top z\le a^\top p$，取 $\beta=a^\top p$。而 $a^\top b-a^\top p=\|a\|^2>0$。$\qquad\blacksquare$
+
+**支撐超平面。** $\bar x$ 在凸集 $C$ 的邊界上，則存在 $a\ne0$ 使 $a^\top z\le a^\top\bar x$ 對所有 $z\in C$。**證明**：取閉包外的點 $b_k\to\bar x$（凸集的邊界點有這樣的點列），分離得單位法向量 $a_k$；單位球緊緻，抽收斂子列取極限。$\qquad\blacksquare$
+
+推論：閉凸集等於包含它的所有閉半空間的交。**兩個不相交的凸集**也可以分離（對 $C-D$ 和原點用上面的結果），要嚴格分離需要其中一個緊緻、另一個閉。
+
+### Farkas 引理
+**定理。** $A\in\mathbb{R}^{m\times n}$。下面恰好一個成立：
+
+- (I) 存在 $x\ge0$ 使 $Ax=b$；
+- (II) 存在 $y$ 使 $A^\top y\le0$ 而 $b^\top y>0$。
+
+**證明。** 兩者不能同時成立：否則 $0<b^\top y=x^\top A^\top y\le0$。
+假設 (I) 不成立，即 $b\notin K=\{Ax:x\ge0\}$。$K$ 是凸錐。它也是閉的：由錐版本的 Carathéodory 定理，$K$ 是有限個「由線性獨立欄生成的錐」的聯，每個這種錐是閉集 $\{x\ge0\}$ 在單射線性映射下的像，仍然閉。分離 $b$ 和 $K$：$y^\top z\le\beta<y^\top b$。$0\in K$ 故 $\beta\ge0$，於是 $y^\top b>0$。對任意 $t\ge0$，$tA_j\in K$ 故 $t\,y^\top A_j\le\beta$，令 $t$ 大得 $y^\top A_j\le0$。$\qquad\blacksquare$
+
+幾何：$b$ 要麼在各欄生成的錐裡，要麼有一個超平面把 $b$ 和錐分開。金融裡的無套利定理、LP 強對偶、KKT 乘子存在都是它的變形。閉性那一步不能省，一般凸錐的線性像不一定閉，這正是錐優化可能有對偶間隙的原因。
+
+### 凸函數的刻劃
+$f:C\to\mathbb{R}$ 凸當且僅當 **epigraph** $\{(x,t):x\in C,\ t\ge f(x)\}$ 是凸集。
+
+**一階條件。** 可微的 $f$（定義域開凸）凸當且僅當
+$$f(y)\ge f(x)+\nabla f(x)^\top(y-x)\quad\forall x,y$$
+
+**證明。** (⇒) 由凸性 $f(x+t(y-x))\le f(x)+t(f(y)-f(x))$，移項除以 $t$，令 $t\downarrow0$。(⇐) 令 $z=\lambda x+(1-\lambda)y$，在 $z$ 用不等式兩次（到 $x$ 和到 $y$），按 $\lambda$、$1-\lambda$ 加權相加，梯度項抵消。$\qquad\blacksquare$
+
+**二階條件。** $f\in C^2$ 時凸當且僅當 $\nabla^2f\succeq0$（由 Taylor 餘項和一階條件）。
+
+凸函數在定義域內部自動連續，而且局部 Lipschitz。邊界上可以跳。
+
+**保凸運算**：非負加權和、仿射複合 $f(Ax+b)$、任意多個凸函數的逐點上確界、部分最小化 $\inf_yg(x,y)$（$g$ 對 $(x,y)$ 聯合凸）、透視函數 $t\,f(x/t)$。「上確界保凸」解釋了為甚麼穩健優化的最壞情況成本是凸的，也解釋了為甚麼對偶函數是凹的。
+
+### 次梯度
+$g$ 是 $f$ 在 $x$ 的**次梯度**：$f(y)\ge f(x)+g^\top(y-x)$ 對所有 $y$。全體叫次微分 $\partial f(x)$，是閉凸集。
+
+**存在性。** 凸函數在定義域內部的點有次梯度。**證明**：$(x,f(x))$ 是 epigraph 的邊界點，用支撐超平面得 $(a,\alpha)\ne0$ 使 $a^\top(y-x)+\alpha(t-f(x))\le0$ 對所有 $t\ge f(y)$。令 $t$ 大知 $\alpha\le0$。$\alpha=0$ 的話 $a^\top(y-x)\le0$ 對 $x$ 附近所有 $y$，迫使 $a=0$，矛盾。故 $\alpha<0$，$g=a/(-\alpha)$。$\qquad\blacksquare$
+
+**例子。**
+- $f(x)=|x|$：$\partial f(0)=[-1,1]$。
+- $f=\max_if_i$（各 $f_i$ 可微凸）：$\partial f(x)=\operatorname{conv}\{\nabla f_i(x):f_i(x)=f(x)\}$。
+- 指示函數 $\delta_C$：次微分是**法錐** $N_C(x)=\{g:g^\top(y-x)\le0\ \forall y\in C\}$。
+- $f(b)=\min\{c^\top x:Ax=b,x\ge0\}$ 對 $b$ 凸，任何最優對偶解都是次梯度。Benders 割就是這個不等式。
+
+**最優條件。** $x^\star$ 最小化凸函數 $f$ 當且僅當 $0\in\partial f(x^\star)$（定義直接給出）。有限制時，$f$ 可微、$C$ 凸：
+$$\nabla f(x^\star)^\top(y-x^\star)\ge0\ \forall y\in C\iff-\nabla f(x^\star)\in N_C(x^\star)$$
+
+和的次微分 $\partial(f+g)=\partial f+\partial g$ 需要限制規範，例如兩個定義域的相對內部相交。
+
+### 共軛函數
+$$f^\star(y)=\sup_x\{y^\top x-f(x)\}$$
+它是仿射函數的上確界，**無論 $f$ 凸不凸都是凸的**。意義：斜率為 $y$ 的支撐線在縱軸上的截距（取負號）。
+
+**Fenchel–Young。** $f(x)+f^\star(y)\ge x^\top y$，等號當且僅當 $y\in\partial f(x)$。由定義立得。
+
+**雙共軛定理。** $f$ 是 proper、閉、凸時 $f^{\star\star}=f$。一般的 $f$，$f^{\star\star}$ 是它的閉凸包絡，即最好的凸下界。整數規劃和非凸優化的鬆弛強度可以用它描述。
+
+| $f(x)$ | $f^\star(y)$ |
+|---|---|
+| $\tfrac12x^\top Qx$（$Q\succ0$） | $\tfrac12y^\top Q^{-1}y$ |
+| $\|x\|$（任意範數） | $0$ 若 $\|y\|_*\le1$，否則 $\infty$ |
+| $\delta_C(x)$ | 支撐函數 $\sup_{x\in C}y^\top x$ |
+| $e^x$ | $y\log y-y$（$y\ge0$） |
+| $\sum x_i\log x_i$（單純形上） | $\log\sum e^{y_i}$ |
+
+**強凸和光滑互為對偶**：$f$ 是 $\mu$-強凸的閉函數當且僅當 $f^\star$ 可微且梯度 $1/\mu$-Lipschitz。決策導向學習的 Fenchel–Young 損失和 mirror descent 都建在這對關係上。
+
+### 強對偶和 Slater 條件
+問題 $p^\star=\min f(x)$ 受 $g_i(x)\le0$（$f,g_i$ 凸）。對偶函數 $q(\lambda)=\inf_x\{f(x)+\lambda^\top g(x)\}$，$d^\star=\sup_{\lambda\ge0}q(\lambda)$。弱對偶 $d^\star\le p^\star$ 恆成立。
+
+**定理（Slater）。** 若有 $\bar x$ 使所有 $g_i(\bar x)<0$，且 $p^\star$ 有限，則 $d^\star=p^\star$ 而且對偶最優值取得到。
+
+**證明。** 令 $\mathcal A=\{(u,t):\exists x,\ g(x)\le u,\ f(x)\le t\}$，由凸性 $\mathcal A$ 是凸集。點 $(0,p^\star)$ 不在 $\mathcal A$ 的內部（否則可以得到更小的目標值），分離得 $(\lambda,\mu)\ne0$ 使
+$$\lambda^\top u+\mu t\ge\mu p^\star\quad\forall(u,t)\in\mathcal A$$
+$u$、$t$ 可以任意加大，所以 $\lambda\ge0$、$\mu\ge0$。若 $\mu=0$，代入 $\bar x$ 得 $\lambda^\top g(\bar x)\ge0$，但 $g(\bar x)<0$、$\lambda\ge0$、$\lambda\ne0$ 使左邊嚴格為負，矛盾。故 $\mu>0$，除以 $\mu$：對所有 $x$，$f(x)+(\lambda/\mu)^\top g(x)\ge p^\star$，即 $q(\lambda/\mu)\ge p^\star$。$\qquad\blacksquare$
+
+Slater 的角色就是排除「垂直的分離超平面」。**反例**：$\min x$ 受 $x^2\le0$。可行域只有 $0$，$p^\star=0$。$q(\lambda)=-1/(4\lambda)$（$\lambda>0$），上確界是 $0$ 但取不到，沒有乘子滿足 KKT。
+
+仿射限制不需要嚴格不等式，只要可行。
+
+### Minimax
+**Sion。** $X$ 緊緻凸、$Y$ 凸，$F(\cdot,y)$ 凸下半連續、$F(x,\cdot)$ 凹上半連續，則
+$$\min_{x\in X}\sup_{y\in Y}F(x,y)=\sup_{y\in Y}\min_{x\in X}F(x,y)$$
+有限零和賽局的 von Neumann 定理是特例。DRO 把 $\sup_P\mathbb{E}_P$ 和 $\min_x$ 交換時引用的就是它。
+
+### 常見誤解
+- 凸優化問題不一定有解（$\min e^{-x}$），也不一定有強對偶。
+- 擬凸（水平集凸）不等於凸。它的局部最小不一定是全域最小。
+- 凸函數的和凸，**差**和**積**一般不凸。
+
+### 延伸閱讀
+- [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)：第 2 章（2.5 分離和支撐超平面）、第 3 章（3.3 共軛函數）、第 5 章（5.3 幾何解釋和 Slater、5.8 擇一定理）
+- [Stanford EE364b](https://web.stanford.edu/class/ee364b/)：次梯度和次梯度法的講義

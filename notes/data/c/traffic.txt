@@ -1,0 +1,42 @@
+### 這一章要拿到什麼
+分清使用者均衡和系統最優，認得 Beckmann 模型。交通網絡研究的基礎。
+
+### Wardrop 兩原則
+- **使用者均衡（UE）**：每個起訖對，有人用的路線行車時間相等，且不大於沒人用的路線。
+- **系統最優（SO）**：總行車時間最小。
+
+### 路段時間函數
+常用 BPR 形式：
+
+$$t_a(x_a)=t_a^0\Big(1+0.15\big(x_a/c_a\big)^4\Big)$$
+
+流量接近容量時時間急升。
+
+### Beckmann 轉化
+均衡可以由一個凸優化問題求得：
+
+$$\min\sum_a\int_0^{x_a}t_a(w)\,dw$$
+
+限制是流量守恆。它的最優條件剛好就是 UE。常用 **Frank–Wolfe** 解：每步對現行時間做最短路全分配，再沿方向做線搜尋。
+
+### 逐步看一個例子（Pigou）
+總流量 1，兩條路。第一條固定時間 1；第二條時間等於流量比例 $x$。
+
+- UE：走第二條永遠不比第一條差，全部走第二條，每人時間 1。
+- SO：各走一半，總時間 $0.5\times1+0.5\times0.5=0.75$。
+
+比值 $4/3$。路段時間是線性（仿射）時，這就是最壞的 price of anarchy。
+
+**Braess 悖論**：加一條新路，均衡下所有人的時間反而變長。
+
+### 道路收費
+收「邊際外部成本」$x_a\,t_a'(x_a)$，均衡就變成系統最優。
+
+### 動態交通分配
+流量隨時間變化，要描述排隊怎樣形成和傳播，數學上難得多。
+
+### 讀論文時會看到
+*traffic assignment*、*origin–destination (OD) demand*、*congestion pricing*、*bilevel network design*、*dynamic user equilibrium*。
+
+### 延伸閱讀
+- [Boyles《Transportation Network Analysis》](https://sboyles.github.io/book.pdf)：第 4 至 6 章（靜態分配和算法），第 11 章（動態均衡）

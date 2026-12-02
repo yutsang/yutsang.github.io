@@ -1,0 +1,95 @@
+### 這一章要拿到什麼
+看得懂 $(\Omega,\mathcal F,\mathbb{P})$、「幾乎必然」、「依機率收斂」，會用 Borel–Cantelli 和控制收斂定理。隨機規劃、排隊、線上學習的理論文章預設讀者有這些。
+
+### 為甚麼需要測度
+想在 $[0,1]$ 上均勻抽一個數：每個單點機率為 $0$，區間機率是長度。能不能給**每個**子集一個「長度」，保持平移不變和可數可加？不能（Vitali 的反例，用到選擇公理）。解決辦法是只給一類夠好的集合指定機率。
+
+### σ-代數和機率空間
+$\mathcal F$ 是 $\Omega$ 的子集族，稱 **$\sigma$-代數**：含 $\Omega$；對補集封閉；對**可數**聯封閉。**Borel $\sigma$-代數**是由開集生成的最小 $\sigma$-代數。
+
+**機率測度** $\mathbb{P}:\mathcal F\to[0,1]$：$\mathbb{P}(\Omega)=1$，互不相交的可數個事件 $\mathbb{P}(\bigcup A_i)=\sum\mathbb{P}(A_i)$。
+
+**連續性。** $A_1\subseteq A_2\subseteq\cdots$，則 $\mathbb{P}(\bigcup A_n)=\lim\mathbb{P}(A_n)$。
+
+**證明。** 令 $B_1=A_1$、$B_n=A_n\setminus A_{n-1}$，$B_n$ 互不相交，$\bigcup_{k\le n}B_k=A_n$。由可數可加性 $\mathbb{P}(\bigcup A_n)=\sum_k\mathbb{P}(B_k)=\lim_n\mathbb{P}(A_n)$。$\qquad\blacksquare$
+遞減事件列的版本取補集可得。聯合界 $\mathbb{P}(\bigcup A_n)\le\sum\mathbb{P}(A_n)$ 也由此推出。
+
+$\sigma$-代數還有一個重要解讀：**資訊**。$\mathcal F_t$ 是到時間 $t$ 為止可以判斷真假的事件。政策「不能偷看未來」就是要求 $t$ 時的決定是 $\mathcal F_t$-可測的（*non-anticipativity*）。
+
+### 隨機變量和期望
+**隨機變量** $X:\Omega\to\mathbb{R}$ 是**可測**函數：每個 Borel 集 $B$ 的原像 $\{X\in B\}\in\mathcal F$。分佈函數 $F(x)=\mathbb{P}(X\le x)$ 遞增、右連續。
+
+期望分三步定義（Lebesgue 積分）。
+
+1. **簡單函數** $X=\sum a_i\mathbf1_{A_i}$：$\mathbb{E}X=\sum a_i\mathbb{P}(A_i)$。
+2. **非負** $X$：$\mathbb{E}X=\sup\{\mathbb{E}Y:Y\text{ 簡單},\,0\le Y\le X\}$。
+3. **一般** $X=X^+-X^-$：兩者期望都有限時（$\mathbb{E}|X|<\infty$，稱可積）相減。
+
+和 Riemann 積分的差別：Riemann 切定義域，Lebesgue 切值域。離散、連續、混合分佈用同一個定義。
+
+### 三個收斂定理
+**單調收斂（MCT）。** $0\le X_n\uparrow X$，則 $\mathbb{E}X_n\uparrow\mathbb{E}X$。這是由定義和測度連續性證出來的基本事實。
+
+**Fatou 引理。** $X_n\ge0$，則 $\mathbb{E}\liminf X_n\le\liminf\mathbb{E}X_n$。
+
+**證明。** $Y_n=\inf_{k\ge n}X_k$ 遞增到 $\liminf X_n$，且 $Y_n\le X_n$。MCT 給 $\mathbb{E}\liminf X_n=\lim\mathbb{E}Y_n\le\liminf\mathbb{E}X_n$。$\qquad\blacksquare$
+
+**控制收斂（DCT）。** $X_n\to X$ 幾乎必然，$|X_n|\le Y$，$\mathbb{E}Y<\infty$，則 $\mathbb{E}|X_n-X|\to0$，特別地 $\mathbb{E}X_n\to\mathbb{E}X$。
+
+**證明。** $Z_n=2Y-|X_n-X|\ge0$ 且 $Z_n\to2Y$。Fatou 給 $\mathbb{E}\,2Y\le\liminf\mathbb{E}Z_n=\mathbb{E}\,2Y-\limsup\mathbb{E}|X_n-X|$。因 $\mathbb{E}Y$ 有限，可以消去，得 $\limsup\mathbb{E}|X_n-X|\le0$。$\qquad\blacksquare$
+
+### 四種收斂
+| 名稱 | 記法 | 定義 |
+|---|---|---|
+| 幾乎必然 | $X_n\xrightarrow{a.s.}X$ | $\mathbb{P}(\lim X_n=X)=1$ |
+| 依機率 | $\xrightarrow{p}$ | 每個 $\varepsilon>0$，$\mathbb{P}(\lvert X_n-X\rvert>\varepsilon)\to0$ |
+| $L^p$ | $\xrightarrow{L^p}$ | $\mathbb{E}\lvert X_n-X\rvert^p\to0$ |
+| 依分佈 | $\xrightarrow{d}$ | $F_n(x)\to F(x)$（$F$ 的每個連續點） |
+
+蘊含關係：a.s. ⇒ 依機率 ⇒ 依分佈；$L^p$ ⇒ 依機率。反向一般不成立。
+
+- **打字機數列**（依機率而非 a.s.）：在 $[0,1]$ 上均勻抽 $\omega$，依次令 $X_n$ 為區間 $[0,1],[0,\tfrac12],[\tfrac12,1],[0,\tfrac14],\dots$ 的指示函數。$\mathbb{P}(X_n=1)\to0$，但每個 $\omega$ 都有無限多個 $X_n=1$。
+- **尖峰**（a.s. 而非 $L^1$）：$X_n=n\mathbf1_{(0,1/n)}$。
+- 依分佈收斂只管分佈，$X_n$ 之間可以毫無關係。
+
+依機率收斂一定有 a.s. 收斂的子列。
+
+### Borel–Cantelli
+記 $\{A_n\text{ i.o.}\}=\bigcap_N\bigcup_{n\ge N}A_n$（無限多個發生）。
+
+**第一引理。** $\sum\mathbb{P}(A_n)<\infty$，則 $\mathbb{P}(A_n\text{ i.o.})=0$。
+**證明。** $\mathbb{P}(\bigcup_{n\ge N}A_n)\le\sum_{n\ge N}\mathbb{P}(A_n)\to0$。$\qquad\blacksquare$
+
+**第二引理。** $A_n$ **獨立**且 $\sum\mathbb{P}(A_n)=\infty$，則 $\mathbb{P}(A_n\text{ i.o.})=1$。
+**證明。** $\mathbb{P}(\bigcap_{n=N}^MA_n^c)=\prod(1-\mathbb{P}(A_n))\le\exp\big(-\sum_N^M\mathbb{P}(A_n)\big)\to0$。故對每個 $N$，$\bigcup_{n\ge N}A_n$ 機率 $1$；可數個機率 $1$ 事件的交仍機率 $1$。$\qquad\blacksquare$
+
+證 a.s. 收斂的標準套路：對每個 $\varepsilon$ 證 $\sum\mathbb{P}(|X_n-X|>\varepsilon)<\infty$。
+
+### 大數法則
+**弱大數。** $X_i$ 獨立同分佈、方差 $\sigma^2$ 有限，則 $\bar X_n\xrightarrow{p}\mu$。**證明**：Chebyshev 給 $\mathbb{P}(|\bar X_n-\mu|>\varepsilon)\le\sigma^2/(n\varepsilon^2)$。$\qquad\blacksquare$
+
+**強大數（四階矩版）。** 若再有 $\mathbb{E}X_1^4<\infty$，則 $\bar X_n\to\mu$ a.s.
+**證明。** 不妨設 $\mu=0$。展開 $\mathbb{E}(\sum X_i)^4$，含單獨一次方的項期望為零，剩下 $n$ 個四次方項和 $3n(n-1)$ 個平方乘平方項，總和不超過 $Cn^2$。由 Markov 不等式 $\mathbb{P}(|\bar X_n|>\varepsilon)\le Cn^2/(n^4\varepsilon^4)=C/(n^2\varepsilon^4)$，可和，用第一 Borel–Cantelli。$\qquad\blacksquare$
+Kolmogorov 的版本只要 $\mathbb{E}|X_1|<\infty$。
+
+**中央極限定理。** 方差有限時 $\sqrt n(\bar X_n-\mu)\xrightarrow{d}\mathcal N(0,\sigma^2)$。證法是特徵函數 $\varphi(t)=\mathbb{E}e^{itX}$：標準化和的特徵函數是 $\big(1-\frac{t^2}{2n}+o(1/n)\big)^n\to e^{-t^2/2}$，再用 Lévy 連續性定理。
+
+SAA 的最優值估計 $\sqrt n$ 速度、模擬的信賴區間都由它來。
+
+### 條件期望
+給定子 $\sigma$-代數 $\mathcal G$，$\mathbb{E}[X\mid\mathcal G]$ 是唯一（a.s.）的 $\mathcal G$-可測隨機變量 $Y$，使得所有 $A\in\mathcal G$ 有 $\mathbb{E}[Y\mathbf1_A]=\mathbb{E}[X\mathbf1_A]$。
+
+- **塔性質** $\mathbb{E}\big[\mathbb{E}[X\mid\mathcal G]\big]=\mathbb{E}X$；$\mathcal H\subseteq\mathcal G$ 時 $\mathbb{E}[\mathbb{E}[X|\mathcal G]|\mathcal H]=\mathbb{E}[X|\mathcal H]$。
+- $\mathcal G$-可測的 $Z$ 可以提出來：$\mathbb{E}[ZX|\mathcal G]=Z\,\mathbb{E}[X|\mathcal G]$。
+- $X\in L^2$ 時它是 $X$ 到 $\mathcal G$-可測平方可積函數空間的**正交投影**，即均方誤差最小的預測。情境隨機優化裡「最好的預測是條件期望」就指這個。
+
+### 換測度
+若 $Q$ 的零測集包含 $P$ 的零測集（$Q\ll P$），**Radon–Nikodym** 定理給出密度 $L=dQ/dP$ 使 $\mathbb{E}_Q[X]=\mathbb{E}_P[LX]$。重要抽樣、likelihood ratio 梯度、$\varphi$-divergence 的 DRO 模糊集 $\{Q:\mathbb{E}_P\varphi(dQ/dP)\le\rho\}$ 都用它。
+
+### 常見誤解
+- 機率為 $0$ 不等於不可能。均勻分佈抽到任何特定數的機率都是 $0$。
+- a.s. 收斂不保證期望收斂，要有控制函數或一致可積。
+
+### 延伸閱讀
+- [Durrett《Probability: Theory and Examples》](https://services.math.duke.edu/~rtd/PTE/PTE5_011119.pdf)（免費）：第 1 章測度、第 2 章大數法則（2.3 Borel–Cantelli）、第 3 章 CLT、4.1 條件期望
+- [Axler MIRA](https://measure.axler.net/MIRA.pdf)：第 2、3 章測度和積分、第 12 章機率

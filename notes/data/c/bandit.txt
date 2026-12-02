@@ -1,0 +1,45 @@
+### 這一章要拿到什麼
+懂探索和利用的取捨、UCB 和 Thompson sampling、regret 的量級。部分回饋研究的起點。
+
+### 設定
+$K$ 個臂，拉臂 $a$ 得到平均 $\mu_a$ 的隨機回報。只看得到拉的那個臂。
+
+$$R_n=n\mu^\star-\mathbb{E}\Big[\sum_{t=1}^nX_t\Big]$$
+
+### 為什麼貪心不行
+只拉目前平均最高的臂，早期運氣差的好臂可能永遠不再被試，regret 隨 $n$ 線性增長。
+
+### 幾個算法
+**先探索後利用（ETC）。** 每臂拉 $m$ 次，之後一直拉最好的。$m$ 要事先調。
+
+**$\varepsilon$-greedy。** 以機率 $\varepsilon$ 隨機探索。固定 $\varepsilon$ 時 regret 仍線性，要讓它遞減。
+
+**UCB（樂觀原則）。** 選
+
+$$\bar X_a+\sqrt{\frac{2\ln t}{n_a}}$$
+
+最大的臂（回報在 $[0,1]$）。拉得少的臂，不確定性加成大。
+
+**Thompson sampling。** 對每個臂維護後驗分佈，各抽一個樣本，拉樣本最大的。Bernoulli 回報下，後驗是 Beta(1+成功次數, 1+失敗次數)。實作簡單、表現常很好。
+
+### Regret 量級
+- 依賴實例：$O\big(\sum_{a:\Delta_a>0}\ln n/\Delta_a\big)$，$\Delta_a=\mu^\star-\mu_a$。
+- 最壞情況：UCB 約 $O(\sqrt{Kn\ln n})$。
+- 下界：任何算法在最壞情況至少 $\Omega(\sqrt{Kn})$。
+
+### 擴展
+| 變體 | 加了什麼 |
+|---|---|
+| Contextual bandit | 每期先看到特徵 |
+| Linear bandit | 回報是 $\theta^\top a$，臂可以很多 |
+| Bandits with knapsacks | 拉臂消耗有限資源 |
+| Adversarial（Exp3） | 回報可由對手設定 |
+| Restless bandit | 沒拉的臂狀態也在變 |
+
+組合 bandit 很貼近路線問題：一次選一條路徑，看到經過各邊的時間。
+
+### 讀論文時會看到
+*exploration–exploitation trade-off*、*optimism in the face of uncertainty*、*information-theoretic lower bound*、*semi-bandit feedback*（看得到每個組成部分）。
+
+### 延伸閱讀
+- [Lattimore & Szepesvári](https://tor-lattimore.com/downloads/book/book.pdf)：第 4 章（設定）、第 6 章（ETC）、第 7 章（UCB）、第 11 章（Exp3）、第 18、19 章（情境和線性）、第 36 章（Thompson sampling）

@@ -1,0 +1,49 @@
+### 這一章要拿到什麼
+懂分支定界怎樣運作、為什麼「寫法」影響速度。物流、排班、選址研究幾乎都用到。
+
+### 問題
+$$\min c^\top x\quad\text{s.t.}\quad Ax\ge b,\ x\ge0,\ x_j\in\mathbb{Z}\ (j\in J)$$
+
+一部分整數就叫混合整數規劃（MIP / MILP）。一般是 NP-hard。
+
+### LP 鬆弛
+把整數要求拿掉解 LP。最小化問題中，鬆弛值是下界；任何整數可行解是上界。兩者的相對差距就是 solver 顯示的 **MIP gap**。
+
+### 分支定界，逐步做一次
+$$\max\ 5x_1+4x_2\quad\text{s.t.}\quad 6x_1+4x_2\le24,\ \ x_1+2x_2\le6,\ \ x\ge0\ \text{整數}$$
+
+1. **根節點**：LP 解 $(3,\ 1.5)$，值 21。上界 21。
+2. $x_2$ 是分數，分成 $x_2\le1$ 和 $x_2\ge2$。
+3. **$x_2\ge2$**：LP 解 $(2,2)$，值 18，是整數。現有最好解 18。
+4. **$x_2\le1$**：LP 解 $(10/3,\ 1)$，值約 20.67，仍比 18 好，繼續分。
+5. **再加 $x_1\le3$**：解 $(3,1)$，值 19，整數。現有最好解 19。
+6. **再加 $x_1\ge4$**：解 $(4,0)$，值 20，整數。現有最好解 20。
+7. 沒有節點能超過 20，結束。最優 $(4,0)$。
+
+順帶看到，把根節點的 $(3,1.5)$ 向下取整得 $(3,1)$，值 19，不是最優。
+
+（這是最大化問題，所以鬆弛值是上界，和上面最小化的方向相反。）
+
+### 割平面
+加一些不等式，切掉分數解但不切掉任何整數解，令鬆弛更緊。分支定界加割平面叫 **branch-and-cut**。
+
+### 寫法的強弱
+同一個問題可以有多種正確寫法。LP 鬆弛越接近整數點的凸包，解得越快。例如設施選址中，$x_{ij}\le y_j$（逐條）比 $\sum_i x_{ij}\le n\,y_j$（合併）緊得多，雖然限制多了。
+
+### 天生整數的情況
+限制矩陣**全么模**（totally unimodular）且右端是整數時，LP 的頂點解自動是整數。指派、運輸、最短路屬這類。
+
+### 大問題的工具
+| 工具 | 想法 |
+|---|---|
+| 列生成 | 變數太多時，需要時才加進來。車輛路線常用 |
+| Branch-and-price | 分支定界每個節點做列生成 |
+| Benders 分解 | 固定「難」的變數，其餘由子問題產生割 |
+| Lagrangian relaxation | 把麻煩的限制搬進目標 |
+
+### 讀論文時會看到
+*valid inequality*、*facet-defining*、*integrality gap*、*symmetry breaking*、*matheuristic*、*computational study*（解多大算例、花多少時間）。
+
+### 延伸閱讀
+- [MIT 15.083 整數規劃與組合優化](https://ocw.mit.edu/courses/15-083j-integer-programming-and-combinatorial-optimization-fall-2009/)
+- [Williamson & Shmoys](https://www.designofapproxalgs.com/book.pdf)：第 4 章（由 LP 解取整）

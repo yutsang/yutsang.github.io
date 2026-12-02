@@ -1,0 +1,58 @@
+### 這一章要拿到什麼
+知道 LP 為甚麼是多項式時間可解的，看懂中心路徑、對偶間隙 $m/t$、原對偶 Newton 步。Gurobi 的 barrier、MOSEK、IPOPT 都屬於內點法。
+
+### 橢球法：理論上的第一個多項式算法
+目標是在多面體裡找一點（或證明沒有）。維持一個包含可行域的橢球。查中心點：可行就結束；否則拿一條被違反的限制，保留半個橢球，再用最小的新橢球包住它。
+
+每步體積至少乘 $e^{-1/(2(n+1))}$。可行域有正體積下界時，步數是 $O(n^2\log(R/r))$。Khachiyan 1979 年由此證明 LP 屬於 P。
+
+它實務上很慢，理論上的意義卻很大：只需要一個**分離 oracle**（給一點，回答可行或給出分隔它的超平面），不需要列出限制。所以限制有指數多條（例如 TSP 的子迴路消除）時，只要分離問題多項式可解，整個 LP 就多項式可解。Grötschel–Lovász–Schrijver 把「分離」和「優化」的等價性系統化。
+
+### Newton 法
+在 $x_k$ 把 $f$ 換成二次模型再取最小：
+$$x_{k+1}=x_k-\nabla^2f(x_k)^{-1}\nabla f(x_k)$$
+
+**定理（局部二次收斂）。** 設 $\nabla f(x^\star)=0$，在附近 $\nabla^2f$ 是 $M$-Lipschitz 且 $\|\nabla^2f(x)^{-1}\|\le h$。則
+$$\|x_{k+1}-x^\star\|\le\frac{hM}2\|x_k-x^\star\|^2$$
+
+**證明。** 記 $e=x_k-x^\star$，$H=\nabla^2f(x_k)$。因 $\nabla f(x_k)=\int_0^1\nabla^2f(x^\star+te)\,e\,dt$，
+$$x_{k+1}-x^\star=e-H^{-1}\nabla f(x_k)=H^{-1}\int_0^1\big(H-\nabla^2f(x^\star+te)\big)e\,dt$$
+被積項的範數不超過 $M(1-t)\|e\|^2$，積分得 $M\|e\|^2/2$。$\qquad\blacksquare$
+
+**例子。** $f(x)=x-\ln x$，$x^\star=1$。Newton 步是 $x_+=2x-x^2$，誤差剛好平方：$1-x_+=(1-x)^2$。由 $x=0.5$ 出發得 $0.75$、$0.9375$、$0.9961$、$0.99998$。由 $x=2$ 出發第一步就跳到 $0$，離開定義域。全域上要加阻尼（line search）。
+
+### 障礙法和中心路徑
+$$\min c^\top x\ \text{ s.t. }a_i^\top x\le b_i\ (i=1..m)$$
+把限制換成**對數障礙**：
+$$x^\star(t)=\arg\min_x\ t\,c^\top x-\sum_{i=1}^m\log(b_i-a_i^\top x)$$
+靠近邊界時障礙趨向無限大，迭代點留在內部。$t\to\infty$ 時 $x^\star(t)$ 趨向最優解，$\{x^\star(t)\}$ 叫**中心路徑**。
+
+**定理。** $c^\top x^\star(t)-v^\star\le m/t$。
+
+**證明。** 一階條件 $tc+\sum a_i/s_i=0$，$s_i=b_i-a_i^\top x$。令 $\lambda_i=1/(ts_i)>0$，則 $c+A^\top\lambda=0$，即 $\lambda$ 對偶可行（對偶是 $\max\{-b^\top\lambda:A^\top\lambda=-c,\lambda\ge0\}$）。對偶間隙
+$$c^\top x+b^\top\lambda=-\lambda^\top Ax+b^\top\lambda=\sum\lambda_is_i=m/t\qquad\blacksquare$$
+
+**例子。** $\min x$ s.t. $x\ge1$。解 $tx-\ln(x-1)$ 的最小：$x^\star(t)=1+1/t$，間隙正好 $1/t$。
+
+**障礙法**：解一次 $x^\star(t)$（用 Newton，由上一個解熱啟動），$t\leftarrow\mu t$，重複到 $m/t<\epsilon$。外層次數 $\lceil\log(m/(t_0\epsilon))/\log\mu\rceil$。
+
+### 原對偶內點法
+標準形 $\min\{c^\top x:Ax=b,x\ge0\}$，對偶 $\max\{b^\top y:A^\top y+s=c,s\ge0\}$。KKT 是
+$$Ax=b,\quad A^\top y+s=c,\quad x_is_i=0,\quad x,s\ge0$$
+把互補條件擾動成 $x_is_i=\sigma\mu$（$\mu=x^\top s/n$，$\sigma\in(0,1)$），對整個系統做 Newton：
+$$\begin{pmatrix}A&0&0\\0&A^\top&I\\S&0&X\end{pmatrix}\begin{pmatrix}\Delta x\\\Delta y\\\Delta s\end{pmatrix}=\begin{pmatrix}b-Ax\\c-A^\top y-s\\\sigma\mu e-XSe\end{pmatrix}$$
+$X=\operatorname{diag}(x)$、$S=\operatorname{diag}(s)$。步長要讓 $x,s$ 保持嚴格正。
+
+消去 $\Delta x$、$\Delta s$ 得**正規方程** $(A\,XS^{-1}A^\top)\Delta y=r$。每步的主要成本是它的稀疏 Cholesky 分解。接近最優時 $XS^{-1}$ 的元素趨向 $0$ 或 $\infty$，矩陣很病態，實作要小心。
+
+### 複雜度和實務
+- 短步長路徑跟蹤法需要 $O(\sqrt n\log(1/\epsilon))$ 次迭代。實務上幾乎總是 20 到 60 次，和規模關係很小。
+- 解落在最優面的相對內部，通常不是頂點。需要基本解時做 **crossover**。
+- 熱啟動比單純形困難，分支定界裡多用對偶單純形。
+- 超大型問題（Cholesky 放不進記憶體）改用只需矩陣向量乘法的一階法，例如 PDHG 系列的 cuPDLP、Halpern Peaceman–Rachford 方法的 HPR-LP，可以在 GPU 上跑。
+
+**Self-concordance**（Nesterov–Nemirovski）：函數滿足 $|f'''(x)|\le2f''(x)^{3/2}$ 一類條件時，Newton 法的分析不依賴座標和未知常數。對數障礙滿足它，這套理論讓內點法推廣到 SOCP 和 SDP。
+
+### 延伸閱讀
+- [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)：9.5 Newton 法、第 11 章內點法
+- [Bubeck《Convex Optimization: Algorithms and Complexity》](https://arxiv.org/pdf/1405.4980)（免費）：2.2 橢球法、5.3 內點法

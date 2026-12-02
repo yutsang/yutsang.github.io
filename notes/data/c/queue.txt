@@ -1,0 +1,54 @@
+### 這一章要拿到什麼
+Little 定律、M/M/1 和 M/G/1 公式、利用率的非線性效果。也是服務系統容量規劃的基本工具。
+
+### 記號
+Kendall 記號「到達／服務／伺服器數」。M 代表指數（Markov），D 固定，G 一般。例如 M/M/1、M/G/1、M/M/c。
+
+### Little 定律
+$$L=\lambda W$$
+
+系統內平均人數 = 到達率 × 平均逗留時間。它幾乎不需要任何分佈假設，只要系統穩定。對隊伍部分也成立：$L_q=\lambda W_q$。
+
+### M/M/1
+到達率 $\lambda$、服務率 $\mu$、利用率 $\rho=\lambda/\mu<1$。
+
+$$\pi_n=(1-\rho)\rho^n,\quad L=\frac{\rho}{1-\rho},\quad L_q=\frac{\rho^2}{1-\rho},\quad W=\frac{1}{\mu-\lambda},\quad W_q=\frac{\rho}{\mu-\lambda}$$
+
+**例子。** 卸貨台每小時到 8 部車，能處理 10 部。
+
+- $\rho=0.8$，系統內平均 4 部，逗留 0.5 小時。
+- 等候 0.4 小時（24 分鐘），隊伍平均 3.2 部。
+
+到達增到每小時 9.5 部，$W=2$ 小時。**到達只多了約兩成，逗留時間變四倍。**
+
+### M/G/1：變異性的代價
+Pollaczek–Khinchine 公式：
+
+$$W_q=\frac{\lambda\,\mathbb{E}[S^2]}{2(1-\rho)}$$
+
+服務時間固定時，$\mathbb{E}[S^2]=1/\mu^2$，等待是指數服務的一半。平均相同，穩定性不同，等待差一倍。
+
+### G/G/1 的近似（Kingman）
+$$W_q\approx\frac{\rho}{1-\rho}\cdot\frac{c_a^2+c_s^2}{2}\cdot\frac1\mu$$
+
+$c_a,c_s$ 是到達間隔和服務時間的變異係數。三個因素一目了然：利用率、變異、服務速度。
+
+### 多伺服器
+M/M/c 的等待機率由 **Erlang C** 公式給出。重要現象是**資源共享的好處**：合併成一條隊、多個伺服器，比各自排隊好。客服中心常用「平方根人手規則」，人數約為 $R+\beta\sqrt R$，$R=\lambda/\mu$。
+
+### 排程政策
+- FCFS：先到先服務。
+- SRPT（剩餘時間最短優先）：令平均逗留時間最小。
+- **$c\mu$ 規則**：多類顧客時，按「每單位時間等候成本 × 服務率」大的先服務。近來有研究把它推廣到 LLM 推理排程。
+
+### 研究前沿用的工具
+- **流體極限**：把隨機系統放大看成確定性的流量。
+- **擴散近似／重負載**：$\rho\to1$ 時隊長可用布朗運動近似。
+- **漸近最優**：證明某政策在大系統中接近最好。
+
+### 讀論文時會看到
+*stability condition*、*throughput optimal*、*Halfin–Whitt regime*、*abandonment*（顧客不耐煩離開）、*state-space collapse*。
+
+### 延伸閱讀
+- [Urban Operations Research 第 4 章](https://web.mit.edu/urban_or_book/www/book/chapter4/contents4.html)
+- [Harchol-Balter](https://www.cs.cmu.edu/~harchol/Probability/chapters/HarcholBalterWholeBook.pdf)：第 27 章

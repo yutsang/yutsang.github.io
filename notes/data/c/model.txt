@@ -1,0 +1,63 @@
+### 這一章要拿到什麼
+把一段文字描述寫成數學模型。這是研究題目的第一步，也是「LLM 幫忙建模」研究要檢查的東西。
+
+### 三樣東西
+1. **決策變數**：你能控制什麼。
+2. **目標函數**：怎樣算好。
+3. **限制**：什麼不能違反。
+
+再分清楚**參數**（給定的數，例如需求）和**集合**（索引，例如倉庫 $i\in I$）。
+
+$$\min_{x}\ f(x)\quad\text{s.t.}\quad g_k(x)\le 0,\ \ x\in X$$
+
+### 例子一：兩種貨車
+要運 100 噸。小車每趟 5 噸、成本 300；大車每趟 10 噸、成本 500。小車最多 12 趟。
+
+$$\min\ 300x_1+500x_2\quad\text{s.t.}\quad 5x_1+10x_2\ge100,\ \ x_1\le12,\ \ x_1,x_2\in\mathbb{Z}_{\ge0}$$
+
+大車每噸 50、小車每噸 60，所以答案是 $x_2=10$、$x_1=0$，成本 5000。
+
+用 Python 寫（`pip install cvxpy highspy`）：
+
+```python
+import cvxpy as cp
+
+x = cp.Variable(2, integer=True)
+constraints = [5 * x[0] + 10 * x[1] >= 100, x[0] <= 12, x >= 0]
+problem = cp.Problem(cp.Minimize(300 * x[0] + 500 * x[1]), constraints)
+problem.solve(solver=cp.HIGHS)
+print(x.value, problem.value)   # 大約 [0. 10.] 5000.0
+```
+
+### 例子二：運輸問題
+倉庫 $i$ 供應量 $s_i$，客戶 $j$ 需求 $d_j$，單位運費 $c_{ij}$。
+
+$$\begin{aligned}\min\quad&\sum_{i}\sum_{j}c_{ij}x_{ij}\\ \text{s.t.}\quad&\sum_j x_{ij}\le s_i\quad\forall i\\&\sum_i x_{ij}\ge d_j\quad\forall j\\&x_{ij}\ge0\end{aligned}$$
+
+### 常用的建模技巧
+| 想表達 | 寫法 |
+|---|---|
+| 用了倉庫 $j$ 就付固定成本 | $y_j\in\{0,1\}$，$x_j\le M y_j$，目標加 $f_j y_j$ |
+| 最多選一個 | $\sum_j y_j\le1$ |
+| 選了 A 就一定要選 B | $y_A\le y_B$ |
+| 最小化最大值 | $\min t$，$t\ge a_k^\top x+b_k\ \forall k$ |
+| 絕對值 $\lvert x\rvert$（在最小化目標中） | $\min t$，$t\ge x$，$t\ge -x$ |
+| 兩條限制至少滿足一條 | $g_1(x)\le M z$，$g_2(x)\le M(1-z)$，$z\in\{0,1\}$ |
+
+$M$ 要取「足夠大但越小越好」。太大會令 LP 鬆弛很鬆，solver 變得很慢，也容易出數值問題。
+
+### 檢查模型的方法
+- 單位對不對。
+- 代入一個明顯可行和一個明顯不可行的方案，看限制是否分得出。
+- 把限制逐條放鬆，看最優解有沒有往你預期的方向變。
+- solver 回 *infeasible* 時，找最小的衝突限制組（Gurobi 叫 IIS）。
+
+### 常見誤解
+solver 回傳最優解，只代表解了你寫的模型。漏掉的限制不會有任何提示。
+
+### 讀論文時會看到
+*decision variables*、*feasible region*、*big-M formulation*、*tight formulation*（LP 鬆弛接近整數最優）。
+
+### 延伸閱讀
+- [MIT 15.093 優化方法](https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/)
+- [CVXPY 文件](https://www.cvxpy.org/)、[Pyomo](https://www.pyomo.org/)

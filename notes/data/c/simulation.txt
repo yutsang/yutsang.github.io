@@ -1,0 +1,61 @@
+### 這一章要拿到什麼
+會用模擬估計表現、知道誤差多大、怎樣公平比較方案。理論結果和政策幾乎都要用它驗證。
+
+### Monte Carlo
+要估 $\theta=\mathbb{E}[h(X)]$，抽 $X_1,\dots,X_n$，取 $\hat\theta=\frac1n\sum h(X_i)$。
+
+誤差大約 $\sigma/\sqrt n$，95% 區間 $\hat\theta\pm1.96\,s/\sqrt n$。收斂慢，但不受維度影響。
+
+### 減少變異
+| 方法 | 想法 |
+|---|---|
+| 共同隨機數 | 比較兩方案時用同一批隨機數，令差值變異變小 |
+| 對偶變量 | 成對用 $U$ 和 $1-U$ |
+| 控制變量 | 利用一個期望已知的相關量修正 |
+| 重要性抽樣 | 多抽罕見但重要的情況，再加權還原 |
+
+### 離散事件模擬
+系統只在事件發生時改變。維護一個按時間排序的事件清單，每次取最早的處理，更新狀態並安排新事件。
+
+單伺服器隊伍有更簡單的寫法（Lindley 遞迴），第 $n{+}1$ 位的等待是
+
+$$W_{n+1}=\max(0,\ W_n+S_n-A_{n+1})$$
+
+$S_n$ 是第 $n$ 位的服務時間，$A_{n+1}$ 是兩人到達間隔。
+
+### 試一試
+```python
+import random
+
+def mm1_wait(lam, mu, n=200_000, warmup=10_000, seed=1):
+    rng = random.Random(seed)
+    w = total = 0.0
+    for i in range(n):
+        service = rng.expovariate(mu)
+        gap = rng.expovariate(lam)
+        if i >= warmup:
+            total += w
+        w = max(0.0, w + service - gap)
+    return total / (n - warmup)
+
+print(mm1_wait(8, 10))   # 理論值 0.4 小時
+```
+
+### 做模擬研究要注意
+- **預熱期**：起始狀態是空的，要丟掉開頭一段。
+- **相關**：同一次模擬裡相鄰的觀察不獨立，要用多次獨立重複或批次平均算區間。
+- **驗證**：程式做對（verification）和模型像現實（validation）是兩件事。
+
+### 模擬優化
+目標只能靠模擬估計時怎樣找最好的設定。
+
+- 方案少：**ranking and selection**，把模擬次數集中在難分高下的方案上。
+- 連續變數：隨機近似、代理模型（Gaussian process、Bayesian optimization）。
+- **輸入不確定性**：輸入分佈本身由有限數據估計，也要計入結果的誤差。
+
+### 讀論文時會看到
+*replication*、*common random numbers*、*probability of correct selection*、*metamodel*、*multi-fidelity*。
+
+### 延伸閱讀
+- [Urban Operations Research](https://web.mit.edu/urban_or_book/www/book/)：第 7 章
+- [Harchol-Balter](https://www.cs.cmu.edu/~harchol/Probability/chapters/HarcholBalterWholeBook.pdf)：第 13 章（產生隨機變數）、第 14 章（事件驅動模擬）

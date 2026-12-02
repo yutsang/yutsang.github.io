@@ -1,0 +1,86 @@
+### 這一章要拿到什麼
+當決策是一個**函數**（控制軌跡、定價政策、價值函數、機率分佈）時，要在無限維空間裡做優化。這章給出語言，並指出哪些有限維的直覺會失效。偏理論的方向（變分分析、最優控制、無限維 DRO、核方法）才需要深入。
+
+### 賦範空間和 Banach 空間
+向量空間加上範數。每個 Cauchy 數列都收斂的叫 **Banach 空間**。
+
+| 空間 | 元素 | 範數 |
+|---|---|---|
+| $C[a,b]$ | 連續函數 | $\max\lvert f\rvert$ |
+| $\ell^p$ | 數列 | $(\sum\lvert x_i\rvert^p)^{1/p}$ |
+| $L^p(\mu)$ | $p$ 次可積函數（a.e. 相等視為相同） | $(\int\lvert f\rvert^pd\mu)^{1/p}$ |
+| $L^\infty$ | 本質有界函數 | 本質上確界 |
+
+**定理。** $C[a,b]$ 在最大值範數下完備。
+**證明。** 設 $\{f_n\}$ Cauchy。每個 $x$，$|f_n(x)-f_m(x)|\le\|f_n-f_m\|$，所以 $f_n(x)$ 收斂到某個 $f(x)$。在 $\|f_n-f_m\|<\varepsilon$ 中令 $m\to\infty$ 得 $\sup|f_n-f|\le\varepsilon$，即一致收斂。連續函數的一致極限連續，故 $f\in C[a,b]$。$\qquad\blacksquare$
+
+同樣的空間換成 $L^1$ 範數就不完備：連續函數可以在 $L^1$ 意義下逼近一個跳躍函數。完備與否取決於範數。
+
+### Hölder 和 Minkowski
+$1<p,q<\infty$，$\tfrac1p+\tfrac1q=1$。
+
+**Young。** $ab\le\dfrac{a^p}p+\dfrac{b^q}q$（$a,b\ge0$）。**證明**：$\log$ 是凹函數，$\log\big(\tfrac{a^p}p+\tfrac{b^q}q\big)\ge\tfrac1p\log a^p+\tfrac1q\log b^q=\log ab$。$\qquad\blacksquare$
+
+**Hölder。** $\sum|x_iy_i|\le\|x\|_p\|y\|_q$。**證明**：兩邊除以範數，不妨設 $\|x\|_p=\|y\|_q=1$，逐項用 Young 再求和得 $\tfrac1p+\tfrac1q=1$。$\qquad\blacksquare$
+
+$p=q=2$ 是 Cauchy–Schwarz。**Minkowski** $\|x+y\|_p\le\|x\|_p+\|y\|_p$ 由 Hölder 推出，它保證 $p$-範數滿足三角不等式。
+
+### Hilbert 空間
+完備的內積空間，例如 $\ell^2$、$L^2$。它是最像 $\mathbb{R}^n$ 的無限維空間。
+
+**投影定理。** $C$ 是 Hilbert 空間中非空閉凸集，任意 $b$ 在 $C$ 中有唯一最近點。
+**證明（存在性）。** 令 $d=\inf_{z\in C}\|b-z\|$，取 $z_n\in C$ 使 $\|b-z_n\|\to d$。由平行四邊形恆等式
+$$\|z_n-z_m\|^2=2\|z_n-b\|^2+2\|z_m-b\|^2-4\Big\|\tfrac{z_n+z_m}2-b\Big\|^2$$
+中點在 $C$ 內，最後一項至少 $4d^2$，故右邊上界趨向 $0$。$\{z_n\}$ 是 Cauchy，完備加閉給出極限。$\qquad\blacksquare$
+
+有限維的證明用緊緻性，這裡沒有緊緻性，改用凸性加完備性。
+
+**Riesz 表示定理。** Hilbert 空間上每個連續線性泛函 $\ell$ 都可寫成 $\ell(x)=\langle x,g\rangle$，$g$ 唯一。所以「梯度」在 Hilbert 空間有意義。
+
+**正交基。** 可分 Hilbert 空間有可數標準正交基 $\{e_i\}$，$x=\sum\langle x,e_i\rangle e_i$，$\|x\|^2=\sum|\langle x,e_i\rangle|^2$（Parseval）。
+
+### 有界線性算子和對偶
+**定理。** 賦範空間之間的線性映射 $T$，下面等價：連續；在 $0$ 連續；有界（$\|Tx\|\le M\|x\|$）。
+**證明。** 有界 ⇒ Lipschitz ⇒ 連續。在 $0$ 連續 ⇒ 有 $\delta$ 使 $\|x\|\le\delta$ 時 $\|Tx\|\le1$，把任意 $x\ne0$ 縮放到長度 $\delta$ 得 $\|Tx\|\le\|x\|/\delta$。$\qquad\blacksquare$
+
+有限維的線性映射自動連續，無限維不然（微分算子在多項式上無界）。
+
+**對偶空間** $X^*$ 是所有連續線性泛函。$(\ell^p)^*=\ell^q$（$1\le p<\infty$）；$C[a,b]$ 的對偶是有限帶號測度。這一點解釋了為甚麼對「所有 $t\in[a,b]$ 都要滿足的限制」（半無限規劃），乘子是一個測度。
+
+**Hahn–Banach。** 子空間上的有界線性泛函可以保持範數延拓到全空間。幾何版本：不相交的凸集（其中一個有內點）可以用連續線性泛函分離。無限維的對偶理論靠它，「有內點」這個條件在有限維可以用相對內部放寬，在無限維常常是主要障礙。例如 $L^2$ 的非負函數錐沒有內點。
+
+### 緊緻性失效
+$\ell^2$ 的單位向量 $e_1,e_2,\dots$ 兩兩距離 $\sqrt2$，沒有任何收斂子列。單位球有界而且閉，卻不緊緻。Weierstrass 定理因此不能直接用。
+
+**弱收斂。** $x_n\rightharpoonup x$：每個 $\ell\in X^*$ 有 $\ell(x_n)\to\ell(x)$。上面的 $e_n$ 弱收斂到 $0$。**Banach–Alaoglu**：對偶空間的閉單位球在弱\*拓樸下緊緻；自反空間（Hilbert、$1<p<\infty$ 的 $L^p$）的有界序列有弱收斂子列。
+
+**直接法**（證最小值存在）：取最小化序列 → 用 coercive 得有界 → 抽弱收斂子列 → 用弱下半連續（凸而且連續就有）得極限是最小點。
+
+機率分佈上的類似工具是 **Prokhorov 定理**：緊的（tight）分佈族有弱收斂子列。分佈穩健優化證明最壞分佈存在時常用。
+
+### 導數
+- **Gateaux**：每個方向的方向導數 $\lim_{t\to0}\frac{J(x+th)-J(x)}t$ 存在且對 $h$ 線性連續。
+- **Fréchet**：線性近似誤差是 $o(\|h\|)$，一致對所有方向。
+
+最小點的必要條件仍是導數為零。
+
+### 例子：變分法
+最小化 $J(y)=\int_a^bF(t,y(t),y'(t))\,dt$，端點固定。取任意光滑 $h$ 滿足 $h(a)=h(b)=0$，
+$$\frac{d}{d\epsilon}J(y+\epsilon h)\Big|_{0}=\int_a^b\big(F_yh+F_{y'}h'\big)dt=\int_a^b\Big(F_y-\frac{d}{dt}F_{y'}\Big)h\,dt=0$$
+第二步分部積分，邊界項因 $h$ 在端點為零而消失。$h$ 任意，故得 **Euler–Lagrange 方程**
+$$\frac{d}{dt}F_{y'}=F_y$$
+最短路徑 $F=\sqrt{1+y'^2}$：$F_y=0$，所以 $y'/\sqrt{1+y'^2}$ 是常數，$y'$ 常數，答案是直線。
+
+加上動態限制 $\dot x=f(x,u)$ 就是**最優控制**，條件變成 Pontryagin 最大值原理；動態規劃的版本是 Hamilton–Jacobi–Bellman 偏微分方程。
+
+### 再生核 Hilbert 空間
+函數的 Hilbert 空間，其中取值運算 $f\mapsto f(x)$ 連續，於是存在核 $k$ 使 $f(x)=\langle f,k(x,\cdot)\rangle$。**表示定理**：帶範數正則項的經驗風險最小化，解一定是 $\sum_i\alpha_ik(x_i,\cdot)$。無限維問題變成 $n$ 維。核方法、Gaussian process（貝葉斯優化的代理模型）建在這上面。
+
+### 常見誤解
+- 有限維裡所有範數等價，無限維不是。「收斂」必須講清楚在哪個範數下。
+- 閉子集有界不代表緊緻。
+
+### 延伸閱讀
+- [Axler MIRA](https://measure.axler.net/MIRA.pdf)：第 6 章 Banach 空間、第 7 章 $L^p$、第 8 章 Hilbert 空間
+- [MIT 18.102 Introduction to Functional Analysis](https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/)
+- [Lebl《Basic Analysis I》](https://www.jirka.org/ra/realanal.pdf)：第 7 章度量空間

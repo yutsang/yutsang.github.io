@@ -1,0 +1,46 @@
+### 這一章要拿到什麼
+懂 Q-learning 和 policy gradient 的更新式，以及在營運問題上做 RL 要交代什麼。
+
+### 設定
+和 MDP 一樣，但轉移和回報未知，只能和環境互動（或看歷史數據）。
+
+### 價值法
+**Q 函數** $Q(s,a)$：在 $s$ 做 $a$，之後照最優走的總回報。
+
+**Q-learning** 更新：
+
+$$Q(s,a)\leftarrow Q(s,a)+\alpha\Big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\Big]$$
+
+**例子。** $Q(s,a)=0$，$\alpha=0.5$，得到 $r=10$，下一狀態最大 Q 值 4，$\gamma=0.9$。新值 $=0+0.5(10+3.6)=6.8$。
+
+方括號裡的量叫 **TD error**。
+
+**DQN**：用神經網絡表示 Q，靠經驗回放和目標網絡穩定訓練。
+
+### 策略法
+直接對政策 $\pi_\theta(a\mid s)$ 做梯度上升。
+
+$$\nabla J(\theta)=\mathbb{E}\big[\nabla_\theta\log\pi_\theta(a\mid s)\,Q^{\pi_\theta}(s,a)\big]$$
+
+**Actor–critic** 同時學政策和價值；PPO 是常用的穩定版本。
+
+### 營運問題的特點
+- **行動空間很大**：派單、補貨是組合決定。常把 RL 和優化結合，RL 給分數，優化做指派。
+- **限制要保證**：加懲罰不保證滿足。做法有行動遮罩、投影到可行集、受限 MDP。
+- **有很強的基準**：base-stock、指標政策常常很難打敗。論文一定要和它們比。
+- **模擬到現實的落差**。
+
+### 離線 RL
+只用歷史數據學，不能試。難在數據沒覆蓋到的行動，價值會被高估。方法多是刻意保守。
+
+### 評估的陷阱
+- 隨機種子不同結果差很多，要報多個種子。
+- 調參用的環境不能同時用來宣稱表現。
+
+### 讀論文時會看到
+*on-policy / off-policy*、*sample efficiency*、*function approximation*、*policy regularization*、*sim-to-real*。
+
+### 延伸閱讀
+- [Sutton & Barto](http://incompleteideas.net/book/RLbook2020.pdf)：第 6 章（TD）、第 9、10 章（函數近似）、第 13 章（策略梯度）
+- [OpenAI Spinning Up](https://spinningup.openai.com/)
+- [RL for Economics 綜述](https://arxiv.org/abs/2603.08956)
