@@ -1,0 +1,46 @@
+### 這一章要拿到什麼
+會推 newsvendor 解、認得 EOQ 和幾種補貨政策。它是「不確定下決策」最小而完整的例子。
+
+### Newsvendor
+需求 $D$ 的分佈函數 $F$。每多訂一件沒賣掉損失 $c_o$，每缺一件損失 $c_u$。
+
+$$\min_Q\ \mathbb{E}\big[c_o(Q-D)^++c_u(D-Q)^+\big]$$
+
+對 $Q$ 微分：$c_oF(Q)-c_u(1-F(Q))=0$，得
+
+$$F(Q^\star)=\frac{c_u}{c_u+c_o}$$
+
+右邊叫**臨界比**。
+
+**例子。** 需求 $N(100,20^2)$，售價 10、成本 4、沒有殘值。$c_u=6$、$c_o=4$，臨界比 0.6，對應 $z\approx0.253$，$Q^\star\approx105$。缺貨和剩貨成本相等時才訂平均值。
+
+### 和機器學習的連接
+上面的損失就是**分位數損失**。所以「用特徵預測訂量」可以直接做分位數迴歸，是情境優化最簡單的例子。
+
+### EOQ：固定訂貨成本
+年需求 $D$、每次訂貨固定成本 $K$、每件每年持有成本 $h$。
+
+$$\text{總成本}(Q)=\frac{KD}{Q}+\frac{hQ}{2},\qquad Q^\star=\sqrt{\frac{2KD}{h}}$$
+
+$D=1200$、$K=100$、$h=6$ 時，$Q^\star=200$。最優點附近成本曲線很平，訂量偏差兩成，成本只多約 2%。
+
+### 多期政策
+| 政策 | 做法 | 何時最優 |
+|---|---|---|
+| Base-stock | 每期補到水平 $S$ | 沒有固定訂貨成本、缺貨可補 |
+| $(s,S)$ | 低於 $s$ 才補到 $S$ | 有固定訂貨成本 |
+
+缺貨即流失（lost sales）加上前置時間時，最優政策沒有簡單形式，是深度 RL 研究的熱門場景。
+
+### 安全庫存
+前置時間內需求平均 $\mu_L$、標準差 $\sigma_L$，再訂貨點約 $\mu_L+z\,\sigma_L$。$z$ 由目標服務水平決定。
+
+### 多級庫存
+倉庫供應門店的網絡。串聯系統中，echelon base-stock 政策最優（Clark 和 Scarf 的經典結果）。一般網絡很難。
+
+### 讀論文時會看到
+*service level / fill rate*、*backlogging vs lost sales*、*censored demand*（缺貨時看不到真實需求）、*data-driven newsvendor*。
+
+### 延伸閱讀
+- Snyder & Shen《Fundamentals of Supply Chain Theory》（教科書，要借閱或購買）
+- [DeepStock：深度 RL 補貨](https://arxiv.org/abs/2603.19621)（看它和 base-stock 怎樣比較）

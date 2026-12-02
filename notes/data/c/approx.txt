@@ -1,0 +1,60 @@
+### 這一章要拿到什麼
+NP-hard 問題上有**保證**的多項式算法。看懂「$\alpha$-近似」，會四種基本證法：找下界比較、LP 取整、記帳分攤、隨機化。
+
+### 定義
+最小化問題的 $\alpha$-近似算法：多項式時間，且任何實例都有 $\text{ALG}\le\alpha\cdot\text{OPT}$。難處在 OPT 不知道，所以要找一個**可算的下界** $LB\le\text{OPT}$，證 $\text{ALG}\le\alpha\cdot LB$。
+
+### 頂點覆蓋
+選最少頂點使每條邊至少一端被選。
+
+**匹配法。** 找一個極大匹配 $M$（不能再加邊），選 $M$ 的所有端點。
+**證明。** 是覆蓋：否則還能加進匹配。下界：$M$ 的邊互不相交，任何覆蓋至少 $|M|$ 個點。算法用 $2|M|\le2\,\text{OPT}$。$\qquad\blacksquare$
+
+**LP 取整**（帶權重）。$\min\sum w_vx_v$，$x_u+x_v\ge1$，$x\ge0$。選所有 $x_v\ge\tfrac12$ 的點。
+**證明。** 每條邊 $x_u+x_v\ge1$ 故至少一端 $\ge\tfrac12$。成本 $\sum_{x_v\ge1/2}w_v\le2\sum w_vx_v\le2\,\text{OPT}$。$\qquad\blacksquare$
+
+**整數性間隙**：完全圖 $K_n$ 上 LP 值 $n/2$、整數值 $n-1$，比值趨向 $2$。所以只靠這個 LP 做下界，證不到比 $2$ 好的保證。
+
+### 集合覆蓋
+$n$ 個元素，每次選「成本除以新覆蓋元素數」最小的集合。近似比 $H_n=1+\tfrac12+\dots+\tfrac1n\approx\ln n$。
+
+**證明（分攤）。** 選集合時把成本平均分給它新覆蓋的元素，叫價格；總成本等於價格總和。看最優解裡任一集合 $S$，按元素被覆蓋的先後排列。輪到第 $j$ 後的元素（$S$ 中還有 $j$ 個沒覆蓋，包括它）時，選 $S$ 本身的單價是 $c(S)/j$，貪心選的不會更貴。所以 $S$ 的元素價格總和 $\le c(S)H_{|S|}$。對最優解的集合求和得 $\le H_n\,\text{OPT}$。$\qquad\blacksquare$
+
+除非 P=NP，不能做到 $(1-\epsilon)\ln n$。
+
+### 平行機排程 P||Cmax
+$m$ 台相同機器，最小化完工時間。**List scheduling**：按任意次序，每件工作給目前最早空閒的機器。
+
+**定理。** 比值 $\le2-1/m$。
+**證明。** 下界 $\text{OPT}\ge\max\{\sum p_i/m,\ \max p_i\}$。設工作 $j$ 最後完成，開始時間 $s$。$s$ 之前所有機器都忙，故 $s\le\sum_{i\ne j}p_i/m$。
+$$C_{\max}=s+p_j\le\frac{\sum_ip_i}m+\Big(1-\frac1m\Big)p_j\le\Big(2-\frac1m\Big)\text{OPT}\qquad\blacksquare$$
+
+按加工時間由長到短排（LPT），比值改善到 $\tfrac43-\tfrac1{3m}$。
+
+### 度量 TSP
+距離滿足三角不等式。
+
+**雙樹法（2-近似）。** 最小生成樹 $T$ 的權 $\le\text{OPT}$（最優迴路刪一條邊是生成樹）。把樹邊走兩遍得閉走道，跳過重複點（三角不等式保證不變長）。
+
+**Christofides（3/2）。** 在 $T$ 的奇度頂點上加最小權完美匹配 $M$，使所有度為偶，取 Euler 迴路再抄捷徑。$w(M)\le\text{OPT}/2$：最優迴路限制在奇度點上（偶數個）可分成兩個完美匹配。
+
+2020 年 Karlin、Klein、Oveis Gharan 給出 $3/2-\varepsilon$ 的[隨機算法](https://arxiv.org/abs/2007.01409)，$\varepsilon>10^{-36}$。
+
+**沒有三角不等式**時，除非 P=NP 沒有任何常數近似。**證明**：由圖 $G$ 造距離，$G$ 的邊距離 $1$，非邊距離 $\alpha n+1$。有 Hamilton 迴路則 OPT$=n$，$\alpha$-近似必回傳不超過 $\alpha n$ 的迴路，只能用 $G$ 的邊；沒有則任何迴路超過 $\alpha n$。於是能判定 Hamilton 迴路。$\qquad\blacksquare$
+
+### 背包的 FPTAS
+$n$ 件，價值 $v_i$、重量 $w_i$，每件都放得下，$P=\max v_i$。令 $K=\epsilon P/n$，$v_i'=\lfloor v_i/K\rfloor$，用「按價值的動態規劃」（狀態：達到某價值的最小重量）解 $v'$。
+
+**分析。** 縮放後總價值至多 $n\lfloor n/\epsilon\rfloor$，時間 $O(n^3/\epsilon)$。每件捨入損失少於 $K$，故解的真實價值 $\ge\text{OPT}-nK=\text{OPT}-\epsilon P\ge(1-\epsilon)\text{OPT}$。$\qquad\blacksquare$
+
+**PTAS**：對每個固定 $\epsilon$ 多項式；**FPTAS**：對 $1/\epsilon$ 也多項式。
+
+### 隨機化
+MAX-SAT 每個變數隨機取真假，每個子句滿足機率至少 $\tfrac12$；每子句恰三個不同變數時 $\tfrac78$。用**條件期望法**去隨機化：逐個變數決定，選使條件期望不下降的值。MAX-3SAT 做不到優於 $\tfrac78$（Håstad，除非 P=NP）。
+
+### 常見誤解
+- 近似比是最壞情況保證，平均表現通常好很多。
+- 保證弱的算法加上局部搜尋，實務上可能勝過保證強的算法。
+
+### 延伸閱讀
+- [Williamson & Shmoys](https://www.designofapproxalgs.com/book.pdf)（免費）：第 1 章（set cover 的多種算法）、第 2 章貪心和局部搜尋、第 3 章取整和動態規劃、第 4、5 章 LP 取整

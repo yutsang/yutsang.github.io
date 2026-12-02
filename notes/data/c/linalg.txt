@@ -1,0 +1,65 @@
+### 這一章要拿到什麼
+看到 $Ax \le b$、$x^\top Q x$、「半正定」「滿秩」時不用停下來想。OR 論文的模型幾乎都用矩陣寫，讀不順會卡在第一頁。
+
+### 向量和矩陣
+向量 $x\in\mathbb{R}^n$ 是一串 $n$ 個數，矩陣 $A\in\mathbb{R}^{m\times n}$ 有 $m$ 列 $n$ 欄。乘積 $Ax$ 有兩種看法，兩種都要會。
+
+- **逐列看**：第 $i$ 個分量是第 $i$ 列和 $x$ 的內積，$(Ax)_i = a_i^\top x$。做限制式時用這個看法，一列就是一條限制。
+- **逐欄看**：$Ax = x_1 A_1 + x_2 A_2 + \dots + x_n A_n$，是各欄的線性組合。想「每個決策帶來什麼」時用這個看法。
+
+**例子。** 兩條路線，每跑一趟的用油和時間如下。
+
+$$A=\begin{pmatrix}8 & 5\\ 2 & 1\end{pmatrix},\quad x=\begin{pmatrix}3\\4\end{pmatrix},\quad Ax=\begin{pmatrix}8\cdot3+5\cdot4\\ 2\cdot3+1\cdot4\end{pmatrix}=\begin{pmatrix}44\\10\end{pmatrix}$$
+
+第一條路線跑 3 趟、第二條跑 4 趟，總用油 44，總時間 10。
+
+要注意 $AB\neq BA$（一般情況），而 $(AB)^\top = B^\top A^\top$。
+
+### 內積、長度和幾何
+$a^\top x = \|a\|\,\|x\|\cos\theta$。所以 $a^\top x=0$ 代表兩個向量垂直。
+
+- $\{x: a^\top x = b\}$ 是一個超平面，$a$ 是它的法向量。
+- $\{x: a^\top x \le b\}$ 是超平面一側的半空間。
+- 很多個半空間的交集叫**多面體**，線性規劃的可行域就是它。
+
+常用的長度（範數）有 $\|x\|_1=\sum|x_i|$、$\|x\|_2=\sqrt{\sum x_i^2}$、$\|x\|_\infty=\max|x_i|$。穩健優化裡不確定集的形狀，常由用哪個範數決定。
+
+### 線性獨立、秩和解方程
+一組向量**線性獨立**，是指沒有任何一個能由其他幾個線性組合出來。矩陣的**秩**是線性獨立欄（或列）的最大數目。
+
+$Ax=b$ 的情況可以這樣記。
+
+- $b$ 不在 $A$ 的欄空間裡，無解。
+- 有解而且 $A$ 的 null space（所有 $Az=0$ 的 $z$）只有零向量，解唯一。
+- 有解而 null space 還有其他向量，解有無限多個，任一解加上 null space 的向量仍是解。
+
+LP 的 simplex 法就是不斷挑一組線性獨立的欄（基底），解出對應的頂點。
+
+### 特徵值和半正定
+若 $Qv=\lambda v$（$v\neq0$），$\lambda$ 是特徵值，$v$ 是特徵向量。**對稱**矩陣的特徵值都是實數。
+
+對稱矩陣 $Q$ 稱為**半正定**（PSD，記作 $Q\succeq 0$），當且僅當下面任一條成立。
+
+- 對所有 $x$，$x^\top Q x \ge 0$。
+- 所有特徵值 $\ge 0$。
+- 能寫成 $Q=B^\top B$。
+
+把「$\ge 0$」換成「$>0$（$x\neq0$）」就是正定。
+
+**例子。** $\begin{pmatrix}2&1\\1&2\end{pmatrix}$ 的特徵值是 1 和 3，正定。$\begin{pmatrix}1&2\\2&1\end{pmatrix}$ 的特徵值是 3 和 $-1$，不是半正定，代入 $x=(1,-1)$ 會得到 $x^\top Qx=-2$。雖然每個元素都是正的，仍然可以不半正定。
+
+### 為什麼優化在乎這些
+- 二次函數 $\tfrac12 x^\top Qx + c^\top x$ 是凸的，當且僅當 $Q\succeq0$。
+- 最大和最小特徵值之比（條件數）越大，梯度下降越慢。
+- 共變異數矩陣一定半正定，投資組合模型靠這點保持凸。
+
+### 讀論文時會看到
+- *positive semidefinite (PSD)*、*positive definite*
+- *full row rank*：列向量線性獨立
+- *spectral norm*：最大奇異值
+- *the polyhedron* $\{x: Ax\le b\}$
+
+### 延伸閱讀
+- [Mathematics for Machine Learning](https://mml-book.github.io/book/mml-book.pdf)：第 2 章（2.2 矩陣、2.5 線性獨立、2.6 基底和秩）、第 3 章（3.1 範數、3.4 正交）、第 4 章（4.2 特徵值）
+- [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)：附錄 A
+- [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)：有完整講課錄影

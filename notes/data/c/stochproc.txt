@@ -1,0 +1,70 @@
+### 這一章要拿到什麼
+排隊和服務系統研究的三個工具：Poisson 過程的性質、更新報酬定理、排隊網絡的乘積形式。先讀「馬可夫鏈」「排隊理論」。
+
+### 指數分佈
+$X\sim\text{Exp}(\lambda)$：$\mathbb{P}(X>t)=e^{-\lambda t}$。
+
+**無記憶性** $\mathbb{P}(X>s+t\mid X>s)=\mathbb{P}(X>t)$，直接代入驗證。**反向**：連續分佈中只有指數分佈有這性質，因為 $\bar F(s+t)=\bar F(s)\bar F(t)$ 的右連續遞減解只有指數函數。
+
+**競爭指數**：$X_i\sim\text{Exp}(\lambda_i)$ 獨立，$\min_iX_i\sim\text{Exp}(\sum\lambda_i)$，而且 $\mathbb{P}(X_j\text{ 最小})=\lambda_j/\sum\lambda_i$，兩者獨立。連續時間馬可夫鏈的模擬就靠這一條。
+
+### Poisson 過程
+速率 $\lambda$ 的計數過程 $N(t)$，下面等價：
+
+1. 獨立平穩增量，$N(t)\sim\text{Poisson}(\lambda t)$；
+2. 到達間隔獨立 $\text{Exp}(\lambda)$；
+3. 獨立平穩增量，小區間 $h$ 內：一個到達機率 $\lambda h+o(h)$，兩個以上 $o(h)$。
+
+**性質。**
+- **疊加**：獨立 Poisson 過程之和仍是 Poisson，速率相加。
+- **分流**：每個到達獨立以機率 $p$ 歸甲類，兩類各是速率 $\lambda p$、$\lambda(1-p)$ 的 Poisson 過程，而且**互相獨立**。
+  **證明**（固定 $t$）：$\mathbb{P}(N_1=j,N_2=k)=e^{-\lambda t}\frac{(\lambda t)^{j+k}}{(j+k)!}\binom{j+k}{j}p^j(1-p)^k$，整理後分解成兩個 Poisson 質量函數的乘積。$\qquad\blacksquare$
+- **均勻性**：給定 $N(t)=n$，到達時刻的分佈和 $n$ 個 $[0,t]$ 上均勻樣本排序後相同。
+- **PASTA**：Poisson 到達看到的系統狀態分佈等於時間平均分佈。決定性到達就沒有這回事。
+
+時變到達用**非齊次** Poisson 過程 $\lambda(t)$，模擬用 thinning：按上界速率生成，再以 $\lambda(t)/\lambda_{\max}$ 機率保留。
+
+### 更新理論
+間隔 $X_i$ 獨立同分佈、非負、$\mathbb{E}X=\mu>0$，$N(t)$ 是 $t$ 前的更新次數。
+
+**基本定理**：$N(t)/t\to1/\mu$ a.s.，且 $\mathbb{E}N(t)/t\to1/\mu$。
+**a.s. 部分證明。** $S_n=\sum_{i\le n}X_i$，$S_{N(t)}\le t<S_{N(t)+1}$。除以 $N(t)$，兩邊由強大數法則趨向 $\mu$。$\qquad\blacksquare$
+
+**更新報酬定理。** 每個週期有報酬 $R_i$（可依賴 $X_i$），$(X_i,R_i)$ 獨立同分佈，則長期平均報酬
+$$\lim_{t\to\infty}\frac{R(t)}t=\frac{\mathbb{E}R}{\mathbb{E}X}$$
+一句話：**一週期的期望報酬除以期望週期長度**。注意不是 $\mathbb{E}[R/X]$。
+
+**例子：定齡更換。** 壽命分佈 $F$。到年齡 $\tau$ 預防更換（成本 $c_p$），之前壞了故障更換（成本 $c_f>c_p$）。長期成本率
+$$g(\tau)=\frac{c_f F(\tau)+c_p(1-F(\tau))}{\int_0^\tau(1-F(t))\,dt}$$
+分母是週期期望長度 $\mathbb{E}\min(X,\tau)$。指數壽命時 $g$ 隨 $\tau$ 遞減，不值得預防更換（無記憶）；要故障率遞增（老化）才有最優的有限 $\tau$。
+
+**檢查悖論**：隨機時刻碰到的那個間隔平均比 $\mu$ 長，剩餘時間期望是 $\mathbb{E}X^2/(2\mu)$。巴士班次越不規律，乘客等得越久。
+
+### 連續時間馬可夫鏈
+**生成矩陣** $Q$：$q_{ij}$（$i\ne j$）是轉移速率，$q_{ii}=-\sum_{j\ne i}q_{ij}$。穩態 $\pi Q=0$、$\sum\pi=1$，意義是每個狀態流入等於流出。
+
+**可逆**：$\pi_iq_{ij}=\pi_jq_{ji}$（detailed balance）。生滅鏈都可逆，所以可以逐段解。
+
+**Burke 定理**：穩態 M/M/$c$ 的離開過程是速率 $\lambda$ 的 Poisson 過程，而且 $t$ 時刻的隊長和 $t$ 之前的離開獨立。由可逆性：時間倒放，離開變成到達。
+
+### Jackson 網絡
+$K$ 個站，外部到達 $\gamma_i$（Poisson），服務指數 $\mu_i$，完成後以機率 $P_{ij}$ 去站 $j$。
+
+**流量方程** $\lambda_i=\gamma_i+\sum_j\lambda_jP_{ji}$。
+
+**定理。** 若每個 $\rho_i=\lambda_i/\mu_i<1$，穩態是
+$$\pi(n_1,\dots,n_K)=\prod_i(1-\rho_i)\rho_i^{n_i}$$
+各站像獨立的 M/M/1，即使內部流量一般不是 Poisson。證法是直接代入全局平衡方程驗證。
+
+由此全網平均人數 $\sum\rho_i/(1-\rho_i)$，停留時間用 Little 定律。有限緩衝、阻塞、一般服務時間會破壞乘積形式，要靠近似或模擬。
+
+### 重負載和多伺服器
+單站利用率 $\rho\to1$ 時，適當縮放的隊長過程趨向**反射布朗運動**，Kingman 公式是它的穩態版本。
+
+大型服務中心用 **square-root staffing**：負載 $R=\lambda/\mu$，伺服器數 $c\approx R+\beta\sqrt R$。規模越大，可以在維持服務水平下把利用率推得越高（Halfin–Whitt 區域）。
+
+### 延伸閱讀
+- [Harchol-Balter《Introduction to Probability for Computing》](https://www.cs.cmu.edu/~harchol/Probability/chapters/HarcholBalterWholeBook.pdf)
+- [Durrett](https://services.math.duke.edu/~rtd/PTE/PTE5_011119.pdf)：2.6 更新理論、3.7 Poisson 過程
+- [Larson & Odoni](https://web.mit.edu/urban_or_book/www/book/)：排隊和網絡
+- [MIT 6.262](https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/)

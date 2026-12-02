@@ -1,0 +1,97 @@
+### 這一章要拿到什麼
+把微積分從「會計算」提升到「知道為甚麼成立」。均值定理、Taylor 餘項、下降引理和最優條件的證明，之後每個演算法分析都會引用。
+
+### 導數
+$f:\mathbb{R}\to\mathbb{R}$ 在 $x$ 可導：極限 $f'(x)=\lim_{h\to0}\dfrac{f(x+h)-f(x)}h$ 存在。等價寫法
+$$f(x+h)=f(x)+f'(x)h+o(h)$$
+即線性近似的誤差比 $h$ 小得快。可導必連續（右邊令 $h\to0$）；反之不然，$|x|$ 在 $0$ 連續而不可導。
+
+### 均值定理
+**Fermat 引理。** 若 $f$ 在內點 $c$ 取得局部極值而且可導，則 $f'(c)=0$。
+
+**證明。** 設局部最小。$h>0$ 小時 $\frac{f(c+h)-f(c)}h\ge0$，故 $f'(c)\ge0$；$h<0$ 時商 $\le0$，故 $f'(c)\le0$。$\qquad\blacksquare$
+
+**Rolle。** $f$ 在 $[a,b]$ 連續、$(a,b)$ 可導、$f(a)=f(b)$，則有 $c\in(a,b)$ 使 $f'(c)=0$。
+
+**證明。** 由 Weierstrass，$f$ 取得最大和最小。若兩者都在端點，因端點值相等，$f$ 是常數。否則某個極值在內點，用 Fermat。$\qquad\blacksquare$
+
+**均值定理。** 同樣條件（不要求端點相等），有 $c$ 使 $f(b)-f(a)=f'(c)(b-a)$。
+
+**證明。** 對 $g(x)=f(x)-\dfrac{f(b)-f(a)}{b-a}(x-a)$ 用 Rolle。$\qquad\blacksquare$
+
+直接推論：$f'\ge0$ 則遞增；$f'=0$ 則常數；$|f'|\le L$ 則 $L$-Lipschitz。
+
+### Taylor 定理
+若 $f$ 在含 $a$、$x$ 的區間上有 $k+1$ 階導數，
+$$f(x)=\sum_{j=0}^{k}\frac{f^{(j)}(a)}{j!}(x-a)^j+\frac{f^{(k+1)}(c)}{(k+1)!}(x-a)^{k+1}$$
+其中 $c$ 在 $a$ 和 $x$ 之間。$k=0$ 就是均值定理。
+
+另一個常用寫法是積分餘項：
+$$f(x)=f(a)+f'(a)(x-a)+\int_a^x(x-t)f''(t)\,dt$$
+
+**例子。** $e^x\ge1+x$。由 $k=1$ 的 Taylor，$e^x=1+x+\tfrac{e^c}2x^2$，餘項非負。機率分析裡處處用到它的變形 $1-p\le e^{-p}$。
+
+### 多元可微
+$f:\mathbb{R}^n\to\mathbb{R}^m$ 在 $x$ **可微**：存在線性映射 $J$ 使
+$$\lim_{h\to0}\frac{\|f(x+h)-f(x)-Jh\|}{\|h\|}=0$$
+$J$ 是 $m\times n$ 的 **Jacobian**。$m=1$ 時 $J=\nabla f(x)^\top$。
+
+偏導數存在**不保證**可微。反例：$f(x,y)=\dfrac{xy}{x^2+y^2}$（原點取 $0$）在原點兩個偏導都是 $0$，但沿 $y=x$ 趨近時值恆為 $\tfrac12$，連連續都不是。**偏導數存在且連續**（$f\in C^1$）則一定可微。
+
+**方向導數** $f'(x;d)=\lim_{t\downarrow0}\dfrac{f(x+td)-f(x)}t$。可微時等於 $\nabla f(x)^\top d$。不可微的凸函數仍有各方向的方向導數。
+
+**鏈式法則。** $J_{g\circ f}(x)=J_g(f(x))\,J_f(x)$。矩陣相乘的次序決定計算量，反向傳播（reverse mode）就是由輸出端開始乘，輸出是純量時成本和算一次函數同一量級。
+
+**Hessian** $\nabla^2f$。二階偏導連續時次序可換，矩陣對稱。
+
+### 微積分基本公式和下降引理
+對 $C^1$ 的 $f$，沿線段 $x+t(y-x)$ 積分：
+$$f(y)-f(x)=\int_0^1\nabla f\big(x+t(y-x)\big)^\top(y-x)\,dt$$
+
+**下降引理。** 若 $\nabla f$ 是 $L$-Lipschitz，則對所有 $x,y$
+$$f(y)\le f(x)+\nabla f(x)^\top(y-x)+\frac L2\|y-x\|^2$$
+
+**證明。** 由上式減去 $\nabla f(x)^\top(y-x)$：
+$$f(y)-f(x)-\nabla f(x)^\top(y-x)=\int_0^1\big(\nabla f(x+t(y-x))-\nabla f(x)\big)^\top(y-x)\,dt$$
+用 Cauchy–Schwarz 和 Lipschitz 條件，被積函數不超過 $Lt\|y-x\|^2$。$\int_0^1t\,dt=\tfrac12$。$\qquad\blacksquare$
+
+取 $y=x-\tfrac1L\nabla f(x)$ 代入得
+$$f(y)\le f(x)-\frac1{2L}\|\nabla f(x)\|^2$$
+梯度下降每步至少下降這麼多。整個一階方法的分析由這一行開始。
+
+### 無限制最優條件的證明
+**一階必要。** $x^\star$ 是可微函數 $f$ 的局部最小，則 $\nabla f(x^\star)=0$。
+
+**證明。** 假如 $g=\nabla f(x^\star)\ne0$，取 $d=-g$。$f(x^\star+td)=f(x^\star)-t\|g\|^2+o(t)$，$t>0$ 夠小時小於 $f(x^\star)$。$\qquad\blacksquare$
+
+**二階必要。** $f\in C^2$ 時還有 $\nabla^2f(x^\star)\succeq0$。**證明**：若有 $d^\top\nabla^2f(x^\star)d<0$，Taylor 展開 $f(x^\star+td)=f(x^\star)+\tfrac{t^2}2d^\top\nabla^2f(x^\star)d+o(t^2)$ 在 $t$ 小時下降。$\qquad\blacksquare$
+
+**二階充分。** $\nabla f(x^\star)=0$ 且 $\nabla^2f(x^\star)\succ0$，則 $x^\star$ 是嚴格局部最小。**證明**：最小特徵值 $\lambda>0$，$f(x^\star+h)\ge f(x^\star)+\tfrac\lambda2\|h\|^2+o(\|h\|^2)$，$h$ 小時 $o$ 項壓不過二次項。$\qquad\blacksquare$
+
+必要和充分之間有缺口：$x^3$ 和 $x^4$ 在 $0$ 都有 $f'=f''=0$，一個不是極值，一個是。
+
+### 反函數和隱函數定理
+**反函數定理。** $F:\mathbb{R}^n\to\mathbb{R}^n$ 是 $C^1$ 而 $J_F(x_0)$ 可逆，則在 $x_0$ 附近 $F$ 有 $C^1$ 反函數，反函數的 Jacobian 是 $J_F^{-1}$。
+
+**隱函數定理。** $F(x,\theta)=0$，$F:\mathbb{R}^n\times\mathbb{R}^p\to\mathbb{R}^n$ 是 $C^1$，$F(x_0,\theta_0)=0$，$\partial F/\partial x$ 在該點可逆。則在 $\theta_0$ 附近有唯一的 $C^1$ 函數 $x(\theta)$ 使 $F(x(\theta),\theta)=0$，而且
+$$\frac{dx}{d\theta}=-\Big(\frac{\partial F}{\partial x}\Big)^{-1}\frac{\partial F}{\partial\theta}$$
+
+公式由對 $F(x(\theta),\theta)=0$ 全微分得到。
+
+**用處。** 把最優條件（KKT）當作 $F=0$，就能問「參數改一點，最優解怎樣改」。敏感度分析、均衡的比較靜態、決策導向學習裡「穿過優化問題做反向傳播」（differentiable optimization）都是這個公式。LP 的最優解是參數的分段常數函數，導數幾乎處處為零，所以 DFL 要用替代損失或平滑化。
+
+**例子。** $x(\theta)=\arg\min_x\tfrac12x^2+e^x-\theta x$。最優條件 $F=x+e^x-\theta=0$，$\partial F/\partial x=1+e^x>0$，所以 $x'(\theta)=\dfrac1{1+e^{x(\theta)}}$。不用解出 $x(\theta)$ 的公式就得到導數。
+
+### Lagrange 乘子從哪裡來
+最小化 $f(x)$ 受 $h(x)=0$（$h:\mathbb{R}^n\to\mathbb{R}^m$）。若 $J_h(x^\star)$ 列滿秩，隱函數定理保證可行域在 $x^\star$ 附近是光滑曲面，切空間是 $\{d:J_h(x^\star)d=0\}$。沿任何切方向目標的一階變化必須為零，即 $\nabla f(x^\star)$ 垂直於切空間，所以落在 $J_h^\top$ 的欄空間：
+$$\nabla f(x^\star)+J_h(x^\star)^\top\nu=0$$
+列滿秩這個假設就是限制規範（LICQ）。沒有它，乘子可能不存在。
+
+### 常見誤解
+- 均值定理對向量值函數不以等式成立。$f(t)=(\cos t,\sin t)$ 在 $[0,2\pi]$ 兩端相等，導數卻從不為零。只有不等式 $\|f(b)-f(a)\|\le\sup\|f'\|\,(b-a)$。
+- Taylor 展開是局部近似。步長太大時二次模型可能完全不準，所以 Newton 法要加線搜尋或信賴域。
+
+### 延伸閱讀
+- [Lebl《Basic Analysis I》](https://www.jirka.org/ra/realanal.pdf)：第 4 章（4.2 均值定理、4.3 Taylor、4.4 反函數定理）
+- [Lebl《Basic Analysis II》](https://www.jirka.org/ra/realanal2.pdf)：第 8 章（8.3 導數、8.5 反函數和隱函數定理、8.6 高階導數）
+- [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)：附錄 A.4

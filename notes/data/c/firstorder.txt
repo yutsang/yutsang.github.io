@@ -1,0 +1,90 @@
+### 這一章要拿到什麼
+六個核心收斂定理的完整證明。讀機器學習和大規模優化的文章，大部分分析都是它們的變形。先讀「梯度下降與一階方法」和「微分學」。
+
+### 兩個假設
+**$L$-smooth**：$\|\nabla f(x)-\nabla f(y)\|\le L\|x-y\|$。推出下降引理
+$$f(y)\le f(x)+\nabla f(x)^\top(y-x)+\tfrac L2\|y-x\|^2$$
+
+**$\mu$-強凸**：$f(y)\ge f(x)+\nabla f(x)^\top(y-x)+\tfrac\mu2\|y-x\|^2$。
+
+兩者分別給函數一個二次上界和二次下界。$C^2$ 時等價於 $\mu I\preceq\nabla^2f\preceq LI$。**條件數** $\kappa=L/\mu$。
+
+以下 $f^\star=\min f$，$x^\star$ 是一個最小點，$g_k=\nabla f(x_k)$。
+
+### 定理一：非凸光滑
+取 $x_{k+1}=x_k-g_k/L$，則
+$$\min_{k<K}\|g_k\|^2\le\frac{2L\,(f(x_0)-f^\star)}K$$
+
+**證明。** 下降引理給 $f(x_{k+1})\le f(x_k)-\|g_k\|^2/(2L)$。由 $0$ 到 $K-1$ 相加，左右相消得 $\frac1{2L}\sum\|g_k\|^2\le f(x_0)-f^\star$。最小值不超過平均。$\qquad\blacksquare$
+
+只能保證找到梯度小的點，可能是鞍點。
+
+### 定理二：凸光滑，$O(1/K)$
+同樣步長，
+$$f(x_K)-f^\star\le\frac{L\|x_0-x^\star\|^2}{2K}$$
+
+**證明。** 下降引理之後用凸性 $f(x_k)\le f^\star+g_k^\top(x_k-x^\star)$：
+$$f(x_{k+1})\le f^\star+g_k^\top(x_k-x^\star)-\frac{\|g_k\|^2}{2L}=f^\star+\frac L2\big(\|x_k-x^\star\|^2-\|x_{k+1}-x^\star\|^2\big)$$
+第二個等號是把 $x_{k+1}=x_k-g_k/L$ 代入展開驗證。對 $k$ 相加後望遠鏡消去，$\sum_{k=1}^K(f(x_k)-f^\star)\le\frac L2\|x_0-x^\star\|^2$。目標值單調下降，所以最後一項不超過平均。$\qquad\blacksquare$
+
+### 定理三：強凸，線性收斂
+$$f(x_{k})-f^\star\le(1-\mu/L)^k(f(x_0)-f^\star)$$
+
+**引理（Polyak–Łojasiewicz）。** $\|\nabla f(x)\|^2\ge2\mu(f(x)-f^\star)$。
+**證明**：強凸不等式兩邊對 $y$ 取最小，右邊最小點是 $y=x-\nabla f(x)/\mu$，得 $f^\star\ge f(x)-\|\nabla f(x)\|^2/(2\mu)$。$\qquad\blacksquare$
+
+**定理證明。** $f(x_{k+1})-f^\star\le f(x_k)-f^\star-\frac{\|g_k\|^2}{2L}\le(1-\tfrac\mu L)(f(x_k)-f^\star)$。$\qquad\blacksquare$
+
+要減少誤差到 $\epsilon$ 倍，需要約 $\kappa\ln(1/\epsilon)$ 步。PL 條件不要求凸，過參數化模型的分析常用它。
+
+### 定理四：不光滑凸，投影次梯度
+$C$ 閉凸，$\|g\|\le G$，$\|x_0-x^\star\|\le D$。迭代 $x_{k+1}=\Pi_C(x_k-\alpha g_k)$，$\alpha=D/(G\sqrt K)$，平均點 $\bar x=\frac1K\sum_{k<K}x_k$ 滿足
+$$f(\bar x)-f^\star\le\frac{DG}{\sqrt K}$$
+
+**證明。** 投影非擴張而且 $x^\star\in C$：
+$$\|x_{k+1}-x^\star\|^2\le\|x_k-x^\star\|^2-2\alpha g_k^\top(x_k-x^\star)+\alpha^2\|g_k\|^2$$
+次梯度不等式 $g_k^\top(x_k-x^\star)\ge f(x_k)-f^\star$。移項相加：
+$$\sum_{k<K}(f(x_k)-f^\star)\le\frac{D^2}{2\alpha}+\frac{\alpha G^2K}2=DG\sqrt K$$
+除以 $K$，再用 Jensen。$\qquad\blacksquare$
+
+次梯度步不一定下降，所以結論給平均點。
+
+### 定理五：隨機梯度
+$g_k$ 是隨機的，$\mathbb{E}[g_k\mid x_k]\in\partial f(x_k)$，$\mathbb{E}\|g_k\|^2\le G^2$。同樣步長下 $\mathbb{E}f(\bar x)-f^\star\le DG/\sqrt K$。
+
+**證明。** 把上面的不等式先對 $g_k$ 取條件期望，$\mathbb{E}[g_k|x_k]^\top(x_k-x^\star)\ge f(x_k)-f^\star$，再取全期望，其餘相同。$\qquad\blacksquare$
+
+這個速率和精確次梯度一樣。每步只看一個樣本時，成本降低很多。強凸時用 $\alpha_k\sim1/(\mu k)$ 可到 $O(1/k)$。Mini-batch、variance reduction（SVRG、SAGA）改善常數或恢復線性收斂。
+
+### 定理六：Frank–Wolfe
+$C$ 緊緻凸，直徑 $D$，$f$ 凸且 $L$-smooth。每步解線性子問題 $v_k=\arg\min_{v\in C}g_k^\top v$，再走 $x_{k+1}=x_k+\gamma_k(v_k-x_k)$，$\gamma_k=\frac2{k+2}$。則 $k\ge1$ 時
+$$f(x_k)-f^\star\le\frac{2LD^2}{k+2}$$
+
+**證明。** 記 $h_k=f(x_k)-f^\star$。下降引理和 $g_k^\top(v_k-x_k)\le g_k^\top(x^\star-x_k)\le-h_k$ 給
+$$h_{k+1}\le(1-\gamma_k)h_k+\tfrac{L D^2}2\gamma_k^2$$
+$k=0$ 時 $\gamma_0=1$，$h_1\le LD^2/2\le2LD^2/3$。設 $h_k\le\frac{2LD^2}{k+2}$，代入得 $h_{k+1}\le\frac{2LD^2(k+1)}{(k+2)^2}\le\frac{2LD^2}{k+3}$。$\qquad\blacksquare$
+
+不需要投影，只需要一個線性優化 oracle。交通均衡裡 oracle 就是最短路，所以這個老方法（1956）在交通分配和結構化機器學習裡很常用。
+
+### 加速、近端、鏡像
+**Nesterov 加速**：
+$$y_k=x_k+\tfrac{k-1}{k+2}(x_k-x_{k-1}),\qquad x_{k+1}=y_k-\tfrac1L\nabla f(y_k)$$
+凸光滑下誤差 $O(1/k^2)$，強凸版本每步收縮 $1-\sqrt{\mu/L}$。對只用梯度資訊的方法類，這兩個速率已經是最好的（有匹配下界）。
+
+**近端梯度**處理 $f+g$（$f$ 光滑，$g$ 簡單但不光滑）：$x_{k+1}=\operatorname{prox}_{g/L}(x_k-g_k/L)$，$\operatorname{prox}_{g}(v)=\arg\min_u g(u)+\tfrac12\|u-v\|^2$。$g=\lambda\|x\|_1$ 時是軟閾值（ISTA），加速版是 FISTA。收斂率和光滑情形相同。
+
+**鏡像下降**把歐氏距離換成 Bregman 距離。單純形上用熵，得到 exponentiated gradient：$x_{k+1,i}\propto x_{k,i}e^{-\alpha g_{k,i}}$，界對維度只依賴 $\sqrt{\ln n}$。線上學習的 Hedge 算法就是它。
+
+### 速率總表
+| 函數類 | 方法 | 誤差 |
+|---|---|---|
+| 非凸光滑 | GD | $\|\nabla f\|^2=O(1/k)$ |
+| 凸 Lipschitz | 次梯度 | $O(1/\sqrt k)$ |
+| 凸光滑 | GD | $O(1/k)$ |
+| 凸光滑 | Nesterov | $O(1/k^2)$ |
+| 強凸光滑 | GD | $(1-1/\kappa)^k$ |
+| 強凸光滑 | Nesterov | $(1-1/\sqrt\kappa)^k$ |
+
+### 延伸閱讀
+- [Bubeck](https://arxiv.org/pdf/1405.4980)：第 3 章（3.1 次梯度、3.2 光滑、3.3 Frank–Wolfe、3.5 下界、3.7 加速）、第 4 章鏡像下降、第 6 章隨機方法
+- [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)：9.3 梯度下降

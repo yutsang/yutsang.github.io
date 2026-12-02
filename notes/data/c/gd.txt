@@ -1,0 +1,68 @@
+### 這一章要拿到什麼
+知道步長怎樣選、各類函數的收斂速度、隨機版本和投影版本。機器學習訓練和大規模優化都靠它。
+
+### 基本更新
+$$x_{k+1}=x_k-\eta_k\nabla f(x_k)$$
+
+### 兩個性質決定速度
+- **$L$-smooth**：$\|\nabla f(x)-\nabla f(y)\|\le L\|x-y\|$。彎度有上限。
+- **$\mu$-strongly convex**：$f$ 至少像 $\tfrac\mu2\|x\|^2$ 一樣彎。
+
+$\kappa=L/\mu$ 叫條件數，越大越難。
+
+### 收斂速度
+| 函數類型 | 方法 | $f(x_k)-f^\star$ |
+|---|---|---|
+| 凸、$L$-smooth | 梯度下降 $\eta=1/L$ | $\le \dfrac{L\|x_0-x^\star\|^2}{2k}$，即 $O(1/k)$ |
+| 凸、$L$-smooth | Nesterov 加速 | $O(1/k^2)$ |
+| $\mu$-強凸、$L$-smooth | 梯度下降 | 線性收斂，約 $(1-\mu/L)^k$ |
+| 凸但不可微 | 次梯度法 | $O(1/\sqrt k)$ |
+| 凸、梯度有噪音 | SGD | $O(1/\sqrt k)$ |
+
+「線性收斂」是指誤差按固定比例縮小，在對數圖上是直線，是很快的那種。
+
+### 逐步看步長的影響
+$f(x)=x^2$，$\nabla f=2x$，$L=2$，由 $x_0=8$ 開始。
+
+- $\eta=0.25$：$x_{k+1}=0.5x_k$，得 8、4、2、1，收斂。
+- $\eta=0.5=1/L$：一步到 0。
+- $\eta=1$：$x_{k+1}=-x_k$，在 8 和 $-8$ 之間跳。
+- $\eta>1$：發散。
+
+### 有限制時：投影梯度
+$$x_{k+1}=\Pi_C\big(x_k-\eta\nabla f(x_k)\big)$$
+
+$\Pi_C$ 是投影到可行集。投影便宜（盒子、單純形、球）時很好用。
+
+### 隨機梯度下降
+$f(x)=\frac1N\sum_i f_i(x)$ 時，每步只抽一小批算梯度。單步便宜很多，代價是有噪音，步長要逐漸減小或配合 momentum、Adam。
+
+### 試一試
+```python
+import numpy as np
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(200, 3))
+y = X @ np.array([2.0, -1.0, 0.5]) + 0.1 * rng.normal(size=200)
+
+w = np.zeros(3)
+L = np.linalg.eigvalsh(X.T @ X / len(y)).max()   # smoothness 常數
+for k in range(200):
+    w -= (1 / L) * X.T @ (X @ w - y) / len(y)
+print(w)   # 接近 [2, -1, 0.5]
+```
+把步長改成 `2.5 / L` 看看會怎樣。
+
+### 其他名字
+- **Newton 法**：用 Hessian，步數少但每步貴。
+- **內點法**：用 Newton 步處理有限制的問題。
+- **PDHG**：同時更新原變數和對偶變數，GPU 解 LP 的基礎。
+- **Mirror descent**：換一種量距離的方式，單純形上很自然。
+
+### 讀論文時會看到
+*iteration complexity*（要多少步達到 $\varepsilon$ 精度）、*oracle complexity*、*variance reduction*、*step size schedule*、*non-asymptotic rate*。
+
+### 延伸閱讀
+- [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)：9.3 梯度下降、9.5 Newton、11 章內點法
+- [Bubeck《Convex Optimization: Algorithms and Complexity》](https://arxiv.org/abs/1405.4980)：收斂速度的證明寫得清楚
+- [Mathematics for Machine Learning](https://mml-book.github.io/book/mml-book.pdf)：第 7 章

@@ -1,0 +1,47 @@
+### 這一章要拿到什麼
+知道「數據有限」帶來的誤差有多大、怎樣縮小。SAA、bandit、regret 分析、泛化界都建在這上面。
+
+### 估計量的好壞
+用樣本算出的 $\hat\theta$ 估計真值 $\theta$。
+
+$$\underbrace{\mathbb{E}[(\hat\theta-\theta)^2]}_{\text{均方誤差}}=\underbrace{(\mathbb{E}\hat\theta-\theta)^2}_{\text{偏差}^2}+\underbrace{\mathrm{Var}(\hat\theta)}_{\text{變異}}$$
+
+模型越複雜通常偏差越小、變異越大。正則化是故意加一點偏差換取少很多的變異。
+
+### 大數法則和中央極限定理
+$\bar X_n=\frac1n\sum X_i$。
+
+- **大數法則**：$n\to\infty$ 時 $\bar X_n\to\mu$。
+- **中央極限定理**：$\sqrt n(\bar X_n-\mu)\to N(0,\sigma^2)$（分佈收斂）。
+
+所以誤差大約是 $\sigma/\sqrt n$。**想把誤差減半，要四倍數據。**
+
+**例子。** 某段路行車時間標準差 10 分鐘。有 100 筆紀錄時，標準誤差是 1 分鐘，95% 信賴區間約為 $\bar X\pm 1.96$ 分鐘。有 400 筆時約 $\pm 0.98$ 分鐘。
+
+### 集中不等式
+中央極限定理是「$n$ 很大時」的結果。論文要的常是固定 $n$ 就成立的保證。
+
+**Hoeffding。** $X_i\in[0,1]$ 且 iid，則
+
+$$P(|\bar X_n-\mu|\ge\varepsilon)\le 2e^{-2n\varepsilon^2}$$
+
+反過來解，想以 95% 把握令誤差小於 0.05，需要 $n\ge \ln(2/0.05)/(2\times0.05^2)\approx 738$。
+
+**Union bound。** $P(\cup_i A_i)\le\sum_i P(A_i)$。同時比較 $K$ 個方案時，用它把保證擴到全部，代價只是 $\ln K$ 倍。
+
+### 最大似然
+選令觀察數據出現機率最大的參數。常態誤差下，最大似然等於最小平方；Bernoulli 結果下，等於最小化交叉熵。
+
+### 訓練誤差和測試誤差
+用同一批數據挑參數又評估，結果必然偏樂觀。要分開訓練、驗證、測試數據。時間序列數據要按時間切，不能隨機打亂，否則等於偷看未來。
+
+### 常見誤解
+- 95% 信賴區間的意思是「這個造區間的方法，長期有 95% 會蓋住真值」，不是「真值有 95% 機率落在這一個區間」。
+- 樣本大不能修正有偏的抽樣方式。
+
+### 讀論文時會看到
+*consistent estimator*（一致估計）、*finite-sample guarantee*、*$O_p(1/\sqrt n)$*、*generalization bound*（泛化界）、*out-of-sample performance*。
+
+### 延伸閱讀
+- [Mathematics for Machine Learning](https://mml-book.github.io/book/mml-book.pdf)：第 8 章
+- [Harchol-Balter](https://www.cs.cmu.edu/~harchol/Probability/chapters/HarcholBalterWholeBook.pdf)：第 15、16 章（估計）、第 18、19 章（尾部界和信賴區間）

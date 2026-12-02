@@ -1,0 +1,89 @@
+### 這一章要拿到什麼
+「線性代數」那章教怎樣用，這一章證明它為甚麼成立。秩–零度定理、列秩等於欄秩、投影定理是 LP 理論和統計裡反覆引用的三件事。
+
+### 向量空間、基底、維度
+**向量空間**是一個可以做加法和純量乘法、而且滿足通常運算律的集合。$\mathbb{R}^n$、所有 $m\times n$ 矩陣、所有次數不超過 $d$ 的多項式、$[0,1]$ 上的連續函數都是。**子空間**是對這兩種運算封閉的非空子集。
+
+- $v_1,\dots,v_k$ 的**張成** $\operatorname{span}$ 是它們所有線性組合。
+- **線性獨立**：$\sum\alpha_iv_i=0$ 只有 $\alpha=0$ 一解。
+- **基底**：線性獨立而且張成整個空間。
+
+**交換引理。** 若 $k$ 個向量張成 $V$，則 $V$ 中任何線性獨立組最多 $k$ 個向量。
+
+**證明。** 設 $u_1,\dots,u_{k+1}\in V$，寫成 $u_j=\sum_{i=1}^kA_{ij}v_i$。$A$ 是 $k\times(k+1)$ 矩陣，齊次方程 $A\alpha=0$ 未知數比方程多，由消去法有非零解。於是 $\sum_j\alpha_ju_j=\sum_i(A\alpha)_iv_i=0$，$u_j$ 線性相關。$\qquad\blacksquare$
+
+推論：同一空間的任兩個基底元素個數相同，這個數叫**維度**。$n$ 維空間裡 $n$ 個線性獨立的向量自動是基底。
+
+### 線性映射和秩–零度定理
+$T:V\to W$ 線性：$T(\alpha u+\beta v)=\alpha Tu+\beta Tv$。選定基底後就是矩陣。
+
+- **核**（null space）$\ker T=\{v:Tv=0\}$。
+- **像**（range）$\operatorname{im}T=\{Tv\}$，其維度叫**秩**。
+- $T$ 單射當且僅當 $\ker T=\{0\}$。
+
+**秩–零度定理。** $\dim V=\dim\ker T+\dim\operatorname{im}T$。
+
+**證明。** 取 $\ker T$ 的基底 $u_1,\dots,u_p$，擴充成 $V$ 的基底 $u_1,\dots,u_p,w_1,\dots,w_q$。只需證 $Tw_1,\dots,Tw_q$ 是像的基底。
+張成：任意 $v=\sum a_iu_i+\sum b_jw_j$，$Tv=\sum b_jTw_j$。
+獨立：若 $\sum b_jTw_j=0$，則 $\sum b_jw_j\in\ker T$，可寫成 $\sum a_iu_i$。由整個基底的線性獨立，所有係數為零。$\qquad\blacksquare$
+
+推論：$n\times n$ 矩陣單射、滿射、可逆三者等價。無限維沒有這回事。
+
+**列秩等於欄秩。** $\operatorname{rank}A=\operatorname{rank}A^\top$。
+
+**證明。** 設 $A$ 的各欄張成的空間維度是 $r$，取一組基底排成 $B\in\mathbb{R}^{m\times r}$，則 $A=BC$，$C\in\mathbb{R}^{r\times n}$。$A$ 的每一列是 $C$ 各列的線性組合，所以列空間維度 $\le r$。對 $A^\top$ 做同樣論證得反向不等式。$\qquad\blacksquare$
+
+### 解 Ax = b
+$Ax=b$ 有解當且僅當 $b$ 在 $A$ 的欄空間。解集是 $x_0+\ker A$，一個平移了的子空間（仿射子空間），維度 $n-\operatorname{rank}A$。
+
+LP 標準形 $Ax=b$、$x\ge0$ 中 $A$ 是 $m\times n$ 且列滿秩。選 $m$ 個線性獨立的欄組成 $B$，令其餘變數為零，得 $x_B=B^{-1}b$，這是**基本解**；若 $x_B\ge0$ 就是基本可行解，對應多面體的頂點。
+
+### 內積空間
+內積 $\langle x,y\rangle$ 對稱、雙線性、正定，導出範數 $\|x\|=\sqrt{\langle x,x\rangle}$。
+
+**Cauchy–Schwarz。** $|\langle x,y\rangle|\le\|x\|\,\|y\|$，等號當且僅當兩者線性相關。
+
+**證明。** $y=0$ 顯然。否則對任意 $t$，$0\le\|x-ty\|^2=\|x\|^2-2t\langle x,y\rangle+t^2\|y\|^2$。取 $t=\langle x,y\rangle/\|y\|^2$ 得 $0\le\|x\|^2-\dfrac{\langle x,y\rangle^2}{\|y\|^2}$。$\qquad\blacksquare$
+
+三角不等式由它推出：$\|x+y\|^2\le\|x\|^2+2\|x\|\|y\|+\|y\|^2$。
+
+**常用恆等式。** $\|x+y\|^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2$。梯度下降分析裡幾乎每個證明都是展開 $\|x_{k+1}-x^\star\|^2$。
+
+### 正交和投影
+**Gram–Schmidt。** 由線性獨立的 $a_1,a_2,\dots$ 逐個減去在前面方向上的分量，再單位化：
+$$\tilde q_k=a_k-\sum_{j<k}\langle a_k,q_j\rangle q_j,\qquad q_k=\tilde q_k/\|\tilde q_k\|$$
+矩陣寫法是 $A=QR$。所以任何有限維子空間有標準正交基底。
+
+**投影定理（子空間版）。** $S$ 是有限維子空間，任意 $b$。存在唯一 $p\in S$ 使 $b-p\perp S$，而且 $p$ 是 $S$ 中離 $b$ 最近的點。
+
+**證明。** 取 $S$ 的標準正交基底 $q_j$，令 $p=\sum\langle b,q_j\rangle q_j$，直接驗得 $\langle b-p,q_i\rangle=0$。對任意 $s\in S$，$p-s\in S$ 和 $b-p$ 垂直，由畢氏定理
+$$\|b-s\|^2=\|b-p\|^2+\|p-s\|^2\ge\|b-p\|^2$$
+等號當且僅當 $s=p$。$\qquad\blacksquare$
+
+**最小平方。** $\min\|Ax-b\|^2$ 就是把 $b$ 投影到 $A$ 的欄空間。垂直條件 $A^\top(b-Ax)=0$ 給出**正規方程** $A^\top Ax=A^\top b$。$A$ 欄滿秩時 $x=(A^\top A)^{-1}A^\top b$，投影矩陣 $P=A(A^\top A)^{-1}A^\top$ 滿足 $P^2=P=P^\top$。
+
+數值上不要真的去求 $(A^\top A)^{-1}$：條件數會平方。用 QR 或 Cholesky。
+
+### 四個基本子空間
+$A\in\mathbb{R}^{m\times n}$，秩 $r$。
+
+| 子空間 | 住在 | 維度 |
+|---|---|---|
+| 欄空間 $\operatorname{im}A$ | $\mathbb{R}^m$ | $r$ |
+| 左零空間 $\ker A^\top$ | $\mathbb{R}^m$ | $m-r$ |
+| 列空間 $\operatorname{im}A^\top$ | $\mathbb{R}^n$ | $r$ |
+| 零空間 $\ker A$ | $\mathbb{R}^n$ | $n-r$ |
+
+$\ker A=(\operatorname{im}A^\top)^\perp$，$\ker A^\top=(\operatorname{im}A)^\perp$。
+
+**Fredholm 擇一。** 下面恰好一個成立：(i) $Ax=b$ 有解；(ii) 存在 $y$ 使 $A^\top y=0$ 而 $b^\top y\ne0$。
+
+**證明。** (i) 即 $b\in\operatorname{im}A=(\ker A^\top)^\perp$；(ii) 即 $b$ 和 $\ker A^\top$ 中某向量不垂直。兩者互為否定。$\qquad\blacksquare$
+
+加上 $x\ge0$ 之後，這個定理變成 **Farkas 引理**，是 LP 對偶的根（見「多面體理論」）。
+
+### 行列式
+行列式是欄向量的多重線性、反對稱函數，$\det I=1$。$\det(AB)=\det A\det B$；$A$ 可逆當且僅當 $\det A\ne0$；$|\det A|$ 是單位立方體經 $A$ 變換後的體積。**Cramer 法則**：$x_i=\det A_i/\det A$，$A_i$ 是把第 $i$ 欄換成 $b$。計算上很少用，理論上很有用：整數矩陣 $\det A=\pm1$ 時整數右端給整數解，全單模性就靠這一點。
+
+### 延伸閱讀
+- [Axler《Linear Algebra Done Right》第四版](https://linear.axler.net/LADR4e.pdf)（免費）：第 1 至 3 章（向量空間、有限維、線性映射）、第 6 章內積空間

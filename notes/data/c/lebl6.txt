@@ -1,0 +1,126 @@
+> 改寫自 Jiří Lebl《Basic Analysis I》第 5 章（[原書](https://www.jirka.org/ra/)，CC BY-SA 4.0 或 CC BY-NC-SA 4.0）。這裡譯成中文並重新組織，刪去習題和部分例子；標「補」的證明和說明是改寫時加的。本章沿用相同授權。
+
+### 5.1 Darboux 和
+
+積分在直觀上是「曲線下的面積」。它和反導數是兩回事，兩者相關是要證明的定理。
+
+$[a,b]$ 的**分割** $P$ 是有限點列 $a=x_0<x_1<\dots<x_n=b$，記 $\Delta x_i=x_i-x_{i-1}$。對有界的 $f$，在每段取 $m_i=\inf f$、$M_i=\sup f$，定義
+
+$$L(P,f)=\sum_im_i\Delta x_i,\qquad U(P,f)=\sum_iM_i\Delta x_i.$$
+
+若 $m\le f\le M$，則 $m(b-a)\le L(P,f)\le U(P,f)\le M(b-a)$。所以可以定義**下積分** $\underline{\int}f=\sup_PL(P,f)$ 和**上積分** $\overline{\int}f=\inf_PU(P,f)$。
+
+若 $\tilde P\supset P$，叫**加細**。
+
+**命題。** 加細令下和不減、上和不增。因為把一段切開後，每小段的下確界不小於原段的下確界。
+
+**命題。** $\underline{\int}f\le\overline{\int}f$。
+
+證明：任取 $P_1,P_2$，令 $\tilde P=P_1\cup P_2$，則 $L(P_1,f)\le L(\tilde P,f)\le U(\tilde P,f)\le U(P_2,f)$。任何下和不超過任何上和，取 sup 和 inf。∎
+
+### 5.1 Riemann 積分
+
+**定義。** 有界函數 $f$ 的上下積分相等時叫 **Riemann 可積**，共同值記作 $\int_a^bf$。可積函數的集合記作 $\mathcal R[a,b]$。
+
+並非都相等。Dirichlet 函數在每一段上 $m_i=0$、$M_i=1$，下積分是 0、上積分是 1。
+
+**判別法。** 若對任何 $\varepsilon>0$ 有分割使 $U(P,f)-L(P,f)<\varepsilon$，則 $f$ 可積。
+
+**例。** $f=1$（$x<1$）、$1/2$（$x=1$）、$0$（$x>1$）在 $[0,2]$ 上。取 $P=\{0,1-\varepsilon,1+\varepsilon,2\}$，得 $L=1-\varepsilon$、$U=1+\varepsilon$。故可積且 $\int=1$。
+
+**例。** $1/(1+x)$ 在 $[0,b]$ 上遞減。等分 $n$ 段，$U-L$ 是疊套和，等於 $\dfrac{b^2}{n(b+1)}$，可任意小。
+
+約定 $\int_a^af=0$、$\int_a^bf=-\int_b^af$。
+
+### 5.2 積分的性質
+
+**可加性。** $a<b<c$ 時，$f$ 在 $[a,c]$ 可積當且僅當在 $[a,b]$ 和 $[b,c]$ 都可積，而且 $\int_a^c=\int_a^b+\int_b^c$。
+
+證明先對上下積分建立可加性（只需考慮包含 $b$ 的分割，因為加入 $b$ 是加細），再由 $\underline{\int}\le\overline{\int}$ 在兩段上分別成立，推出兩段各自相等。
+
+**線性。** $\int(\alpha f)=\alpha\int f$、$\int(f+g)=\int f+\int g$。
+
+補：每段上 $\sup(f+g)\le\sup f+\sup g$、$\inf(f+g)\ge\inf f+\inf g$，所以 $\underline{\int}f+\underline{\int}g\le\underline{\int}(f+g)\le\overline{\int}(f+g)\le\overline{\int}f+\overline{\int}g$。$f,g$ 可積時兩端相等。（先取 $P_1\cup P_2$ 再取極值。）∎ 對上下積分本身一般只有不等號。
+
+**單調性。** $f\le g$ 則 $\int f\le\int g$。特別地 $|f|\le M$ 推出 $\left|\int_a^bf\right|\le M(b-a)$。
+
+### 5.2 哪些函數可積
+
+**引理。** 連續函數可積。
+
+證明：$f$ 在 $[a,b]$ **一致**連續，取 $\delta$ 使 $|x-y|<\delta$ 時 $|f(x)-f(y)|<\varepsilon/(b-a)$。令每段短於 $\delta$。由極值定理 $M_i,m_i$ 取得到，故 $M_i-m_i<\varepsilon/(b-a)$，從而 $U-L<\varepsilon$。∎
+
+這裡看得到第 3 章的兩個定理如何接上。
+
+**引理。** $f$ 有界，在每個 $[a_n,b_n]\subset(a,b)$ 可積，$a_n\to a$、$b_n\to b$，則 $f\in\mathcal R[a,b]$ 且 $\int_a^bf=\lim\int_{a_n}^{b_n}f$。證明的要點是兩端被丟掉的部分至多 $M(a_n-a)$ 和 $M(b-b_n)$。
+
+**定理。** 只有有限個不連續點的有界函數可積。在不連續點處把區間切開，每段用上面的引理，再用可加性。
+
+改變有限個點的值，不影響可積性和積分值。
+
+**命題。** 單調函數可積。補：設遞增，等分 $n$ 段，$U-L=\sum(f(x_i)-f(x_{i-1}))\dfrac{b-a}n=\dfrac{(f(b)-f(a))(b-a)}n\to0$。∎
+
+### 5.3 微積分基本定理
+
+**第一形式。** $F$ 在 $[a,b]$ 連續、$(a,b)$ 可微，$f\in\mathcal R[a,b]$ 且 $f=F'$ 在 $(a,b)$ 上成立，則
+
+$$\int_a^bf=F(b)-F(a).$$
+
+證明：任取分割，每段用中值定理得 $c_i$ 使 $F(x_i)-F(x_{i-1})=f(c_i)\Delta x_i$，所以它夾在 $m_i\Delta x_i$ 和 $M_i\Delta x_i$ 之間。求和後左邊疊套，$L(P,f)\le F(b)-F(a)\le U(P,f)$。對 $P$ 取 sup 和 inf。∎
+
+**第二形式。** $f\in\mathcal R[a,b]$，令 $F(x)=\int_a^xf$。則 $F$ 連續；若 $f$ 在 $c$ 連續，則 $F'(c)=f(c)$。
+
+證明：$|f|\le M$ 給 $|F(x)-F(y)|\le M|x-y|$，所以 $F$ 是 Lipschitz。若 $f$ 在 $c$ 連續，在 $c$ 附近 $f(c)-\varepsilon<f<f(c)+\varepsilon$，於是
+
+$$\left|\frac{F(x)-F(c)}{x-c}-f(c)\right|=\left|\frac1{x-c}\int_c^x\big(f-f(c)\big)\right|\le\varepsilon.\qquad\blacksquare$$
+
+不連續時會怎樣？$f$ 取 $-1$（$x<0$）、$1$（$x\ge0$），則 $\int_0^xf=|x|$ 在 0 不可微。反方向不成立：$g$ 只在 0 取 1、其餘為 0，$\int_0^xg\equiv0$ 在 0 可微。
+
+很多積分沒有初等的閉式解，這並不表示它們有缺陷。$\ln x$ 本身就可以定義為一個積分，誤差函數 $\operatorname{erf}$ 也是。
+
+### 5.3 變量代換
+
+$g\in C^1[a,b]$，$f$ 連續且 $g$ 的值域在其定義區間內，則
+
+$$\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.$$
+
+證明：令 $F(y)=\int_{g(a)}^yf$。鏈式法則給 $(F\circ g)'=f(g)\,g'$，再用基本定理第一形式。∎
+
+**要檢查假設。** 對 $\int_{-1}^1\dfrac{\ln|x|}x\,dx$ 令 $u=\ln|x|$ 會「算出」0。這個積分根本沒有意義：被積函數在 0 附近無界，代換函數也不連續。
+
+### 5.4 對數和指數
+
+用積分可以嚴格定義它們。令 $L(x)=\int_1^x\dfrac{dt}t$。
+
+- $L(1)=0$、$L'(x)=1/x>0$，所以嚴格遞增。
+- 代換 $u=yt$ 得 $L(xy)=L(x)+L(y)$。
+- $L(2^n)=nL(2)\to\infty$，由介值定理 $L$ 是 $(0,\infty)$ 到 $\mathbb{R}$ 的雙射。
+- 有理數 $q$ 有 $L(x^q)=qL(x)$。
+
+令 $E=L^{-1}$，由反函數定理 $E'=E$、$E(0)=1$，且 $E(x+y)=E(x)E(y)$。唯一性：若 $F'=F$、$F(0)=1$，則 $\big(F(x)E(-x)\big)'=0$，所以 $F(x)E(-x)=1$，從而 $F=E$。∎
+
+於是可對任意實數指數定義 $x^y=\exp(y\ln x)$（$x>0$），$e=\exp(1)$。
+
+### 5.5 瑕積分
+
+**定義。** $\int_a^\infty f=\lim_{c\to\infty}\int_a^cf$；有限端點處無界時類似地取極限。
+
+**$p$ 測試。** $\int_1^\infty x^{-p}dx$ 在 $p>1$ 時等於 $\dfrac1{p-1}$，$p\le1$ 發散。$\int_0^1x^{-p}dx$ 在 $0<p<1$ 時等於 $\dfrac1{1-p}$，$p\ge1$ 發散。
+
+$f\ge0$ 時 $\int_a^\infty f=\sup_x\int_a^xf$。**比較測試**：$|f|\le g$ 且 $\int g$ 收斂，則 $\int f$ 收斂且 $\left|\int f\right|\le\int g$。證明是用尾部 $\int_b^cg<\varepsilon$ 驗證 Cauchy 條件。
+
+兩端都瑕時兩個極限要**獨立**取。$f=x/|x|$ 的對稱極限 $\lim\int_{-a}^af=0$，但 $\int_{-\infty}^\infty f$ 發散。同樣不能把發散的兩部分拆開，$\int_2^\infty\dfrac{2}{x^2-1}$ 收斂，拆成 $\dfrac1{x-1}-\dfrac1{x+1}$ 分別積分會得到 $\infty-\infty$。
+
+**sinc 函數。** $\int\dfrac{\sin x}x$ 收斂（正負面積相消，類似交錯級數），但 $\int\left|\dfrac{\sin x}x\right|=\infty$。這是條件收斂的連續版本。機率裡期望存在要求 $\int|x|\,dF<\infty$，條件收斂不算。
+
+### 5.5 積分測試
+
+**命題。** $f$ 在 $[k,\infty)$ 非負遞減，則 $\sum_{n=k}^\infty f(n)$ 和 $\int_k^\infty f$ 同斂散，且收斂時
+
+$$\int_k^\infty f\le\sum_{n=k}^\infty f(n)\le f(k)+\int_k^\infty f.$$
+
+來自 $\int_n^{n+1}f\le f(n)\le\int_{n-1}^nf$。
+
+它還能估計和。對 $\sum1/n^2$，$\dfrac1k+\sum_{n<k}\dfrac1{n^2}$ 的誤差不超過 $1/k^2$。取 $k=10$ 得總和在 1.6397 到 1.6498 之間，真值 $\pi^2/6\approx1.6449$。
+
+regret 分析裡常見的 $\sum_{t\le T}1/\sqrt t\le2\sqrt T$ 就是這樣來的：遞減函數的和不超過積分 $\int_0^Tt^{-1/2}dt$。
