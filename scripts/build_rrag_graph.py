@@ -14,6 +14,10 @@ from pathlib import Path
 
 WIKILINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 
+# Pages named after a school or its departments (course source pages and the school
+# entity page) stay out of the public graph. Links to them drop out with them.
+EXCLUDED_ID = re.compile(r"^(hkust|ieda|isom)(-|$)", re.IGNORECASE)
+
 
 def group_of(rel: Path) -> str:
     parts = rel.parts
@@ -27,7 +31,7 @@ def main() -> None:
     if not wiki.is_dir():
         sys.exit(f"no wiki/ directory under {sys.argv[1]}")
 
-    pages = sorted(wiki.rglob("*.md"))
+    pages = [p for p in sorted(wiki.rglob("*.md")) if not EXCLUDED_ID.match(p.stem)]
     nodes = []
     by_key = {}
     for p in pages:
