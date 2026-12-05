@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <title data-title-en="Document Parser Selector - Yuu" data-title-zh="文件解析工具選擇器 - Yuu">Document Parser Selector - Yuu</title>
+    <meta name="description" content="Pick a document-parsing stack (MarkItDown, PaddleOCR, MinerU, Docling) by your actual inputs and constraints — grounded in the comparison at /insights/ocr-tools-comparison/.">
+    <link rel="canonical" href="https://ytsang.com/projects/doc-parser-selector/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/site.css?v=11">
+    <script src="/js/i18n.js?v=2"></script>
+    <style>
+        /* Page-specific: reuses site.css tokens (--color-*, --font-*), no new palette */
+        .selector-wrap { max-width: 46rem; }
+        .option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; margin-top: 1.25rem; }
+        .opt { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.75rem 0.9rem; border: 1px solid var(--color-border); border-radius: var(--radius); cursor: pointer; background: var(--color-bg); transition: border-color 0.15s ease, background 0.15s ease; }
+        .opt:hover { border-color: var(--color-text-muted); }
+        .opt.checked { border-color: var(--color-accent); background: var(--color-accent-soft); }
+        .opt input { margin-top: 0.2rem; accent-color: var(--color-accent); flex-shrink: 0; }
+        .opt .t { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 500; color: var(--color-text); display: block; }
+        .opt .d { font-family: var(--font-sans); font-size: 0.74rem; color: var(--color-text-muted); margin-top: 0.15rem; display: block; }
+
+        .selector-step { margin-bottom: 2.25rem; }
+        .selector-step h3 { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.4rem; }
+
+        .results { display: grid; gap: 0.9rem; margin-top: 1.25rem; }
+        .result-card { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.1rem 1.3rem; background: var(--color-bg); position: relative; }
+        .result-card.top { border-color: var(--color-accent); border-width: 2px; }
+        .result-card.top::before {
+            content: "Recommended"; position: absolute; top: -0.6rem; left: 1rem;
+            background: var(--color-accent); color: var(--color-bg);
+            font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 0.15rem 0.55rem; border-radius: var(--radius);
+        }
+        html[lang="zh"] .result-card.top::before { content: "推薦"; }
+        .result-card .result-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; flex-wrap: wrap; }
+        .result-card h4 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; margin: 0; }
+        .result-card .score { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); }
+        .result-card .why { font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.55; margin: 0 0 0.7rem; }
+        .result-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .result-tags .tag.warn { border-color: var(--color-accent); color: var(--color-accent); }
+
+        .selector-note { font-family: var(--font-sans); font-size: 0.82rem; color: var(--color-text-muted); margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+        .selector-note a { color: var(--color-accent); }
+    </style>
+</head>
+<body>
+    <nav class="nav" aria-label="Primary">
+        <div class="nav-container">
+            <a class="nav-brand" href="/index.html">Yuu</a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="primary-nav">
+                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
+                <a href="/projects/" class="active"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
+                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
+                <button type="button" class="lang-toggle" aria-label="Switch language"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-title"><span data-lang="en">Document Parser Selector</span><span data-lang="zh">文件解析工具選擇器</span></div>
+        <p class="hero-subtitle">
+            <span data-lang="en">Four real open-source tools, scored by your inputs and constraints — the reasoning is straight from the comparison write-up, just made interactive.</span>
+            <span data-lang="zh">四個真實的開源工具，按你的輸入與限制計分，邏輯完全來自比較文章，只是變成互動版。</span>
+        </p>
+    </section>
+
+    <section class="section">
+        <div class="container selector-wrap">
+            <div class="section-head">
+                <div class="section-head__lead">
+                    <div class="section-kicker">§ 01 / <span data-lang="en">Inputs</span><span data-lang="zh">輸入</span></div>
+                    <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">What are you feeding it?</span><span data-lang="zh">你餵的是什麼文件？</span></h2>
+                </div>
+            </div>
+
+            <fieldset class="option-grid" id="inputTypes" style="border:none; padding:0; margin:0;">
+                <label class="opt"><input type="checkbox" value="office" checked><span><span class="t"><span data-lang="en">Office docs &amp; clean digital PDFs</span><span data-lang="zh">Office 文件與乾淨的 PDF</span></span><span class="d"><span data-lang="en">DOCX, XLSX, PPTX, text-layer PDFs</span><span data-lang="zh">DOCX、XLSX、PPTX、有文字層的 PDF</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="scans"><span><span class="t"><span data-lang="en">Scans or photographed pages</span><span data-lang="zh">掃描件或者相片</span></span><span class="d"><span data-lang="en">No text layer — needs real OCR</span><span data-lang="zh">沒有文字層，需要真正的 OCR</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="hardest"><span><span class="t"><span data-lang="en">Hard layouts: tables, formulas, multi-column</span><span data-lang="zh">難版面：表格、公式、多欄</span></span><span class="d"><span data-lang="en">Technical papers, dense financial reports</span><span data-lang="zh">技術論文、密集財務報告</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="broad"><span><span class="t"><span data-lang="en">Many formats beyond PDF</span><span data-lang="zh">超出 PDF 的多種格式</span></span><span class="d"><span data-lang="en">Email, audio, video, XBRL, EPUB</span><span data-lang="zh">Email、音訊、影片、XBRL、EPUB</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="cjk"><span><span class="t"><span data-lang="en">Mostly Chinese-language documents</span><span data-lang="zh">主要為中文文件</span></span><span class="d"><span data-lang="en">Incl. Traditional/Simplified mix, handwriting</span><span data-lang="zh">包括繁簡混排和手寫文件</span></span></span></label>
+            </fieldset>
+
+            <div class="selector-step" style="margin-top:2.5rem;">
+                <div class="section-kicker">§ 02 / <span data-lang="en">Priority</span><span data-lang="zh">優先次序</span></div>
+                <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">What matters most?</span><span data-lang="zh">你最重視哪一項？</span></h2>
+                <fieldset class="option-grid" id="priority" style="border:none; padding:0; margin-top:1.25rem;">
+                    <label class="opt"><input type="radio" name="priority" value="simplicity" checked><span><span class="t"><span data-lang="en">Least setup</span><span data-lang="zh">最少設定</span></span><span class="d"><span data-lang="en">One pip install, zero decisions</span><span data-lang="zh">一句 pip install，零決策</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="accuracy"><span><span class="t"><span data-lang="en">Peak table/formula accuracy</span><span data-lang="zh">表格／公式準確度最高</span></span><span class="d"><span data-lang="en">Squeeze every point out of hard documents</span><span data-lang="zh">在難文件上榨盡每一分準確度</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="license"><span><span class="t"><span data-lang="en">Permissive license</span><span data-lang="zh">授權寬鬆</span></span><span class="d"><span data-lang="en">Shipping to customers, no AGPL question</span><span data-lang="zh">要出貨給客戶，不想有 AGPL 問題</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="rag"><span><span class="t"><span data-lang="en">RAG framework integration</span><span data-lang="zh">RAG 框架整合</span></span><span class="d"><span data-lang="en">LangChain, LlamaIndex, Haystack, MCP</span><span data-lang="zh">LangChain、LlamaIndex、Haystack、MCP</span></span></span></label>
+                </fieldset>
+            </div>
+
+            <div class="selector-step">
+                <div class="section-kicker">§ 03 / <span data-lang="en">Constraints</span><span data-lang="zh">限制</span></div>
+                <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">Anything else to rule out?</span><span data-lang="zh">還有什麼要排除？</span></h2>
+                <fieldset class="option-grid" id="constraints" style="border:none; padding:0; margin-top:1.25rem;">
+                    <label class="opt"><input type="checkbox" id="commercial" value="commercial"><span><span class="t"><span data-lang="en">Shipping as a commercial product</span><span data-lang="zh">要出貨做商業產品</span></span><span class="d"><span data-lang="en">Makes AGPL-3.0 (MinerU) a real question for legal</span><span data-lang="zh">令 AGPL-3.0（MinerU）變成法務部門要處理的問題</span></span></span></label>
+                    <label class="opt"><input type="checkbox" id="cpuOnly" value="cpuOnly"><span><span class="t"><span data-lang="en">CPU only, no GPU available</span><span data-lang="zh">只有 CPU，沒有 GPU</span></span><span class="d"><span data-lang="en">Rules out GPU-recommended paths</span><span data-lang="zh">排除建議用 GPU 的方案</span></span></span></label>
+                </fieldset>
+            </div>
+
+            <div class="selector-step">
+                <div class="section-kicker">§ 04 / <span data-lang="en">Result</span><span data-lang="zh">結果</span></div>
+                <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">Recommendation</span><span data-lang="zh">推薦</span></h2>
+                <div class="results" id="results"></div>
+            </div>
+
+            <p class="selector-note">
+                <span data-lang="en">Scoring and verdicts come straight from <a href="/insights/ocr-tools-comparison/">MarkItDown, MinerU, PaddleOCR, or Docling? Choosing a Document-Parsing Stack in 2026</a> — this page just turns that article's own "How I'd actually choose" section into something you click through instead of read linearly. Always evaluate on your own documents before committing.</span>
+                <span data-lang="zh">計分與結論來自<a href="/insights/ocr-tools-comparison/">《如何選擇文件解析工具》</a>。本頁把文章中的選擇流程整理成互動步驟，讓讀者快速查看建議。正式採用前，請使用自己的文件進行評估。</span>
+            </p>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-about">
+                <div class="footer-brand">Yuu</div>
+                <p class="footer-tagline">
+                    <span data-lang="en">Projects and notes on data analysis, software, and decision modeling.</span>
+                    <span data-lang="zh">數據分析、軟件和決策建模的專案與筆記。</span>
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4><span data-lang="en">Pages</span><span data-lang="zh">頁面</span></h4>
+                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
+                <a href="/projects/"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
+                <a href="/recommendations/"><span data-lang="en">Recommendations</span><span data-lang="zh">推薦</span></a>
+                <a href="/photos/"><span data-lang="en">Photos</span><span data-lang="zh">相片</span></a>
+                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
+            </div>
+            <div class="footer-col">
+                <h4><span data-lang="en">Elsewhere</span><span data-lang="zh">其他</span></h4>
+                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span><span data-lang="zh">電郵 →</span></a>
+                <a href="https://github.com/yutsang" rel="noopener noreferrer">GitHub →</a>
+            </div>
+            <div class="footer-col footer-colophon">
+                <h4><span data-lang="en">Colophon</span><span data-lang="zh">版本</span></h4>
+                <p>
+                    <span data-lang="en">Set in Source Serif 4<br>&amp; IBM Plex Mono.<br>Hand-built in HK.</span>
+                    <span data-lang="zh">採用 Source Serif 4<br>與 IBM Plex Mono。<br>於香港手工打造。</span>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Yuu</span>
+        </div>
+    </footer>
+
+    <script src="/js/site-config.js"></script>
+    <script src="/js/site-ui.js?v=2"></script>
+    <script>
+    (function () {
+        const REASON_TEXT = {
+            office_fit: { en: "handles Office + clean PDFs out of the box", zh: "原生支援 Office 與乾淨的 PDF" },
+            scans_md_weak: { en: "no real OCR of its own on scans", zh: "對掃描件沒有真正的 OCR 能力" },
+            scans_pd_core: { en: "real OCR is its core competency", zh: "真正的 OCR 是它的核心能力" },
+            scans_mu_vlm: { en: "real OCR via PaddleOCR / VLM backend", zh: "透過 PaddleOCR／VLM backend 做真正的 OCR" },
+            scans_dl_vlm: { en: "own Granite-Docling VLM handles scans", zh: "自家 Granite-Docling VLM 處理掃描件" },
+            hard_mu_best: { en: "best table/formula fidelity of the four, not close", zh: "四者之中表格／公式準確度最強，差距不小" },
+            hard_dl_ok: { en: "detects tables well, structure less consistent on the hardest cases", zh: "偵測表格表現不錯，但最難案例的結構保留沒有那麼穩定" },
+            hard_md_weak: { en: "tables degrade to flat text from PDF", zh: "PDF 的表格會退化成平面文字" },
+            broad_dl_best: { en: "widest input coverage: PDF, Office, HTML, EPUB, email, audio, video, XBRL", zh: "輸入格式覆蓋最廣：PDF、Office、HTML、EPUB、email、音訊、影片、XBRL" },
+            broad_md_ok: { en: "broad format support for digital-native files", zh: "對數位原生檔案的格式支援也相當廣" },
+            broad_mu_weak: { en: "PDF and images only, not a universal converter", zh: "只處理 PDF 與圖片，不是萬用轉換器" },
+            cjk_pd_best: { en: "strongest open-source CJK recognizer, incl. handwriting", zh: "最強的開源 CJK 辨識器，包括手寫" },
+            cjk_mu_ok: { en: "inherits PaddleOCR's CJK strength", zh: "繼承了 PaddleOCR 的 CJK 優勢" },
+            cjk_dl_weak: { en: "not CJK-specialized", zh: "未有 CJK 專項優化" },
+            simple_md: { en: "whole API is one convert() call", zh: "整個 API 就是一句 convert()" },
+            simple_pd_cost: { en: "you own model selection and assembly", zh: "選模型與組裝系統的責任在你" },
+            license_dl: { en: "MIT, no AGPL question ever", zh: "MIT 授權，永遠沒有 AGPL 的問題" },
+            license_mu_cost: { en: "AGPL-3.0 is a real constraint under this priority", zh: "在這個優先次序下，AGPL-3.0 是一個實在的限制" },
+            accuracy_mu: { en: "output quality on hard documents is the point of the tool", zh: "在難文件上的輸出品質正正是這個工具的重點" },
+            rag_dl: { en: "native LangChain, LlamaIndex, Haystack, CrewAI, MCP integrations", zh: "原生支援 LangChain、LlamaIndex、Haystack、CrewAI、MCP" },
+            rag_mu_partial: { en: "partial integration via JSON output", zh: "透過 JSON 輸出做到部分整合" },
+            commercial_mu_cost: { en: "shipping to customers makes AGPL-3.0 a conversation with legal", zh: "出貨給客戶會令 AGPL-3.0 變成要與法務部門溝通的問題" },
+            cpu_mu_cost: { en: "GPU is strongly recommended for volume", zh: "大量處理強烈建議用 GPU" },
+            cpu_dl_ok: { en: "CPU by default, GPU only optional", zh: "預設用 CPU，GPU 只是選項" },
+        };
+
+        const TOOLS = {
+            markitdown: {
+                name: "MarkItDown", maker: "Microsoft",
+                repo: "https://github.com/microsoft/markitdown",
+                whatIs: { en: "Format converter", zh: "格式轉換器" },
+                useWhen: { en: "Inputs are Office docs, HTML, or clean digital PDFs, and you want one dependency-light front door for an LLM pipeline.", zh: "輸入主要是 Office 文件、HTML 或者乾淨的數位 PDF，想為 LLM 管線提供一個依賴極輕的統一入口。" },
+                dontUse: { en: "As your only tool when scans, photos, or complex PDF layouts are in the mix.", zh: "掃描件、相片或複雜 PDF 版面混在輸入裡面時，把它當成唯一工具。" },
+                tags: [{ en: "MIT", zh: "MIT" }, { en: "Any laptop", zh: "任何筆電" }, { en: "No real OCR", zh: "沒有真正 OCR" }],
+            },
+            paddleocr: {
+                name: "PaddleOCR", maker: "Baidu",
+                repo: "https://github.com/PaddlePaddle/PaddleOCR",
+                whatIs: { en: "OCR engine + toolkit", zh: "OCR 引擎＋工具箱" },
+                useWhen: { en: "You're building OCR into a product, service, or internal platform, and need control, permissive licensing, CJK excellence, or edge deployment.", zh: "將 OCR 做進產品、服務或內部平台，需要控制權、寬鬆授權、CJK 精度或者端側部署。" },
+                dontUse: { en: "If you just want to drop a folder of PDFs into a tool and get beautiful Markdown out with zero decisions.", zh: "只想把一個資料夾的 PDF 丟進工具，零決策拿到漂亮的 Markdown。" },
+                tags: [{ en: "Apache-2.0", zh: "Apache-2.0" }, { en: "Best CJK", zh: "CJK 最強" }, { en: "Toolkit, not a product", zh: "工具箱，不是產品" }],
+            },
+            mineru: {
+                name: "MinerU", maker: "OpenDataLab / Shanghai AI Lab",
+                repo: "https://github.com/opendatalab/MinerU",
+                whatIs: { en: "PDF-parsing pipeline", zh: "PDF 解析管線" },
+                useWhen: { en: "Quality of PDF → Markdown is the point — RAG over technical documents, building corpora, digitizing papers and reports.", zh: "PDF 轉 Markdown 的品質就是重點——技術文件 RAG、建語料、論文與報告數位化。" },
+                dontUse: { en: "As a lightweight library inside a proprietary product, or for Office-format documents it was never designed for.", zh: "當成專有產品裡面的輕量函式庫，或者處理它本來不是為此設計的 Office 格式。" },
+                tags: [{ en: "AGPL-3.0", zh: "AGPL-3.0" }, { en: "GPU recommended", zh: "建議用 GPU" }, { en: "Best table/formula accuracy", zh: "表格／公式準確度最強" }],
+            },
+            docling: {
+                name: "Docling", maker: "IBM Research",
+                repo: "https://github.com/docling-project/docling",
+                whatIs: { en: "PDF-parsing pipeline, optimized for breadth", zh: "PDF 解析管線（以廣度為優化方向）" },
+                useWhen: { en: "License cleanliness matters, inputs span many formats, you want CPU-only operation, or you're building on LangChain / LlamaIndex / Haystack.", zh: "授權要乾淨、輸入格式多元、想要純 CPU 運行，或者直接在 LangChain／LlamaIndex／Haystack 之上構建。" },
+                dontUse: { en: "When you're squeezing every point of table or formula accuracy out of the hardest scanned PDFs — that's still MinerU's job.", zh: "想在最難的掃描 PDF 上榨盡每一分表格或公式準確度——那份工作仍然屬於 MinerU。" },
+                tags: [{ en: "MIT", zh: "MIT" }, { en: "Broadest formats", zh: "格式覆蓋最廣" }, { en: "RAG-framework native", zh: "原生 RAG 框架支援" }],
+            },
+        };
+
+        function score(inputs, priority, commercial, cpuOnly) {
+            const s = { markitdown: 0, paddleocr: 0, mineru: 0, docling: 0 };
+            const why = { markitdown: [], paddleocr: [], mineru: [], docling: [] };
+
+            if (inputs.office) { s.markitdown += 3; why.markitdown.push("office_fit"); }
+            if (inputs.scans) {
+                s.markitdown -= 3; why.markitdown.push("scans_md_weak");
+                s.paddleocr += 2; why.paddleocr.push("scans_pd_core");
+                s.mineru += 2; why.mineru.push("scans_mu_vlm");
+                s.docling += 2; why.docling.push("scans_dl_vlm");
+            }
+            if (inputs.hardest) {
+                s.mineru += 3; why.mineru.push("hard_mu_best");
+                s.docling += 1; why.docling.push("hard_dl_ok");
+                s.markitdown -= 2; why.markitdown.push("hard_md_weak");
+            }
+            if (inputs.broad) {
+                s.docling += 3; why.docling.push("broad_dl_best");
+                s.markitdown += 1; why.markitdown.push("broad_md_ok");
+                s.mineru -= 1; why.mineru.push("broad_mu_weak");
+            }
+            if (inputs.cjk) {
+                s.paddleocr += 3; why.paddleocr.push("cjk_pd_best");
+                s.mineru += 1; why.mineru.push("cjk_mu_ok");
+                s.docling -= 1; why.docling.push("cjk_dl_weak");
+            }
+            if (priority === "simplicity") { s.markitdown += 2; why.markitdown.push("simple_md"); s.paddleocr -= 1; why.paddleocr.push("simple_pd_cost"); }
+            if (priority === "accuracy") { s.mineru += 2; why.mineru.push("accuracy_mu"); }
+            if (priority === "license") { s.markitdown += 1; s.docling += 2; why.docling.push("license_dl"); s.mineru -= 2; why.mineru.push("license_mu_cost"); }
+            if (priority === "rag") { s.docling += 3; why.docling.push("rag_dl"); s.mineru += 1; why.mineru.push("rag_mu_partial"); }
+            if (commercial) { s.mineru -= 3; why.mineru.push("commercial_mu_cost"); }
+            if (cpuOnly) { s.mineru -= 2; why.mineru.push("cpu_mu_cost"); s.docling += 1; why.docling.push("cpu_dl_ok"); s.markitdown += 1; }
+
+            return { s, why };
+        }
+
+        function render() {
+            const lang = (window.SiteI18n && SiteI18n.current()) || document.documentElement.lang || "en";
+            const noSignal = lang === "zh" ? "你目前的輸入沒有明顯傾向任何一邊。" : "No strong signal either way for your current inputs.";
+            const scoreLabel = lang === "zh" ? "分數" : "score";
+            const repoLabel = lang === "zh" ? "查看原始碼 →" : "View source →";
+            const whatIsLabel = lang === "zh" ? "本質" : "What it is";
+            const useLabel = lang === "zh" ? "適合" : "Use it when";
+            const dontLabel = lang === "zh" ? "不適合" : "Don't use it when";
+
+            const inputs = {
+                office: document.querySelector('#inputTypes input[value="office"]').checked,
+                scans: document.querySelector('#inputTypes input[value="scans"]').checked,
+                hardest: document.querySelector('#inputTypes input[value="hardest"]').checked,
+                broad: document.querySelector('#inputTypes input[value="broad"]').checked,
+                cjk: document.querySelector('#inputTypes input[value="cjk"]').checked,
+            };
+            const priority = document.querySelector('input[name="priority"]:checked').value;
+            const commercial = document.getElementById("commercial").checked;
+            const cpuOnly = document.getElementById("cpuOnly").checked;
+
+            const { s, why } = score(inputs, priority, commercial, cpuOnly);
+            const ranked = Object.keys(s).sort((a, b) => s[b] - s[a]);
+            const results = document.getElementById("results");
+            results.innerHTML = "";
+
+            ranked.forEach((key, i) => {
+                const tool = TOOLS[key];
+                const reasons = why[key].slice(0, 3).map(function (k) { return REASON_TEXT[k][lang]; });
+                const card = document.createElement("div");
+                card.className = "result-card" + (i === 0 ? " top" : "");
+                card.innerHTML =
+                    '<div class="result-head"><h4>' + tool.name + '</h4>' +
+                    '<span class="score">' + scoreLabel + ' ' + (s[key] >= 0 ? "+" : "") + s[key] + ' · ' + tool.maker + '</span></div>' +
+                    '<p class="why"><strong>' + whatIsLabel + ':</strong> ' + tool.whatIs[lang] + '</p>' +
+                    '<p class="why">' + (reasons.length ? reasons.map(function (r) { return "— " + r; }).join("<br>") : noSignal) + '</p>' +
+                    '<p class="why"><strong>' + useLabel + ':</strong> ' + tool.useWhen[lang] + '<br><strong>' + dontLabel + ':</strong> ' + tool.dontUse[lang] + '</p>' +
+                    '<div class="result-tags">' + tool.tags.map(function (t) { return '<span class="tag' + (t.en.indexOf("AGPL") !== -1 && commercial ? " warn" : "") + '">' + t[lang] + '</span>'; }).join("") + '</div>' +
+                    '<p class="why" style="margin-top:0.6rem;"><a href="' + tool.repo + '" target="_blank" rel="noopener">' + repoLabel + '</a></p>';
+                results.appendChild(card);
+            });
+
+            document.querySelectorAll(".opt").forEach(function (opt) {
+                const input = opt.querySelector("input");
+                opt.classList.toggle("checked", input.checked);
+            });
+        }
+
+        document.querySelectorAll('#inputTypes input, #priority input, #constraints input').forEach(function (el) {
+            el.addEventListener("change", render);
+        });
+        document.addEventListener("langchange", render);
+        render();
+    })();
+    </script>
+</body>
+</html>
