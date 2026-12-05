@@ -5,7 +5,7 @@ title_zh: "Antigravity、Claude Code、Codex，三個替你寫程式的 AI"
 date: 2026-12-03
 tags: [AI, Agents, Engineering]
 permalink: /insights/antigravity-claude-code-codex/
-thumbnail: https://ytsang.com/images/insights/coding-agents/hero.png
+thumbnail: https://ytsang.com/images/insights/coding-agents/thumb.png
 hero_image: https://ytsang.com/images/insights/coding-agents/hero.png
 excerpt: "What these tools do, how well they score, what they cost, whether they can wreck your files and where Hong Kong stands."
 excerpt_zh: "它們做得到什麼、考試拿多少分、要花多少錢、會不會亂改你的檔案，香港又用不用得到。"
