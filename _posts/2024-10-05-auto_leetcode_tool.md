@@ -1,42 +1,41 @@
 ---
 layout: post
-title: "Automate Update Leetcode Progress Recording"
+title: "Logging My LeetCode Progress Automatically"
 date:   2024-10-05
+published: false   # unpublished 2026-12-06: the linked repo (yutsang/leetcode) no longer exists
 tags: [webparsing]
 comments: true
 author: yutsang
 ---
 
-# Introducing `autoleetcode`: Automate Your LeetCode Submission Logging
-
-I'm excited to share a new tool I've developed called **`autoleetcode`**. This Python script automates the process of logging your LeetCode submissions, making it easier for you to track your progress and improve your coding skills.
+**`autoleetcode`** is a small Python script I wrote so I could stop copying LeetCode submissions into a study log by hand.
 
 ## What is `autoleetcode`?
 
-`autoleetcode` is a Python script that uses Selenium to log into your LeetCode account and scrape submission data. It compiles this information into a structured format, allowing you to maintain a comprehensive study log of your coding challenges.
+It uses Selenium to sign in to LeetCode, reads your submission history and writes it into a Markdown table that works as a study log.
 
 ### Key Features
 
-- **Automated Login:** The script automatically logs into your LeetCode account using your GitHub credentials.
-- **Submission Tracking:** It collects and logs all your submissions, including the question title, submission date, and status.
-- **Markdown Report Generation:** The tool generates a Markdown file summarizing your progress, which you can easily integrate into your personal blog or portfolio.
+- **Login:** signs in to LeetCode through your GitHub account.
+- **Submissions:** records each submission's question title, date and status.
+- **Markdown report:** writes a summary file you can drop into a blog or portfolio.
 
 ## How to Use `autoleetcode`
 
 1. **Clone the Repository:**
-   Clone the repository from GitHub:
+   Get the code from GitHub:
    ```bash
    git clone https://github.com/yutsang/leetcode.git
    ```
 
 2. **Install Dependencies:**
-    Make sure you have Python installed along with the required libraries:
+    You need Python and these libraries:
     ```bash
     pip install pandas selenium beautifulsoup4 tqdm
     ```
 
 3. **Configuration:**
-    Create a configuration file (config.cfg) with your GitHub username and password:
+    Create `config.cfg` with the path to ChromeDriver and your GitHub username and password. The file holds the password in plain text, so keep it out of git by adding it to `.gitignore`:
     
     ```bash
     [Settings]
@@ -48,25 +47,25 @@ I'm excited to share a new tool I've developed called **`autoleetcode`**. This P
     ```
 
 4. **Run the Script:**
-    Execute the script to start logging your submissions:
+    Start the script:
     ```bash
     python autoleetcode.py
     ```
 
 5. **View Your Progress**
 
-    After running the script, you can easily view your progress through the generated Markdown file, `README.md`. This file summarizes all your LeetCode submissions and provides a clear overview of your coding journey.
+    When the script finishes, open the generated `README.md`. It lists every submission you have made.
 
     **Example Output**
 
-    The generated Markdown file will include a table like this:
+    The table looks like this:
 
     | Question # | Finished Date | Title | Submission | Difficulty |
     |:---:|:---:|:---:|:---:|:---:|
     | 1 | 2024-10-01 | [Two Sum](https://leetcode.com/problems/two-sum/description/) | [Python](https://github.com/yutsang/leetcode/blob/main/submissions/1_two_sum.py) | Easy |
     | 2 | 2024-10-02 | [Add Two Numbers](https://leetcode.com/problems/add-two-numbers/description/) | [Python](https://github.com/yutsang/leetcode/blob/main/submissions/2_add_two_numbers.py) | Medium |
 
-    This table will dynamically update each time you run the script, providing you with a comprehensive log of your submissions, including:
+    The script rebuilds the table on every run. The columns are:
 
     - **Question #:** The number assigned to the question.
     - **Finished Date:** The date when you completed the submission.
@@ -74,10 +73,6 @@ I'm excited to share a new tool I've developed called **`autoleetcode`**. This P
     - **Submission:** A link to your solution code stored in your GitHub repository.
     - **Difficulty:** The difficulty level of the question (Easy, Medium, Hard).
 
-## Conclusion
+## Bugs and questions
 
-With `autoleetcode`, you can streamline your LeetCode submission tracking process and focus more on solving problems rather than managing logs. For any bugs or feature requests, feel free to open an issue on [GitHub](https://github.com/yutsang/leetcode/issues).
-
-For more details and usage instructions, please refer to the [Usage Guide](https://github.com/yutsang/leetcode/blob/main/autoleetcode.md).
-
-Happy coding!
+Open an issue on [GitHub](https://github.com/yutsang/leetcode/issues) if something breaks. The [usage guide](https://github.com/yutsang/leetcode/blob/main/autoleetcode.md) covers the options in more detail.
