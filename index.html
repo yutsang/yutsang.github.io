@@ -1,297 +1,59 @@
+---
+layout: null
+description: "Yuu is a data scientist in Hong Kong who builds LLM tools for financial documents and writes about AI at work."
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="/images/favicon.ico">
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <title data-title-en="Yuu — Projects and data notes" data-title-zh="Yuu — 數據專案與筆記">Yuu — Projects and data notes</title>
-    <meta name="description" content="Projects, working examples, and notes on data analysis, software, and decision modeling.">
-    <link rel="canonical" href="https://ytsang.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ytsang.com/">
-    <meta property="og:site_name" content="Yuu">
-    <meta property="og:title" content="Yuu — Projects and data notes">
-    <meta property="og:description" content="Projects, working examples, and notes on data analysis, software, and decision modeling.">
-    <meta property="og:image" content="https://ytsang.com/images/cat-pixel.svg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Yuu — Projects and data notes">
-    <meta name="twitter:description" content="Projects, working examples, and notes on data analysis, software, and decision modeling.">
-    <meta name="twitter:image" content="https://ytsang.com/images/cat-pixel.svg">
-    <link rel="alternate" type="application/rss+xml" title="Yuu" href="https://ytsang.com/feed.xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css?v=11">
-    <script src="/js/i18n.js?v=2"></script>
+{% include v2-head.html %}
 </head>
 <body>
-    <nav class="nav" aria-label="Primary">
-        <div class="nav-container">
-            <a class="nav-brand" href="/index.html">Yuu</a>
-            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="nav-links" id="primary-nav">
-                <a href="/index.html#home" class="active"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/projects/"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
-                <button type="button" class="lang-toggle" aria-label="Switch language"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
-            </div>
-        </div>
-    </nav>
+{% include v2-top.html nav="home" %}
+<main id="main">
+<div class="band"><div class="in hero">
+  <div class="lede">
+    <h1><span data-lang="en">I'm Yuu. I build LLM tools for financial documents in Hong Kong.</span><span data-lang="zh">我是 Yuu，在香港為財務文件做 LLM 工具。</span></h1>
+    <p data-lang="en">I'm a data scientist in Hong Kong. Most of my time goes into LLM workflows: weekly newsfeeds, first drafts of reports, pulling figures out of PDFs. The rest is data analysis.</p>
+    <p data-lang="zh">我是香港的數據科學家。大部分時間做 LLM workflow：每週新聞摘要、報告初稿、從 PDF 抽出數字。其餘時間做數據分析。</p>
+    <p data-lang="en">I write about what works and what breaks when you put AI on real work, and I build small tools with Hong Kong's public data.</p>
+    <p data-lang="zh">我在這裡寫 AI 用在真實工作上，哪些行得通、哪些會出錯，也用香港的公開數據做些小工具。</p>
+    <div class="now">
+      <b><span data-lang="en">Right now</span><span data-lang="zh">最近在做</span></b>
+      <ul>
+        <li><span data-lang="en">Reading about operations research</span><span data-lang="zh">讀運籌學</span></li>
+        <li><span data-lang="en">Building one database of Hong Kong buildings from property listings</span><span data-lang="zh">把地產代理的樓盤資料整合成一個香港大廈數據庫</span></li>
+        <li><span data-lang="en">Writing about coding agents</span><span data-lang="zh">寫關於 coding agents 的文章</span></li>
+      </ul>
+      <small><span data-lang="en">Updated December 2026</span><span data-lang="zh">2026 年 12 月更新</span></small>
+    </div>
+  </div>
+  <figure class="chart">
+    <b id="cbbc-title"><span data-lang="en">Where Hang Seng bull and bear contracts sit</span><span data-lang="zh">恒指牛熊證的收回價分佈</span></b>
+    <p class="sub"><span data-lang="en">Outstanding CBBC units by call level, grouped every 200 points,</span><span data-lang="zh">按收回價每 200 點分組的牛熊證街貨量，</span> <span id="cbbc-date"><span data-lang="en">latest trading day</span><span data-lang="zh">最近交易日</span></span></p>
+    <svg id="cbbc" role="img" aria-label="Bar chart of Hang Seng Index CBBC outstanding by call level"></svg>
+    <figcaption class="src"><span data-lang="en">From my <a href="/projects/hkex-data/">HKEX dashboards</a>, built from HKEX public files.</span><span data-lang="zh">來自我的 <a href="/projects/hkex-data/">HKEX dashboard</a>，數據取自港交所公開檔案。</span></figcaption>
+  </figure>
+</div></div>
 
-    <section id="home" class="hero hero-home">
-        <div class="hero-content">
-            <div class="hero-text">
-                <div class="hero-kicker"><span data-lang="en">Selected work &amp; notes</span><span data-lang="zh">作品與筆記</span></div>
-                <h1 class="hero-title">
-                    <span data-lang="en">Projects and notes on <em>data</em>.</span>
-                    <span data-lang="zh">數據專案與<em>實作筆記</em>。</span>
-                </h1>
-                <p class="hero-subtitle hero-subtitle-lead" id="site-hero-role">
-                    <span data-lang="en">Analysis · Software · Decision modelling.</span>
-                    <span data-lang="zh">數據分析 · 軟件 · 決策建模。</span>
-                </p>
-                <p class="hero-description" id="site-hero-bio">
-                    <span data-lang="en">Selected projects, working examples, and notes on how I approached them. Where source data is private, I describe the method without publishing operational details.</span>
-                    <span data-lang="zh">這裡整理專案、實作範例和方法筆記。若原始數據涉及私隱或業務資料，頁面只介紹方法，不公開營運細節。</span>
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary"><span data-lang="en">Browse projects</span><span data-lang="zh">瀏覽專案</span></a>
-                    <a href="/insights/" class="btn btn-secondary"><span data-lang="en">Read notes</span><span data-lang="zh">閱讀文章</span></a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="profile-image">
-                    <img src="/images/cat-pixel.svg" alt="Pixel cat" width="800" height="800" loading="eager">
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="band"><div class="in">
+  <div class="head"><h2><span data-lang="en">Writing</span><span data-lang="zh">文章</span></h2><a href="/insights/"><span data-lang="en">Everything I've written</span><span data-lang="zh">全部文章</span></a></div>
+  {% assign insight_posts = site.posts | where: "layout", "insight" %}
+  {% for post in insight_posts limit:6 %}{% include v2-post-row.html post=post %}
+  {% endfor %}
+</div></div>
 
-    <!-- Latest Insights Section -->
-    <!--
-        ──────────────────────────────────────────────────────────────────────
-        PINNED PROJECTS — these 3 cards are what shows up on the homepage.
-        To swap which projects are pinned: copy the markup of one
-        <div class="project-card">…</div> block from /projects/index.html
-        and replace one of the three cards below. The home shows exactly
-        what's in this block — no data file, no Liquid loop, just HTML.
-        ──────────────────────────────────────────────────────────────────────
-    -->
-    <section id="projects" class="section">
-        <div class="container">
-            <header class="section-head">
-                <div class="section-head__lead">
-                    <div class="section-kicker">§ 01 / <span data-lang="en">Work</span><span data-lang="zh">作品</span></div>
-                    <h2 class="section-title"><span data-lang="en">Featured projects.</span><span data-lang="zh">精選專案</span></h2>
-                </div>
-                <a href="/projects/" class="section-head__action"><span data-lang="en">All projects →</span><span data-lang="zh">所有專案 →</span></a>
-            </header>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="media-placeholder" aria-hidden="true"><span class="tag">HK Open Data</span></div>
-                    </div>
-                    <div class="project-content">
-                        <h3><span data-lang="en">HK Transport Explorer</span><span data-lang="zh">香港交通探索</span></h3>
-                        <p>
-                            <span data-lang="en">Live arrivals, route maps, and a trip planner across KMB, Citybus, GMB, and the MTR — a pure-static site calling HK open-data APIs directly from the browser.</span>
-                            <span data-lang="zh">即時到站時間、路線地圖與行程規劃，涵蓋九巴、城巴、專線小巴及港鐵——完全靜態網站，由瀏覽器直接呼叫政府開放數據 API。</span>
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Vanilla JS</span>
-                            <span class="tag">Leaflet</span>
-                            <span class="tag">Open Data</span>
-                        </div>
-                        <a href="/projects/traffic/" class="project-link"><span data-lang="en">Open app →</span><span data-lang="zh">開啟應用 →</span></a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://opengraph.githubassets.com/1/yutsang/rrag" alt="" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3><span data-lang="en">Research Notes Graph</span><span data-lang="zh">研究筆記關聯圖</span></h3>
-                        <p>
-                            <span data-lang="en">A small knowledge-base project that connects notes, sources, and questions. The public page describes the structure and example workflow.</span>
-                            <span data-lang="zh">整理筆記、來源與問題之間關係的小型知識庫專案。公開頁面介紹其結構和示範流程。</span>
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Knowledge Graph</span>
-                            <span class="tag">Open Source</span>
-                        </div>
-                        <a href="/projects/rrag/" class="project-link"><span data-lang="en">View project →</span><span data-lang="zh">查看專案 →</span></a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="media-placeholder" aria-hidden="true"><span class="tag">XGBoost · delay ratio</span></div>
-                    </div>
-                    <div class="project-content">
-                        <h3><span data-lang="en">Delivery Delay Modeling</span><span data-lang="zh">配送延誤建模</span></h3>
-                        <p>
-                            <span data-lang="en">An XGBoost example for estimating relative delivery delays. The project page focuses on the method and its limits; source data is not published.</span>
-                            <span data-lang="zh">以 XGBoost 估算相對配送延誤的示範專案。頁面集中介紹方法及其限制，不公開原始數據。</span>
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">XGBoost</span>
-                            <span class="tag">Machine Learning</span>
-                            <span class="tag">Logistics</span>
-                        </div>
-                        <a href="/projects/eta-prediction/" class="project-link"><span data-lang="en">Read the write-up →</span><span data-lang="zh">查看詳情 →</span></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="insights" class="section">
-        <div class="container">
-            <header class="section-head">
-                <div class="section-head__lead">
-                    <div class="section-kicker">§ 02 / <span data-lang="en">Writing</span><span data-lang="zh">寫作</span></div>
-                    <h2 class="section-title"><span data-lang="en">Recent insights.</span><span data-lang="zh">近期觀察</span></h2>
-                </div>
-                <a href="/insights/" class="section-head__action"><span data-lang="en">All insights →</span><span data-lang="zh">所有觀察 →</span></a>
-            </header>
-            <!--
-                PINNED INSIGHTS — like the projects above, these cards are manual.
-                When you publish a new post, copy a card, update the title/excerpt/
-                tags/link, and drop the oldest so the grid stays at 4.
-            -->
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="media-placeholder" aria-hidden="true"><span class="tag">Document parsing</span></div>
-                    </div>
-                    <div class="project-content">
-                        <h3><span data-lang="en">Choosing a Document-Parsing Tool</span><span data-lang="zh">如何選擇文件解析工具</span></h3>
-                        <p>
-                            <span data-lang="en">A comparison of four document-parsing tools, with notes on output quality, failure cases, and how to choose for a specific workload.</span>
-                            <span data-lang="zh">比較四種文件解析工具，整理輸出品質、常見失誤，以及如何按工作需要選擇。</span>
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">AI</span>
-                            <span class="tag">Tutorial</span>
-                            <span class="tag">Engineering</span>
-                        </div>
-                        <a href="/insights/ocr-tools-comparison/" class="project-link"><span data-lang="en">Read more →</span><span data-lang="zh">閱讀全文 →</span></a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="media-placeholder" aria-hidden="true"><span class="tag">Browser automation</span></div>
-                    </div>
-                    <div class="project-content">
-                        <h3><span data-lang="en">When to Use Playwright for Web Data</span><span data-lang="zh">哪些情況適合用 Playwright 擷取網頁數據</span></h3>
-                        <p>
-                            <span data-lang="en">A comparison of static-page requests and browser automation, including the cases where Playwright adds value and where it adds unnecessary cost.</span>
-                            <span data-lang="zh">比較一般 HTTP requests 與瀏覽器自動化，說明 Playwright 適用的情況，以及何時只會增加成本。</span>
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Tutorial</span>
-                            <span class="tag">Engineering</span>
-                        </div>
-                        <a href="/insights/playwright-scraping/" class="project-link"><span data-lang="en">Read more →</span><span data-lang="zh">閱讀全文 →</span></a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="media-placeholder" aria-hidden="true"><span class="tag">Agent patterns</span></div>
-                    </div>
-                    <div class="project-content">
-                        <h3><span data-lang="en">Common AI Agent Patterns</span><span data-lang="zh">常見 AI Agent 設計模式</span></h3>
-                        <p>
-                            <span data-lang="en">A guide to common agent patterns, their trade-offs, and when a simpler tool loop is enough.</span>
-                            <span data-lang="zh">整理常見 agent 設計模式、各自取捨，以及何時簡單的工具流程已經足夠。</span>
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">AI</span>
-                            <span class="tag">Agents</span>
-                            <span class="tag">News</span>
-                        </div>
-                        <a href="/insights/ai-agents-overview/" class="project-link"><span data-lang="en">Read more →</span><span data-lang="zh">閱讀全文 →</span></a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="media-placeholder" aria-hidden="true"><span class="tag">Prompt design</span></div>
-                    </div>
-                    <div class="project-content">
-                        <h3><span data-lang="en">Prompt Structure and Task Design</span><span data-lang="zh">提示結構與任務設計</span></h3>
-                        <p>
-                            <span data-lang="en">Key techniques for getting better outputs from LLMs — chain-of-thought, few-shot, and more.</span>
-                            <span data-lang="zh">整理改善模型輸出的提示技巧，包括示例設計與逐步處理任務。</span>
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">AI</span>
-                            <span class="tag">Tutorial</span>
-                        </div>
-                        <a href="/insights/prompt-engineering-guide/" class="project-link"><span data-lang="en">Read more →</span><span data-lang="zh">閱讀全文 →</span></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="data-viz" class="section">
-        <div class="container">
-            <header class="section-head">
-                <div class="section-head__lead">
-                    <div class="section-kicker">§ 03 / <span data-lang="en">Visualization</span><span data-lang="zh">視覺化</span></div>
-                    <h2 class="section-title"><span data-lang="en">Data visualization.</span><span data-lang="zh">數據視覺化</span></h2>
-                </div>
-                <a href="/projects/" class="section-head__action"><span data-lang="en">View dashboards →</span><span data-lang="zh">查看 dashboard →</span></a>
-            </header>
-            <p class="section-subtitle" style="text-align: left; margin: 0; max-width: 48rem;">
-                <span data-lang="en">Tableau, Power BI, and custom analytics work — dashboards and visual stories in the Projects gallery under the Data Viz filter.</span>
-                <span data-lang="zh">Tableau、Power BI 與自訂分析作品——在專案頁面選擇「數據視覺化」篩選器即可瀏覽。</span>
-            </p>
-        </div>
-    </section>
-
-
-
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-about">
-                <div class="footer-brand">Yuu</div>
-                <p class="footer-tagline">
-                    <span data-lang="en">Projects and notes on data analysis, software, and decision modeling.</span>
-                    <span data-lang="zh">數據分析、軟件和決策建模的專案與筆記。</span>
-                </p>
-            </div>
-            <div class="footer-col">
-                <h4><span data-lang="en">Pages</span><span data-lang="zh">頁面</span></h4>
-                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/projects/"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/recommendations/"><span data-lang="en">Recommendations</span><span data-lang="zh">推薦</span></a>
-                <a href="/photos/"><span data-lang="en">Photos</span><span data-lang="zh">相片</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
-            </div>
-            <div class="footer-col">
-                <h4><span data-lang="en">Elsewhere</span><span data-lang="zh">其他</span></h4>
-                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span><span data-lang="zh">電郵 →</span></a>
-                <a href="https://github.com/yutsang" rel="noopener noreferrer">GitHub →</a>
-            </div>
-            <div class="footer-col footer-colophon">
-                <h4><span data-lang="en">Colophon</span><span data-lang="zh">版本</span></h4>
-                <p>
-                    <span data-lang="en">Set in Source Serif 4<br>&amp; IBM Plex Mono.<br>Hand-built in HK.</span>
-                    <span data-lang="zh">採用 Source Serif 4<br>與 IBM Plex Mono。<br>於香港手工打造。</span>
-                </p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© 2026 Yuu</span>
-        </div>
-    </footer>
-
-    <script src="js/site-config.js"></script>
-    <script src="js/site-ui.js?v=2"></script>
+<div class="band"><div class="in">
+  <div class="head"><h2><span data-lang="en">Things I've built</span><span data-lang="zh">我做過的東西</span></h2><a href="/projects/"><span data-lang="en">All projects</span><span data-lang="zh">全部專案</span></a></div>
+  <div class="proj">
+    <a href="/projects/doc-parser-selector/"><img class="shot" src="/images/projects/doc-parser-selector-card.jpg" alt="Document Parser Selector" loading="lazy"><h3><span data-lang="en">Document Parser Selector</span><span data-lang="zh">文件解析工具選擇器</span></h3><p><span data-lang="en">Answer three questions about your documents and see four parsing tools scored against them.</span><span data-lang="zh">回答三條關於文件的問題，看四個解析工具各自的得分。</span></p></a>
+    <a href="/pbi-design/"><img class="shot" src="/images/pbi-design-card.jpg" alt="Power BI design workshop" loading="lazy"><h3><span data-lang="en">Power BI design workshop</span><span data-lang="zh">Power BI 設計工作坊</span></h3><p><span data-lang="en">Colour, layout and chart choice for reports, with two hands-on builds.</span><span data-lang="zh">報表的顏色、版面和選圖，附兩個動手做的練習。</span></p></a>
+  </div>
+  <div class="rows">
+    <a class="row" href="/projects/traffic/"><b><span data-lang="en">HK Transport Explorer</span><span data-lang="zh">香港交通探索</span></b><span><span data-lang="en">Live arrival times and a trip planner across buses, minibuses and the MTR.</span><span data-lang="zh">巴士、小巴和港鐵的即時到站時間與行程規劃。</span></span></a>
+    <a class="row" href="/projects/rrag/"><b>rrag</b><span><span data-lang="en">A knowledge wiki that a Claude agent keeps up to date.</span><span data-lang="zh">由 Claude agent 自動維護的知識 wiki。</span></span></a>
+  </div>
+</div></div>
+</main>
+{% include v2-foot.html %}
 </body>
 </html>
