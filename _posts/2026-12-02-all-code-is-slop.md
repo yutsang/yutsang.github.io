@@ -12,6 +12,8 @@ excerpt: "Drawn from the talk All Code Is Slop (Except Mine) and the skills Tan 
 
 On November 11, 2026, Lauren Tan spoke at AI Engineer CODE in San Francisco under the title All Code Is Slop (Except Mine). Tan goes by poteto online and works on Grok Bot at SpaceXAI, the AI group Cursor [joined](https://alternativeto.net/news/2026/8/cursor-joins-spacex-as-part-of-spacexai-to-enhance-grok-platform/) after SpaceX bought it this year. In the talk Tan reports personally shipping 3,000 pull requests to production the month before. Tan puts that down to trust, built by investing in the environment an agent works in until you can rely on it to do the right thing. Getting there took Tan six months.
 
+Tan later went over much of the same ground in a longer [interview](https://www.youtube.com/watch?v=6hxp0SpGxz8), which I followed through [a third-party transcript](https://sozai.app/transcript/lauren-tan-30-ai-agents-ship-prs/). The points that add to the talk are in their own section near the end.
+
 Tan also publishes a plugin of skills called [pstack](https://github.com/cursor/plugins/tree/main/pstack) and describes them as the ones used every day. What follows draws on the [talk](https://www.youtube.com/live/O_zcc6Xl12g), with help from [a third party's slides and cleaned transcript](https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html), and on the pstack documentation as it stood at the time of writing, which is newer than the talk.
 
 ## After you correct an agent
@@ -92,6 +94,24 @@ On permissions, Tan's mode lets reversible work and some external actions go ahe
 ## Scale and limits
 
 These figures are Tan's own, about Tan's own team. The team shipped about 11,000 pull requests to production in October, from roughly 227 contributors, with reverts steady at about half a percent. The talk says startup, typing and chat switching got faster, and the slides also list measures that got worse, such as the amount of JavaScript and CSS loaded at startup. Grok Bot is the team's own product, so nobody outside has checked any of this.
+
+## What the later interview adds
+
+Tan describes the first months as micromanaging one agent for hours and having no good way to tell whether a skill helped. The turning point was verification. Tan had been the go-between, copying what Chrome DevTools showed back to the agent, and automating that step is what made the rest possible. Agents, even the strongest ones, take shortcuts, so the aim of a skill is to make the easy path the correct one.
+
+The split between scripts and agents is sharper here. Anything mechanical goes into a script or a CLI, such as the verification tool built on Playwright and the Chrome DevTools Protocol, or a codemod for a migration. The agent keeps the judgement calls. A shared CLI also stops every agent from rebuilding the same setup and burning context on it.
+
+On structure, each feature in Dune gets its own directory. Early versions of Grok Bot had eight files of at least 10,000 lines each, and the directory rule is there so that never happens again. Tan sums up the approach with the management line "context, not control".
+
+Tan dislikes calling this a software factory, because the phrase suggests nobody cares about craft. The comparison Tan prefers is a restaurant kitchen, where the head chef organises the cooks and keeps the knives sharp instead of cooking every dish, and still answers for what leaves the pass.
+
+There are two loops. The inner one is a Cursor project, where a coordinator hands work to subagents. The outer one is Grok Bot, which pulls in context from Slack, Linear, email and X. Tan runs more than ten agents that each look after one area, such as performance or user bug reports. When about 30 performance issues arrived at once, one coordinator took them all, which avoided several agents fixing the same thing.
+
+The numbers are different from the talk because they cover a different month: roughly 2,000 to 2,500 pull requests, much of it tidying rather than new features. Tan no longer reads them all. Tan samples the output during the day, reads the commit history each morning, and reverts or adds a lint rule when something looks wrong. In full autopilot, verifier agents click through and fuzz the app and fix what they find before merging, which costs a lot of tokens, so the number of verifiers can be turned down. Tan admits the first night of leaving it running was frightening, and says sleep has been better since.
+
+Tan draws a line between changes that can be undone and changes that cannot, such as anything that loses data. Reversible work is fine to automate. For the rest, it depends on how well the result can be checked, and software is easier to check than most fields.
+
+Two last points. Tan thinks domain experts, doctors and lawyers for example, gain the most now that the hard part is stating what you want clearly, and has noticed that particular words, such as "TDD", change how an agent reasons. Tan's skills are also getting shorter as models improve, describing the process rather than the implementation, and one of them reads Tan's past agent transcripts for corrections and turns the repeated ones into new skills or lint rules.
 
 ## Borrowing it for a smaller project
 
