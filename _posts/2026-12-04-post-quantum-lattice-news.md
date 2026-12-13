@@ -1,6 +1,6 @@
 ---
 layout: insight
-title: "An AI Found a New Attack on Next-Generation Encryption. Should You Worry?"
+title: "An AI Found a New Attack on Next-Generation Encryption. What It Means for You"
 date: 2026-12-04
 tags: [AI, Security]
 permalink: /insights/post-quantum-lattice-news/
@@ -26,7 +26,7 @@ The locks used online today, RSA and elliptic curves, share one weakness. A larg
 
 In August 2024 the US standards body NIST published its first standards meant to hold up against quantum computers. Two matter here. ML-KEM lets two parties agree on a shared secret key, and ML-DSA produces digital signatures. Both rest on hard lattice problems, and both belong to what is called post-quantum cryptography.
 
-The new locks are already in use. Cloudflare said that as of 1 December, 73% of human traffic to its network was protected with post-quantum encryption. Signal added a similar layer in 2023 and iMessage in 2024. If you opened a website today, your browser may well have used ML-KEM to set up the connection.
+The new locks are already in use. Cloudflare said that as of 1 December, 73% of human traffic to its network was protected with post-quantum encryption. Signal added a similar layer in 2023 and iMessage in 2024. Opening a website at the time of writing, your browser may well have used ML-KEM to set up the connection.
 
 ## What was published on 30 November
 
@@ -56,27 +56,27 @@ On 28 July Anthropic reported that Claude had found a better attack on HAWK, a l
 
 Aaronson told NPR that cryptography is in "a period of enormous volatility". All of the above are Anthropic's own accounts. CIRG has given the November results an initial review, and a full check by other researchers will take longer.
 
-## Should you worry?
+## What it means for you
 
-### Are my bank account and passwords safe?
+### Bank accounts and passwords
 
 Nothing published so far suggests the research touches them. The claim that RSA had been cracked has no evidence behind it, and no AI company has made it.
 
-### Do I need to change anything?
+### What to change
 
-No. New algorithms reach you through software updates, so keeping your phone, browser and apps up to date is the useful thing to do. If you run a company's systems, list where encryption is used and make sure one algorithm can be replaced quickly when needed. Banks can look at the post-quantum toolkit the HKMA released on 2 November.
+Nothing, for most people. New algorithms reach you through software updates, so keeping your phone, browser and apps up to date is the useful thing to do. If you run a company's systems, list where encryption is used and make sure one algorithm can be replaced quickly when needed. Banks can look at the post-quantum toolkit the HKMA released on 2 November.
 
-### Why not wait until quantum computers exist?
+### Why not wait for quantum computers
 
 Traffic recorded today cannot be locked again afterwards. CIRG puts it directly: delay would prolong reliance on existing systems that can be broken with far fewer quantum resources than this new attack requires.
 
-### How to read the next "encryption cracked" headline
+### Reading the next "encryption cracked" headline
 
 Ask two things. Which lock is it about, and at what size: a break of RSA, of elliptic curves and of a lattice scheme are three different stories, and a result that only works at sizes nobody uses is another. Then ask who besides the publisher has checked it. This time the papers themselves say the algorithms are not practical for the standard parameter sets, and an outside group of 21 cryptographers published an assessment two weeks after receiving the results. The rumour about RSA offered neither.
 
 ## What to watch next
 
-Two things. One is whether researchers make the algorithm faster, which CIRG expects. The other is whether NIST and other bodies add standards built on different mathematics, which CIRG recommends. NIST has already picked a backup key-exchange scheme, HQC, that does not use lattices. Cloudflare, for its part, has moved its own target for a full post-quantum transition from 2029 forward to 2027.
+One is whether researchers make the algorithm faster, which CIRG expects. The other is whether NIST and other bodies add standards built on different mathematics, which CIRG recommends. NIST has already picked a backup key-exchange scheme, HQC, that does not use lattices. Cloudflare, for its part, has moved its own target for a full post-quantum transition from 2029 forward to 2027.
 
 ## Sources
 

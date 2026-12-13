@@ -1,6 +1,6 @@
 # yutsang.github.io
 
-Personal portfolio site — Jekyll on GitHub Pages, fully bilingual (EN / 中文).
+Personal portfolio site: Jekyll on GitHub Pages, in English.
 
 ---
 
@@ -32,13 +32,11 @@ The only difference is the `layout:` value and a few extra frontmatter fields.
 # ---- INSIGHTS ----
 layout: insight
 title: "English title"
-title_zh: "中文標題"
 date: 2026-05-01
 tags: [Tutorial, Engineering]
 thumbnail: https://images.unsplash.com/…?w=1600&q=90&auto=format&fit=crop
 hero_image: https://images.unsplash.com/…?w=2000&q=90&auto=format&fit=crop
 excerpt: "One-sentence English summary."
-excerpt_zh: "一句中文摘要。"
 permalink: /insights/your-slug/
 ---
 ```
@@ -48,15 +46,12 @@ permalink: /insights/your-slug/
 # ---- PHOTOS ----
 layout: photo
 title: "English title"
-title_zh: "中文標題"
 date: 2026-05-01
 tags: [city]                        # travel / city / nature / daily
 location: "Hong Kong"
-location_zh: "香港"
 thumbnail: /photos/img/thumb.jpg    # or a remote URL
 hero_image: /photos/img/hero.jpg    # or a remote URL
 excerpt: "One-sentence English caption."
-excerpt_zh: "一句中文說明。"
 permalink: /photos/your-slug/
 ---
 ```
@@ -64,26 +59,20 @@ permalink: /photos/your-slug/
 **Post body** — wrap each language in a `data-lang` div:
 
 ```markdown
-<div data-lang="en" markdown="1">
 Your English text here.
-</div>
 
-<div data-lang="zh" markdown="1">
-中文內容。
-</div>
 ```
 
 **Multiple photos inside a post** — use `.photo-gallery`:
 
 ```markdown
-<div data-lang="en" markdown="1">
 Caption here.
 
 <div class="photo-gallery">
   <img src="/photos/img/shot1.jpg" alt="…">
   <img src="/photos/img/shot2.jpg" alt="…">
 </div>
-</div>
+
 ```
 
 **Insight thumbnails** accept a URL or one of three SVG keywords: `sparkles` · `terminal` · `database`.
@@ -114,22 +103,20 @@ Minimal card structure:
     <div class="project-overlay">
       <span class="view-project">
         <span data-lang="en">View Project</span>
-        <span data-lang="zh">查看專案</span>
       </span>
     </div>
   </div>
   <div class="project-content">
-    <h3><span data-lang="en">Title</span><span data-lang="zh">標題</span></h3>
+    <h3><span data-lang="en">Title</span></h3>
     <p>
       <span data-lang="en">Description.</span>
-      <span data-lang="zh">說明。</span>
     </p>
     <div class="project-tags">
       <span class="tag">Python</span>
     </div>
     <div class="project-meta">
-      <span class="project-date"><span data-lang="en">Jan 2026</span><span data-lang="zh">2026 年 1 月</span></span>
-      <span class="project-type"><span data-lang="en">Personal Project</span><span data-lang="zh">個人專案</span></span>
+      <span class="project-date"><span data-lang="en">Jan 2026</span></span>
+      <span class="project-type"><span data-lang="en">Personal Project</span></span>
     </div>
   </div>
 </div>
@@ -155,22 +142,9 @@ For **Data Viz cards** with an embedded Tableau iframe add `onclick="toggleDashb
 
 ---
 
-## Bilingual rules
+## Language
 
-Every user-facing string needs a paired English and Chinese element.
-
-```html
-<!-- Inline -->
-<span data-lang="en">English</span><span data-lang="zh">中文</span>
-
-<!-- Page title -->
-<title data-title-en="Page - Yuu" data-title-zh="頁面 - Yuu">Page - Yuu</title>
-```
-
-CSS in `css/site.css` handles visibility — never add `display:none` manually.
-Language state lives in `localStorage["site-lang"]` and is set before paint by `/js/i18n.js` in `<head>`.
-
----
+English only. Do not add `data-lang` pairs or `_zh` front matter.
 
 ## Key files
 
@@ -178,7 +152,7 @@ Language state lives in `localStorage["site-lang"]` and is set before paint by `
 |---|---|
 | `css/site.css` | Global design system — nav, cards, footer, project categories |
 | `css/insights.css` | Card grid, search toolbar, post layout — shared by Insights and Photos |
-| `js/i18n.js` | Bilingual controller |
+| `js/i18n.js` | Legacy language helper (always English) |
 | `js/site-ui.js` | Nav toggle, smooth anchors, contact form |
 | `js/site-config.js` | Brand name, social links |
 | `_layouts/insight.html` | Layout for Insights posts |

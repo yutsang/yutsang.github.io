@@ -40,7 +40,7 @@ Web pages are only part of it. Any chore that means treating a pile of files by 
 
 The more exact you are, the closer the result. "Tidy my photos" leaves it guessing. "Make one folder per month and put the date at the front of each file name" does not.
 
-## Meet the three
+## The three tools
 
 ### Antigravity
 
@@ -102,9 +102,9 @@ The main personal plan is US$20 a month at all three, about HK$156. Heavy users 
 
 All three cap how much you can use. When the allowance runs out you wait for it to reset or pay more. None of them promises a number of jobs per month, because what a job consumes depends on how long it runs and how much it reads.
 
-## Could it wreck my files?
+## Your files
 
-A fair worry. A coding agent can change files and run commands, so its mistakes land on your own computer. Know this first: inside the folder you give it, the usual settings let it edit files without asking each time. The three differ in what happens at the edge.
+A coding agent can change files and run commands, so its mistakes land on your own computer. Inside the folder you give it, the usual settings let it edit files without asking each time. The three differ in what happens at the edge.
 
 Codex and Antigravity's desktop app keep commands inside a restricted area called a sandbox. Codex has no internet access there by default and asks before stepping outside, and Antigravity likewise needs your approval before a command reaches a website. Claude Code takes another route. In newer versions of its terminal and VS Code forms, a second model reviews its actions by default, blocks the risky ones and lets the rest go ahead. It therefore stops to ask you even less often, and the sandbox is something you switch on yourself. All three can be set to be stricter.
 
@@ -128,7 +128,7 @@ Having picked one, try it for a week on a small job you needed to do anyway, the
 
 ## Sources
 
-Written from official pages and Artificial Analysis test results, read December 3, 2026. No separate hands-on test was run.
+Written from official pages and Artificial Analysis test results as they stood at the time of writing. No separate hands-on test was run.
 
 Test scores: [Artificial Analysis](https://artificialanalysis.ai/agents/coding-agents), [how it tests](https://artificialanalysis.ai/methodology/coding-agents-benchmarking)
 

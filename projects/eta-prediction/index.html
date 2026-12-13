@@ -6,7 +6,7 @@
     <link rel="icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <title data-title-en="Delivery Delay Modeling - Yuu">Delivery Delay Modeling - Yuu</title>
-    <meta name="description" content="A project note on relative delivery-delay modeling with XGBoost. Source data is not published; the page describes the method and its limits.">
+    <meta name="description" content="A note on modelling delivery delay as a ratio of actual to planned duration with XGBoost. The source data is not published, so the page covers the method and its limits.">
     <link rel="canonical" href="https://ytsang.com/projects/eta-prediction/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ytsang.com/projects/eta-prediction/">
@@ -68,9 +68,9 @@
     </nav>
 
     <section class="hero">
-        <div class="hero-title"><span data-lang="en">Delivery Delay Modeling</span></div>
+        <div class="hero-title"><span data-lang="en">Delivery Delay Modelling</span></div>
         <p class="hero-subtitle">
-            <span data-lang="en">Modeling delivery delays with machine learning</span>
+            <span data-lang="en">Predicting how late deliveries run, relative to plan, with XGBoost</span>
         </p>
     </section>
 
@@ -81,16 +81,16 @@
             <header class="section-head">
                 <div class="section-head__lead">
                     <div class="section-kicker">§ 01 / <span data-lang="en">The problem</span></div>
-                    <h2 class="section-title"><span data-lang="en">The modeling question</span></h2>
+                    <h2 class="section-title"><span data-lang="en">What is being modelled</span></h2>
                 </div>
                 <a href="https://github.com/yutsang/ETA-Prediction" class="section-head__action" rel="noopener noreferrer"><span data-lang="en">Repo on GitHub →</span></a>
             </header>
             <div class="about-prose">
                 <p>
-                    <span data-lang="en">This project explores whether relative delivery delay can be modeled more usefully than raw duration. The analysis uses operational records that are not included in the public repository. The page therefore focuses on the modeling choices and does not identify the source, locations, or operating period.</span>
+                    <span data-lang="en">This project tests whether delivery delay is easier to predict as a ratio than as a raw duration. It uses operational records that are not in the public repository, so this page sticks to the modelling choices and leaves out the source, locations and time period.</span>
                 </p>
                 <p>
-                    <span data-lang="en">The target is the <strong>delay ratio</strong>: actual duration divided by planned duration. This makes deliveries with different planned durations easier to compare, though the ratio still reflects several operational factors and should not be read as a direct measure of traffic.</span>
+                    <span data-lang="en">The target is the <strong>delay ratio</strong>, actual duration divided by planned duration (the model is trained on its log). That puts short and long deliveries on the same scale. The ratio still mixes several operational factors, so it is not a measure of traffic.</span>
                 </p>
             </div>
 
@@ -109,26 +109,26 @@
             </header>
             <div class="about-prose">
                 <p>
-                    <span data-lang="en">The source records and their detailed operational attributes are not published. Identifiers, location breakdowns, and other details that could point to a specific operator have been removed from this write-up.</span>
+                    <span data-lang="en">The source records are not published. Identifiers, location breakdowns and anything else that could point to a specific operator are left out of this write-up.</span>
                 </p>
                 <p>
-                    <span data-lang="en">The preparation stage checks data quality, removes unusable records, and constructs features for modeling. Since the source data is not available to readers, the reported results cannot be independently reproduced from this page alone.</span>
+                    <span data-lang="en">Preparation checks data quality, drops records that cannot be used (for example, ones with no actual completion time) and builds the features. Because readers cannot get the data, the results cannot be reproduced from this page.</span>
                 </p>
             </div>
 
             <header class="section-head" style="margin-top:2rem">
                 <div class="section-head__lead">
                     <div class="section-kicker">§ 03 / <span data-lang="en">What the model found</span></div>
-                    <h2 class="section-title"><span data-lang="en">Interpreting model results</span></h2>
+                    <h2 class="section-title"><span data-lang="en">Reading the results</span></h2>
                 </div>
             </header>
             <div class="about-prose">
                 <p>
-                    <span data-lang="en">The model compares operational and time-related features for predicting the delay ratio. Any feature ranking depends on this dataset, its preparation, and the model setup; it should not be generalized to other operators or used as a causal explanation.</span>
+                    <span data-lang="en">The model uses operational and time-related features to predict the delay ratio. Which features rank highest depends on this dataset, how it was prepared and how the model was set up. The ranking should not be carried over to other operators or read as cause and effect.</span>
                 </p>
             </div>
             <div class="proj-finding">
-                <span data-lang="en"><strong>Limit:</strong> delay ratio is a modeling target, not a direct traffic measure. The source data is unavailable, so this page presents the workflow as an example rather than an independently verifiable empirical result.</span>
+                <span data-lang="en"><strong>Limit:</strong> without the source data, treat this as a worked example of the method, not a result anyone can check.</span>
             </div>
 
             <header class="section-head" style="margin-top:2rem">
@@ -139,7 +139,7 @@
             </header>
             <div class="about-prose">
                 <p>
-                    <span data-lang="en">The repository contains the modeling code and a Streamlit interface. It does not contain the source data, so readers will need their own suitable data to run the pipeline and evaluate the results.</span>
+                    <span data-lang="en">The repository has the modelling code and a Streamlit app. It does not include the source data, so you need your own delivery records with planned and actual durations to run it.</span>
                 </p>
             </div>
             <div class="project-tags">

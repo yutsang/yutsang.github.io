@@ -6,13 +6,13 @@
     <link rel="icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <title data-title-en="rrag — LLM-Maintained Knowledge Wiki - Yuu">rrag — LLM-Maintained Knowledge Wiki - Yuu</title>
-    <meta name="description" content="A live graph of rrag — an Obsidian knowledge wiki compiled and maintained by a Claude agent. 150+ cross-referenced pages on optimization, finance, and machine learning.">
+    <meta name="description" content="The link graph of rrag, an Obsidian wiki that a Claude agent compiles from course notes, papers and articles. Its main topics so far are finance, optimisation and statistics.">
     <link rel="canonical" href="https://ytsang.com/projects/rrag/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ytsang.com/projects/rrag/">
     <meta property="og:site_name" content="Yuu">
-    <meta property="og:title" content="rrag — LLM-Maintained Knowledge Wiki">
-    <meta property="og:description" content="A live graph of an Obsidian wiki compiled and maintained by a Claude agent — 150+ cross-referenced pages.">
+    <meta property="og:title" content="rrag: an LLM-maintained knowledge wiki">
+    <meta property="og:description" content="The link graph of an Obsidian wiki that a Claude agent compiles and maintains, rebuilt weekly.">
     <meta property="og:image" content="https://ytsang.com/images/cat-pixel.svg">
     <meta name="twitter:card" content="summary">
     <link rel="alternate" type="application/rss+xml" title="Yuu" href="https://ytsang.com/feed.xml">
@@ -164,7 +164,7 @@
     <section class="hero">
         <div class="hero-title">rrag</div>
         <p class="hero-subtitle">
-            <span data-lang="en">A knowledge wiki compiled and maintained by an LLM agent — mapped live below</span>
+            <span data-lang="en">A wiki that a Claude agent writes and maintains from my notes, with its link graph below</span>
         </p>
     </section>
 
@@ -173,15 +173,15 @@
             <header class="section-head">
                 <div class="section-head__lead">
                     <div class="section-kicker">§ 01 / <span data-lang="en">The idea</span></div>
-                    <h2 class="section-title"><span data-lang="en">An LLM as librarian.</span></h2>
+                    <h2 class="section-title"><span data-lang="en">How it works</span></h2>
                 </div>
             </header>
             <div class="about-prose">
                 <p>
-                    <span data-lang="en">rrag implements Karpathy's <em>LLM Wiki</em> pattern: raw sources — course notes, papers, articles — go into an Obsidian vault, and a Claude agent compiles them into a structured, cross-referenced wiki. The agent summarizes, links related pages with <code>[[wikilinks]]</code>, rates its own confidence per page, and keeps the index healthy through <code>/ingest</code>, <code>/query</code>, and <code>/lint</code> workflows.</span>
+                    <span data-lang="en">rrag follows Andrej Karpathy's <em>LLM Wiki</em> pattern. Raw sources (course notes, papers, articles) go into an Obsidian vault, and a Claude agent turns them into wiki pages. It summarises each source, links related pages with <code>[[wikilinks]]</code>, gives each page a confidence rating based on its sources, and uses <code>/ingest</code>, <code>/query</code> and <code>/lint</code> commands to add material, answer questions and check for broken or missing links.</span>
                 </p>
                 <p>
-                    <span data-lang="en">The graph below is the wiki's actual link structure, rebuilt weekly by a GitHub Action that parses every page. Hubs like <em>optimization</em>, <em>linear-programming</em>, and <em>financial-ratios</em> emerge on their own — nobody planned the taxonomy; it grew out of what got ingested.</span>
+                    <span data-lang="en">The graph below is the wiki's real link structure. A GitHub Action parses every page and rebuilds it each Monday. Hubs such as <em>financial-ratios</em>, <em>optimization</em> and <em>linear-programming</em> were not planned; they formed because many of the ingested sources refer to them.</span>
                 </p>
             </div>
         </div>
@@ -192,7 +192,7 @@
             <header class="section-head">
                 <div class="section-head__lead">
                     <div class="section-kicker">§ 02 / <span data-lang="en">Live map</span></div>
-                    <h2 class="section-title"><span data-lang="en">The graph.</span></h2>
+                    <h2 class="section-title"><span data-lang="en">The graph</span></h2>
                 </div>
                 <a href="https://github.com/yutsang/rrag" class="section-head__action" rel="noopener noreferrer"><span data-lang="en">Wiki on GitHub →</span></a>
             </header>
@@ -219,7 +219,7 @@
 
             <noscript>
                 <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--color-text-muted); margin-top: 1rem;">
-                    The interactive graph needs JavaScript — browse the wiki directly on
+                    The interactive graph needs JavaScript. You can browse the wiki directly on
                     <a href="https://github.com/yutsang/rrag" rel="noopener noreferrer">GitHub</a>.
                 </p>
             </noscript>

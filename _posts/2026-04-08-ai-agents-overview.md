@@ -5,32 +5,28 @@ date: 2026-04-08
 tags: [AI, Agents, Tutorial]
 permalink: /insights/ai-agents-overview/
 thumbnail: sparkles
-excerpt: "Defines AI agents, summarizes common framework and workflow patterns, and discusses where these systems can fail in production."
+excerpt: "What an AI agent is, the handful of patterns that hold up in practice, and where these systems still fail in production."
 ---
 
-## What people actually mean by "AI agent"
+## What people mean by "agent"
 
-"Agent" is one of the most overloaded words in AI right now. Depending on who's talking, it means anything from a chatbot with a calculator tool to a system that writes and deploys code with no supervision. With a word that loose, most discussions go nowhere, so here is a definition I'll defend:
+"Agent" is one of the most overloaded words in AI. Depending on who is talking, it means anything from a chatbot with a calculator tool to a system that writes and deploys code with no supervision. With a word that loose most discussions go nowhere, so here is the definition I use:
 
-> An **AI agent** is a system where a language model drives a loop of plan → act → observe → revise, using tools to interact with the world instead of just producing text, and where the model itself decides what to do next.
+> An AI agent is a system where a language model drives a loop of plan, act, observe and revise, using tools to interact with the world instead of only producing text, and where the model itself decides what to do next.
 
-Three pieces matter:
-
-1. **A loop.** A single round of tool use is a function call. An agent keeps going until the task is done or it gives up.
-2. **Tools.** The model can do more than emit tokens. It can read files, run code, query a database, call an API or talk to another agent.
-3. **The model decides.** If a human or a hardcoded state machine picks the next step, it's a workflow, not an agent. The autonomy is the point.
+The loop is what separates an agent from a function call: a single round of tool use is just a call, while an agent keeps going until the task is done or it gives up. The tools let it read files, run code, query a database or call an API. And the model has to be the one choosing the next step. If a person or a hardcoded state machine picks it, you have a workflow.
 
 By this definition, coding assistants such as Claude Code and Cursor's Agent mode are agents. A retrieval chain with a fixed sequence isn't. A chatbot with function calling is borderline, because one call doesn't make a loop.
 
-Anthropic's essay [Building effective agents](https://www.anthropic.com/research/building-effective-agents) is the clearest recent framing I've seen. Its main finding is that the teams doing well were building with simple, composable patterns, and the elaborate multi-agent frameworks were mostly getting in their way.
+Anthropic's essay [Building effective agents](https://www.anthropic.com/research/building-effective-agents) is the clearest framing I've read. Its main finding is that the teams doing well were building with simple, composable patterns, and the elaborate multi-agent frameworks were mostly getting in their way.
 
-## The architectural patterns that actually work
+## Patterns that hold up
 
-Drawing on Anthropic's post, three years of watching other people ship agents and my own prototypes, these are the patterns that survive real use:
+These are the patterns from Anthropic's post that I've seen survive real use, in other people's systems and in my own prototypes.
 
-### 1. Augmented LLM
+### The augmented LLM
 
-The simplest pattern: one LLM, a handful of tools, and a loop that runs until the model stops calling tools. It covers most useful "agentic" behaviour without any multi-agent gymnastics.
+One model, a handful of tools, and a loop that runs until the model stops calling tools. This covers most useful agent behaviour.
 
 ```
 while True:
@@ -44,171 +40,99 @@ while True:
 
 Claude Code, Cursor and most internal company agents are variants of this loop with a carefully chosen set of tools.
 
-### 2. Prompt chaining
+### Chaining, routing and parallel calls
 
-Split a task into a fixed sequence of LLM calls, each building on the last. Strictly this is a workflow, yet it solves a surprising number of problems that look like they need agents. "Extract → validate → summarise → format" is a chain, and it is easier to debug and cheaper to run than an autonomous agent.
+Three patterns are strictly workflows, not agents, and they solve a surprising number of problems that look like they need one.
 
-### 3. Routing
+Prompt chaining splits a task into a fixed sequence of calls, each building on the last. "Extract, validate, summarise, format" is a chain, and it is easier to debug and cheaper to run than an autonomous agent. When you know the steps in advance, this is the right choice.
 
-An LLM picks which specialised handler to call, then that handler (which can be another LLM, a classical ML model, or a database lookup) does the work. Customer-support triage is the canonical example.
+Routing has a model pick which specialised handler to call. The handler can be another LLM, a classical ML model or a database lookup. Customer-support triage is the usual example.
 
-### 4. Parallelisation
+Parallelisation runs the same task several times with different prompts and takes a vote, or splits a task into independent pieces that run at once. It is cheaper than it sounds, especially with small models.
 
-Run the same task N times with different prompts and take a vote, or split a task into independent sub-tasks and run them in parallel. Cheaper than it sounds, especially with small reasoning models.
+### Orchestrator and workers
 
-### 5. Orchestrator–worker
+One planner model splits the task and hands pieces to worker models. This is where systems become properly agentic, and where most production systems break. Use it when the sub-tasks cannot be known at planning time. If a chain would work, use the chain.
 
-One "planner" LLM splits the task and hands pieces to worker LLMs. Here things become properly agentic, and here most production systems break. Use it when the sub-tasks cannot be known at planning time. If a prompt chain would work, use the chain.
+### Evaluator and optimiser
 
-### 6. Evaluator–optimiser
+One model writes a draft, another critiques it, and the first revises. It pays off when the task has clear criteria to check against, such as a translation, code with tests, or writing against a rubric. [Self-Refine](https://arxiv.org/abs/2303.17651) is the closest research reference, though it has one model play both roles, and [Reflexion](https://arxiv.org/abs/2303.11366) is a related idea in which an agent keeps written lessons from failed attempts. Don't expect it to work everywhere. [Huang et al.](https://arxiv.org/abs/2310.01798) found that models struggle to correct their own reasoning without outside feedback and sometimes get worse, so give the evaluator something external to check, such as test results or a spec.
 
-One LLM writes a draft, another critiques it, and the first revises. It feels wasteful, but it pays off when the task has clear evaluation criteria, such as translation, code that has tests, or writing against a rubric. [Self-Refine](https://arxiv.org/abs/2303.17651) is the closest research reference, though it has one model play both roles. [Reflexion](https://arxiv.org/abs/2303.11366) is a related idea in which an agent keeps written lessons from failed attempts. Don't expect it to work everywhere. [Huang et al.](https://arxiv.org/abs/2310.01798) found that models struggle to correct their own reasoning without outside feedback and sometimes get worse, so give the evaluator something external to check against, such as test results or a spec.
+My rule of thumb is to use the simplest pattern that works and add complexity only when you can show the simpler one failing. Many teams jump straight to multi-agent orchestration because it sounds impressive, and end up with a slower, pricier and less reliable version of the augmented LLM.
 
-My rule of thumb: **use the simplest pattern that works, and add complexity only when you can show the simpler one failing.** Many teams jump straight to multi-agent orchestration because it sounds impressive, and end up with a slower, pricier and less reliable version of the augmented LLM.
+## Frameworks
 
-## The frameworks worth knowing in 2026
-
-There are a lot of agent frameworks and a lot of noise around them. These are the ones worth your time:
+There are a lot of agent frameworks. These were the ones I thought worth knowing at the time of writing:
 
 | Framework | Maintainer | Strengths | When to use |
 | --- | --- | --- | --- |
 | [LangGraph](https://www.langchain.com/langgraph) | LangChain | Explicit state graphs, good observability | Production agents where you need to debug every transition |
-| [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) | Anthropic | Same harness as Claude Code, built-in file/bash/web tools | Coding agents, dev workflows, anything Claude-first |
-| [OpenAI Agents SDK](https://platform.openai.com/docs/guides/agents) | OpenAI | Handoffs, guardrails, built-in tracing, small footprint | OpenAI ecosystem, production with compliance needs |
-| [CrewAI](https://www.crewai.com/) | CrewAI | Role-based multi-agent, fast prototyping | Content pipelines, research, when multi-agent genuinely helps |
-| [AutoGen](https://microsoft.github.io/autogen/) | Microsoft Research | Multi-agent conversation, good async core in v0.4+ | Research, experimentation |
-| [Pydantic AI](https://ai.pydantic.dev/) | Pydantic | Type-safe agents, first-class Pydantic models | Python shops that already use Pydantic |
-| [smolagents](https://huggingface.co/docs/smolagents/index) | Hugging Face | Tiny, minimalist, code-as-action | When you want to actually read your agent's source code |
+| [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) | Anthropic | Same harness as Claude Code, built-in file, shell and web tools | Coding agents, dev workflows, anything Claude-first |
+| [OpenAI Agents SDK](https://platform.openai.com/docs/guides/agents) | OpenAI | Handoffs, guardrails, built-in tracing, small footprint | OpenAI-based systems, production with compliance needs |
+| [CrewAI](https://www.crewai.com/) | CrewAI | Role-based multi-agent, fast prototyping | Content pipelines and research, when multiple agents genuinely help |
+| [Microsoft Agent Framework](https://devblogs.microsoft.com/foundry/introducing-microsoft-agent-framework-the-open-source-engine-for-agentic-ai-apps/) | Microsoft | Successor to AutoGen and Semantic Kernel, Python and .NET | Microsoft and Azure shops; AutoGen users should migrate here |
+| [Pydantic AI](https://ai.pydantic.dev/) | Pydantic | Type-safe agents built on Pydantic models | Python teams that already use Pydantic |
+| [smolagents](https://huggingface.co/docs/smolagents/index) | Hugging Face | Tiny and minimal, code as action | When you want to be able to read your agent's whole source |
 
-A few observations:
+The model vendors' own SDKs are strong. OpenAI, Anthropic and Google all ship one, and for their own models they match or beat third-party frameworks, so if you use one vendor, start there. LangGraph's main draw now is the tracing that comes with LangSmith. And using no framework is still a reasonable answer: the loop above is twenty lines of Python, and for simple cases a framework only adds overhead.
 
-- **LangChain and LangGraph now sell on observability.** Since LangSmith arrived, the main reason to use LangGraph is the tracing.
-- **The labs' own SDKs are winning.** OpenAI, Anthropic and Google all ship agent SDKs, and for their own models these match or beat third-party frameworks. If you only use one vendor, start with its SDK.
-- **"No framework" is still a valid answer.** The augmented-LLM loop above is 20 lines of Python. For simple cases a framework only adds overhead.
+## The Claude Agent SDK as a reference harness
 
-## A closer look at Claude Agent SDK
+The [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) started as the Claude Code SDK and was renamed in September 2025. It is the cleanest example of a modern agent harness I know, because it is the same harness that runs Claude Code. It has been tested at scale on one specific workload, and the design shows it.
 
-The [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) started life as the "Claude Code SDK" and was renamed in September 2025. It is the cleanest example of a modern agent harness I know, because it is the *same* harness that runs Claude Code, Anthropic's coding agent for end users. It has been tested at scale on one specific workload, and the design shows the scars.
+It ships with a small set of built-in tools: `Bash`, `Edit`, `Read`, `Write`, `Glob`, `Grep`, `WebFetch`, `WebSearch` and `Task`, which starts a sub-agent. Every serious coding task Claude Code does is some combination of these. Ten good tools that cover a domain are enough, and the model combines them.
 
-Four things stand out:
+Permissions live in the harness. The user grants specific tool permissions, possibly per directory, and destructive actions can be blocked in code regardless of what the model decides.
 
-**1. A few sharp tools.** The SDK ships with a small set of built-in tools: `Bash`, `Edit`, `Read`, `Write`, `Glob`, `Grep`, `WebFetch`, `WebSearch` and `Task` (start a sub-agent). Every serious coding task Claude Code does is some combination of these. *You don't need 50 tools.* Ten good ones that cover a domain are enough, and the model combines them.
+Sub-agents are built in. The `Task` tool starts a separate Claude instance with its own context window, one job and a short report to return. It is the only form of multi-agent orchestration I've seen work reliably in production, because the sub-agents absorb the long searches and tool chains that would otherwise clutter the parent's context.
 
-**2. File-based permissions and sandboxes.** The SDK assumes the user has granted specific tool permissions, possibly per directory, and that destructive actions can be blocked. That is what the harness is for. The model is the brain, and the harness is the hands plus the spinal cord that refuses to put the hands in the fire.
+Later versions added file-based memory, where Claude writes Markdown notes that persist across sessions, and skills, folders of instructions the model loads when a task calls for them. Both replace glue code that teams used to write themselves. If you build on Claude, reading the SDK is the quickest way to see what a good agent loop looks like, including what it leaves out.
 
-**3. Subagents built in.** The `Task` tool lets the main agent start a separate Claude instance with its own context window, one job and a short report to return. It is the only form of multi-agent orchestration I've seen work reliably in production: subagents take the expensive searches and long tool chains that would otherwise clutter the parent's context.
+On the open-source side, [OpenHands](https://github.com/All-Hands-AI/OpenHands) is the most complete general software-engineering agent to study. It runs every action inside a Docker sandbox, works with any model that supports tool use, and has regularly been among the top open-source entries on [SWE-bench Verified](https://www.swebench.com/). It also has far more moving parts than a loop you write yourself. [Aider](https://aider.chat/) and [Cline](https://github.com/cline/cline) are simpler options for pair programming in the terminal and in VS Code.
 
-**4. Memory and skills.** Later versions added file-based memory (Claude writes Markdown notes to disk that persist across sessions) and skills, folders of instructions the model loads when a task calls for them. Both replace glue code that teams used to write themselves.
+## What "agent chaining" can mean
 
-If you're building on Claude, reading the SDK source is the fastest way to see what a good agent loop looks like in practice. Much of what it teaches is what to leave out.
+The term is used for three different things, and mixing them up causes confusion.
 
-## OpenHands: the open-source general agent
+The first is tool calls chained inside one agent: the model calls tool A, reads the result, then calls tool B with it. That is simply the agent loop. How well it goes depends on whether the model can hold the plan across turns, whether the tool outputs are clean, and whether the context stays coherent as it grows. Reasoning models handle long chains much better than models without built-in reasoning, and the gap widens past about ten tool calls.
 
-Claude Code and the Claude Agent SDK focus on coding. [OpenHands](https://github.com/All-Hands-AI/OpenHands), formerly OpenDevin, is the leading *open-source* attempt at a general software-engineering agent. Study it if you want to know what a Devin-class agent involves when you can't lean on a proprietary tool suite.
+The second is a fixed sequence of LLM calls, such as extract, validate, summarise, translate. The control flow is hardcoded, so nothing here is agentic, and as above it is often the better choice.
 
-What stands out:
+The third is handing off between agents: agent A finishes its part and passes the state to agent B, which has a different role, prompt and perhaps different tools. OpenAI's Agents SDK has this built in as `handoffs`, and CrewAI is built around it. In production this is the pattern that most often backfires, because the handoff is where information gets lost and responsibilities blur. Use it only when the agents need roles or tools that cannot live in one context.
 
-- **Runtime isolation by default.** OpenHands runs the agent's actions inside a Docker sandbox with its own filesystem and shell. You do *not* want an autonomous agent running arbitrary shell commands on your machine, yet few open agents isolate it by default.
-- **Model-agnostic.** Through [LiteLLM](https://github.com/BerriAI/litellm) it can drive Claude, GPT, Gemini, DeepSeek, Qwen, Llama, Hermes or any other model with tool use, which makes it one of the best places to test how new open models cope with real agent work.
-- **A built-in browser.** OpenHands bundles Playwright, so the agent can read and use web pages instead of only fetching HTML. That opens up form filling, documentation lookups and logged-in portals, which a pure bash-and-edit agent cannot handle.
-- **Public results.** OpenHands has regularly been among the top open-source entries on [SWE-bench Verified](https://www.swebench.com/), a concrete sign that the harness works.
+If you want to run agents on open-weight models for cost or privacy reasons, tool-calling reliability matters more than general benchmark scores. Nous Research's [Hermes](https://nousresearch.com/hermes-4/) models are fine-tuned specifically for function calling and structured output, and the larger Qwen, DeepSeek and Llama models also support tool use. Serve them with [vLLM](https://github.com/vllm-project/vllm) or [SGLang](https://github.com/sgl-project/sglang), which handle the tool-call formats properly. At the time of writing, open models still trailed the closed frontier models on hard multi-step tool use, and the rankings changed often enough that I would re-test every few months.
 
-The cost is complexity. OpenHands does a lot, so it has more moving parts, more configuration and a steeper learning curve than writing a loop yourself. Still, if you want to study a real agent harness end to end without signing an NDA, it is the best material available.
+## Where agents are doing real work
 
-Two more worth a look: [Aider](https://aider.chat/), much simpler and built for pair programming, which handles small and medium edits very well; and [Cline](https://github.com/cline/cline), a popular VS Code agent that works much like Claude Code but inside the editor.
+Coding is by far the most mature area. [Claude Code](https://code.claude.com/docs/en/overview), [Cursor](https://www.cursor.com/), [Aider](https://aider.chat/), [Devin](https://devin.ai/), OpenHands and others close real tickets end to end: they read the repository, edit files, run tests and open pull requests. The best score on [SWE-bench](https://www.swebench.com/) was about 2% in late 2023 on the full test set. By early 2026 the top agents passed more than 70% of the smaller, human-checked Verified set. The two sets differ, so the comparison is rough, but the jump is real.
 
-## Agent chaining in depth (and where open models like Hermes fit)
+Deep research is the second. Agents that browse, read and write a long report over tens of minutes, such as OpenAI's Deep Research and Google's Gemini Deep Research, are useful for market scans, literature reviews and early due diligence. The report is rarely final, but it can turn an afternoon of searching into twenty minutes of checking.
 
-"Agent chaining" is a fuzzy term that usually means one of three different things, and mixing them up causes a lot of confusion:
+Customer support triage works when a person stays in the loop: the agent searches the knowledge base, checks eligibility and drafts a reply, and a person sends it. With enough ticket volume the economics are good.
 
-### 1. Tool-call chaining inside a single agent
+Data work is the fourth. Agents that write SQL, run it, look at the result and try again have made text-to-SQL useful, because they can recover from a wrong schema or a misread column instead of stopping at the first error.
 
-The model calls tool A, reads the result, decides to call tool B with it, and so on. This is simply the agent loop, with no extra "chaining" layer. How well it goes depends on three things: whether the model can hold the plan across turns, whether the tool outputs are clean and easy to parse, and whether the context stays coherent as it grows. Reasoning models (Claude Opus 4.x, GPT-5 and the o-series, Gemini 2.x Thinking) handle long chains much better than non-reasoning models, and the gap widens on tasks that need ten or more tool calls.
+What doesn't work yet: agents that do a whole job, long-horizon autonomous planning (anything beyond a few hours drifts badly), and open-ended browsing for tasks that need a specific outcome rather than a report.
 
-### 2. Prompt / workflow chaining across multiple LLM calls
+## Caveats
 
-A fixed sequence such as extract → validate → summarise → translate. Each step is a separate LLM call with its own prompt, and the control flow is hardcoded, so nothing here is agentic. When you know the steps in advance it is still the right choice: cheaper, faster and far easier to debug than letting an agent "figure it out". LangChain's `RunnableSequence`, LangGraph's fixed edges and plain Python functions all express the same pattern.
+Cost and latency compound. An agent that calls the model twenty times costs twenty times as much as one call, and a careless agent can easily spend $5 to $50 on a single task. Plan for this from the start: cache, prune the context, and use smaller models for intermediate steps.
 
-### 3. Multi-agent handoffs
+Evaluation is hard. There is usually more than one correct path to the answer, so agents are difficult to unit-test. [LangSmith](https://smith.langchain.com/), [Braintrust](https://www.braintrust.dev/), [Arize Phoenix](https://phoenix.arize.com/) and [Langfuse](https://langfuse.com/) help with tracing and scoring, but you still need evaluation sets graded by people.
 
-Agent A finishes its part and hands the state to agent B, which carries on with a different role, prompt and possibly different tools. OpenAI's Agents SDK made this a built-in feature called `handoffs`, and CrewAI is built entirely around role-based agents passing work along. In production this is the pattern that most often backfires. The handoff is where information gets lost, responsibilities blur and delays pile up. Use it sparingly, and only when the agents need roles or tools that cannot live in one context.
+Every tool is an attack surface. Prompt injection through retrieved documents has been exploited in shipped products. Read [Simon Willison's writing on prompt injection](https://simonwillison.net/tags/prompt-injection/) before you let an agent touch anything important.
 
-### Where open models fit: the Nous Hermes line
+Multi-agent orchestration is almost always premature. If one well-prompted agent with good tools can't do the job, a team of agents usually can't either, and when it can, it is slower, more expensive and harder to debug. Start with a single agent and split only when you have evidence that specialisation helps.
 
-If you want to build agents on *open* models, for cost, privacy or customisation, the question is which of them actually handle tool use and chaining well. For the last two years the most consistent answer has been [Nous Research's Hermes series](https://nousresearch.com/). Hermes 3 (built on Llama 3.1) and the newer [Hermes 4](https://nousresearch.com/hermes-4/) (the 70B version is also built on Llama 3.1) are fine-tuned for function calling, structured output and long, coherent agent chains, with an XML-style tool-call format similar to Claude's. On agent benchmarks for open-weight models they usually sit near the top.
-
-Practical notes on Hermes for agents:
-
-- **Function calling is native and reliable.** A JSON schema goes in and a well-formed tool call comes out. Most fine-tuned Llama variants are far less consistent.
-- **It takes the system prompt seriously.** Hermes was trained to follow system-prompt constraints in agent settings, which matters more than people expect with open models.
-- **Serve it with [vLLM](https://github.com/vllm-project/vllm) or [SGLang](https://github.com/sgl-project/sglang).** Both handle the tool-call grammar properly and run 5 to 10 times faster than plain Hugging Face `transformers`.
-- **It still trails the frontier on hard multi-step tool use.** For an agent that has to close a SWE-bench ticket, Claude and GPT-5 are comfortably ahead. Hermes fits the "capable open model for in-house agents" slot.
-
-If Hermes doesn't fit, the other open models worth benchmarking for agent work in April 2026 are [Qwen 3](https://github.com/QwenLM/Qwen3) (especially the 32B and the MoE variants), [DeepSeek V3.1](https://api-docs.deepseek.com/news/news250821), and [Llama 3.3 / 4](https://www.llama.com/) with Meta's tool-calling prompt format. The field moves fast, so re-benchmark every quarter.
-
-## Where agents are actually being used (April 2026)
-
-Leave out the demos and the LinkedIn hype, and agents are doing real work in four areas.
-
-### Software engineering
-
-Coding is by far the most mature area. [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), [Cursor](https://www.cursor.com/) Agent mode, [Aider](https://aider.chat/), [Devin](https://devin.ai/), [OpenHands](https://github.com/All-Hands-AI/OpenHands) and a dozen others now close real tickets end to end: they read the repo, edit files, run tests and open PRs. The best score on [SWE-bench](https://www.swebench.com/) was about 2% in late 2023, on the full test set; in 2026 the top agents pass over 70% of the smaller, human-checked Verified set. The two sets differ, so the comparison is rough, but the jump is real. Coding is the one area where agents are clearly useful in production.
-
-### Deep research
-
-Agents that browse, read and write long reports over tens of minutes. OpenAI's Deep Research, Google's Gemini Deep Research and Anthropic's equivalent are useful for market scans, literature reviews and due diligence. The report is rarely final, but it can turn an afternoon of searching into twenty minutes of checking.
-
-### Customer support triage
-
-First-line support, refund eligibility checks, knowledge-base lookups. There is almost always a human in the loop: the agent does the search and drafts a reply, and a person sends it. With enough ticket volume the economics are excellent.
-
-### Data workflows
-
-Agents that write SQL, run it, look at the result and try again. Text-to-SQL has finally become useful here, because the agent can recover from a wrong schema or a misread column instead of stopping at the first error.
-
-### Not really working yet
-
-- **"The agent does my whole job."** Demos exist; production deployments don't.
-- **Long-horizon autonomous planning.** Anything beyond a few hours of autonomous action drifts badly.
-- **Open-ended browsing for non-research tasks.** Fine for deep research, unreliable for anything that needs a specific outcome.
-
-## The honest caveats
-
-Some things that don't get said enough:
-
-### Latency and cost compound
-
-An agent that calls the model 20 times costs 20 times as much as one call, and a careless agent can easily spend $5 to $50 on a single task. Plan for this while designing the prompts: cache, prune the context and use smaller models for intermediate steps.
-
-### Evaluation is still a mess
-
-Agents are hard to unit-test because there is usually more than one correct path to the answer. The main tools today are [LangSmith](https://smith.langchain.com/), [Braintrust](https://www.braintrust.dev/), [Arize Phoenix](https://phoenix.arize.com/) and [Langfuse](https://langfuse.com/). All are young and none has solved the problem, so you still need evaluation sets graded by people.
-
-### Security is an underrated problem
-
-Every tool an agent can call is an attack surface. Prompt injection through retrieved documents has been exploited in shipped products. Read [Simon Willison's writing on prompt injection](https://simonwillison.net/tags/prompt-injection/) before you let an agent touch anything important.
-
-### Multi-agent orchestration is almost always premature
-
-If one well-prompted agent with good tools can't do the job, a "team of agents" usually can't either, and when it can, it is slower, more expensive and harder to debug. Start with a single agent every time. Split only when you have specific evidence that specialisation helps.
-
-## Where this is going
-
-Two things I'd bet on for the next 12 months:
-
-1. **Agents become "just how you use LLMs".** Every serious LLM interface now has tools, so the line between chat and agent will blur. The design question moves from "should this be an agent?" to "what tools should it have?"
-2. **The evaluation gap closes, slowly.** Proper agent benchmarks, better tracing and the first QA tools built for agents will arrive, and they will separate the teams that ship from the teams that demo.
-
-What I would *not* bet on: fully autonomous long-horizon agents replacing knowledge workers, swarms of specialised agents solving general problems, or one framework to rule them all. The useful agents of April 2026 are narrow, well-scoped systems with carefully chosen tools, each replacing a specific workflow.
+When I wrote this, the agents that earned their keep were narrow systems with carefully chosen tools, each replacing one specific workflow. Since most LLM interfaces now come with tools, the more useful design question is usually which tools a system should have, not whether it should be called an agent.
 
 ## Further reading
 
-- [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents): the best recent framing
+- [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 - [OpenAI, A practical guide to building agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)
 - [A Survey on LLM-based Autonomous Agents](https://arxiv.org/abs/2308.11432)
 - [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651)
 - [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)
 - [Large Language Models Cannot Self-Correct Reasoning Yet](https://arxiv.org/abs/2310.01798)
-- [SWE-bench](https://www.swebench.com/): the benchmark driving coding agents
+- [SWE-bench](https://www.swebench.com/)
 - [Simon Willison, prompt injection archive](https://simonwillison.net/tags/prompt-injection/)
-

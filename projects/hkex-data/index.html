@@ -6,13 +6,13 @@
     <link rel="icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <title data-title-en="HKEX Market Data Dashboards - Yuu">HKEX Market Data Dashboards - Yuu</title>
-    <meta name="description" content="Four daily HK market dashboards from HKEX public data: CBBC street distribution, Stock Connect (北水) flow, short-selling ratio, and market breadth/gainers/losers — one page, one update, four views.">
+    <meta name="description" content="Four daily Hong Kong market dashboards built from HKEX public files: CBBC street distribution, southbound Stock Connect flow, short-selling ratio, and market breadth with top gainers and losers.">
     <link rel="canonical" href="https://ytsang.com/projects/hkex-data/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ytsang.com/projects/hkex-data/">
     <meta property="og:site_name" content="Yuu">
-    <meta property="og:title" content="HKEX Market Data — CBBC, Stock Connect, Short-Selling, Market Pulse">
-    <meta property="og:description" content="CBBC street distribution, Stock Connect 北水 flow, short-selling ratio, and market breadth/gainers/losers — four daily dashboards from HKEX public data.">
+    <meta property="og:title" content="HKEX Market Data: CBBC, Stock Connect, Short-Selling, Market Pulse">
+    <meta property="og:description" content="CBBC street distribution, southbound Stock Connect flow, short-selling ratio, and market breadth with gainers and losers. Four daily dashboards from HKEX public files.">
     <meta property="og:image" content="https://ytsang.com/images/cat-pixel.svg">
     <meta name="twitter:card" content="summary">
     <link rel="alternate" type="application/rss+xml" title="Yuu" href="https://ytsang.com/feed.xml">
@@ -216,7 +216,7 @@
     <section class="hero">
         <div class="hero-title"><span data-lang="en">HKEX Market Data</span></div>
         <p class="hero-subtitle">
-            <span data-lang="en">CBBC street distribution, Stock Connect (北水) flow, short-selling ratio, and market breadth — one daily pipeline, four views on the same HKEX public data</span>
+            <span data-lang="en">CBBC street distribution, southbound Stock Connect flow, short-selling ratio and market breadth, rebuilt each trading day from files HKEX publishes</span>
         </p>
     </section>
 
@@ -226,7 +226,7 @@
             <!-- Shared freshness panel (one for all three dashboards) -->
             <div class="hkex-fresh">
                 <span class="hkex-state" id="hkex-state-live" style="--c:#b8881f" hidden>
-                    <span data-lang="en">Market open — showing the last completed update</span>
+                    <span data-lang="en">Market open: showing the last completed update</span>
                 </span>
                 <span class="hkex-state" id="hkex-state-fresh" style="--c:#2e7d51" hidden>
                     <span data-lang="en">Same-day data published</span>
@@ -235,7 +235,7 @@
                     <span data-lang="en">Data may be stale (holiday or pipeline failure)</span>
                 </span>
                 <span>
-                    <span data-lang="en">All three dashboards for <span class="hkex-asof">—</span> · pipeline ran <span class="hkex-generated">—</span></span>
+                    <span data-lang="en">Data for <span class="hkex-asof">—</span> · pipeline ran <span class="hkex-generated">—</span></span>
                 </span>
                 <button type="button" class="hkex-refresh-btn" id="hkex-refresh"><span data-lang="en">↻ Refresh all</span></button>
             </div>
@@ -243,7 +243,7 @@
             <!-- Tab bar -->
             <div class="hkex-tabbar" role="tablist">
                 <button type="button" class="hkex-tab is-active" data-tab="cbbc" role="tab"><span data-lang="en">CBBC Street Map</span></button>
-                <button type="button" class="hkex-tab" data-tab="stock-connect" role="tab"><span data-lang="en">Stock Connect (北水)</span></button>
+                <button type="button" class="hkex-tab" data-tab="stock-connect" role="tab"><span data-lang="en">Stock Connect</span></button>
                 <button type="button" class="hkex-tab" data-tab="short-selling" role="tab"><span data-lang="en">Short-Selling Ratio</span></button>
                 <button type="button" class="hkex-tab" data-tab="market-pulse" role="tab"><span data-lang="en">Market Pulse</span></button>
             </div>
@@ -332,7 +332,7 @@
                             <tr>
                                 <td><span data-lang="en">Outstanding (street)</span></td>
                                 <td><span data-lang="en">Once daily, ~06:15 HKT</span></td>
-                                <td><span data-lang="en">Always shows the previous close; drifts most near market close.</span></td>
+                                <td><span data-lang="en">Always reflects the previous trading day, so it is most out of date late in the session.</span></td>
                             </tr>
                             <tr>
                                 <td><span data-lang="en">MCE (call) list</span></td>
@@ -360,7 +360,7 @@
                 </div>
 
                 <div class="graph-panel" id="sc-trend">
-                    <div class="cbbc-panel-title"><span data-lang="en">Southbound (北水) net flow — last 30 trading days</span></div>
+                    <div class="cbbc-panel-title"><span data-lang="en">Southbound net flow, last 30 trading days</span></div>
                     <div class="cbbc-legend">
                         <span style="--dot:#2e7d51"><span data-lang="en">Net buy</span></span>
                         <span style="--dot:#c14a2b"><span data-lang="en">Net sell</span></span>
@@ -374,12 +374,12 @@
 
                 <div class="cbbc-grid2" style="margin-top:1.25rem">
                     <div class="graph-panel" id="sc-exchange">
-                        <div class="cbbc-panel-title"><span data-lang="en">Latest day — by exchange (SSE vs SZSE)</span></div>
+                        <div class="cbbc-panel-title"><span data-lang="en">Latest day by exchange (SSE vs SZSE)</span></div>
                         <canvas aria-label="Southbound buy/sell by exchange, latest day"></canvas>
                         <div class="graph-tooltip" hidden><div class="graph-tooltip__title"></div><div class="graph-tooltip__meta"></div></div>
                     </div>
                     <div class="graph-panel" id="sc-nbtrend">
-                        <div class="cbbc-panel-title"><span data-lang="en">Northbound turnover — for comparison</span></div>
+                        <div class="cbbc-panel-title"><span data-lang="en">Northbound turnover, for comparison</span></div>
                         <canvas aria-label="Northbound total turnover trend, RMB millions"></canvas>
                         <div class="graph-tooltip" hidden><div class="graph-tooltip__title"></div><div class="graph-tooltip__meta"></div></div>
                     </div>
@@ -406,7 +406,7 @@
                             <tr>
                                 <td><span data-lang="en">Daily turnover file</span></td>
                                 <td><span data-lang="en">Same trading day, ~17:30 HKT</span></td>
-                                <td><span data-lang="en">Verified from the file's own Last-Modified header — consistently ~17:27–17:30 HKT, shortly after the 16:00 close. Same-day, unlike CBBC's next-morning O/S.</span></td>
+                                <td><span data-lang="en">The file's Last-Modified header has consistently read about 17:27–17:30 HKT. Unlike the CBBC outstanding file, it arrives the same day.</span></td>
                             </tr>
                             <tr>
                                 <td><span data-lang="en">Top-10 stock lists</span></td>
@@ -437,7 +437,7 @@
                 </div>
 
                 <div class="graph-panel" id="ss-trend">
-                    <div class="cbbc-panel-title"><span data-lang="en">Market short-selling ratio — last 30 trading days</span></div>
+                    <div class="cbbc-panel-title"><span data-lang="en">Market short-selling ratio, last 30 trading days</span></div>
                     <canvas aria-label="Market-wide short-selling ratio, 30-day trend"></canvas>
                     <div class="graph-tooltip" hidden><div class="graph-tooltip__title"></div><div class="graph-tooltip__meta"></div></div>
                     <div class="graph-hint">
@@ -450,7 +450,7 @@
                     <canvas aria-label="Stocks with the highest short-selling ratio today"></canvas>
                     <div class="graph-tooltip" hidden><div class="graph-tooltip__title"></div><div class="graph-tooltip__meta"></div></div>
                     <div class="graph-hint">
-                        <span data-lang="en">Hover for turnover split and last price/change · excludes stocks under HKD 5M total turnover · many top names are index/leveraged ETFs, where near-100% ratios reflect market-maker hedging, not a bearish signal</span>
+                        <span data-lang="en">Hover for turnover split and last price/change · excludes stocks under HKD 5M total turnover · many top names are index or leveraged ETFs, where ratios near 100% come from market-maker hedging rather than bearish bets</span>
                     </div>
                 </div>
 
@@ -466,7 +466,7 @@
                             <tr>
                                 <td><span data-lang="en">Daily Quotation Sheet</span></td>
                                 <td><span data-lang="en">Same trading day, evening</span></td>
-                                <td><span data-lang="en">Compiled after close, published same-day; this dashboard reads its short-selling and quotations sections directly.</span></td>
+                                <td><span data-lang="en">Compiled after the close and published the same day. This tab reads its short-selling section.</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -474,7 +474,7 @@
 
                 <div class="cbbc-disclaimer">
                     <p>
-                        <span data-lang="en"><strong>Disclaimer.</strong> Personal, educational project. Visualises statistics compiled from files published openly by HKEX; may contain errors, provided "as is". Short-selling turnover is not the same as short interest (open short positions) — it measures same-day sell trades marked "short." Nothing here is investment advice. Not affiliated with HKEX. Seek a licensed financial adviser before any investment decision.</span>
+                        <span data-lang="en"><strong>Disclaimer.</strong> Personal, educational project. Visualises statistics compiled from files published openly by HKEX; may contain errors, provided "as is". Short-selling turnover is not short interest (open short positions): it counts that day's sell trades marked as short sales. Nothing here is investment advice. Not affiliated with HKEX. Seek a licensed financial adviser before any investment decision.</span>
                     </p>
                 </div>
             </div>
@@ -492,11 +492,11 @@
                 </div>
 
                 <div class="graph-panel" id="mp-trend">
-                    <div class="cbbc-panel-title"><span data-lang="en">Market breadth — advancers vs decliners, last 30 trading days</span></div>
+                    <div class="cbbc-panel-title"><span data-lang="en">Market breadth: advancers vs decliners, last 30 trading days</span></div>
                     <canvas aria-label="30-day advancers vs decliners trend"></canvas>
                     <div class="graph-tooltip" hidden><div class="graph-tooltip__title"></div><div class="graph-tooltip__meta"></div></div>
                     <div class="graph-hint">
-                        <span data-lang="en">Structured products (warrants/CBBCs) excluded — otherwise they'd dominate every count</span>
+                        <span data-lang="en">Warrants and CBBCs are excluded, otherwise they would dominate every count</span>
                     </div>
                 </div>
 
@@ -543,7 +543,7 @@
                             <tr>
                                 <td><span data-lang="en">Daily Quotation Sheet</span></td>
                                 <td><span data-lang="en">Same trading day, evening</span></td>
-                                <td><span data-lang="en">Same file and schedule as the short-selling tab — this reads its QUOTATIONS section instead.</span></td>
+                                <td><span data-lang="en">Same file and schedule as the short-selling tab. This tab reads its quotations section.</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -551,7 +551,7 @@
 
                 <div class="cbbc-disclaimer">
                     <p>
-                        <span data-lang="en"><strong>Disclaimer.</strong> Personal, educational project. Visualises statistics compiled from files published openly by HKEX; may contain errors, provided "as is". Gainers/losers require HKD 5M+ same-day turnover to filter out illiquid noise. Nothing here is investment advice or a recommendation. Not affiliated with HKEX. Seek a licensed financial adviser before any investment decision.</span>
+                        <span data-lang="en"><strong>Disclaimer.</strong> Personal, educational project. Visualises statistics compiled from files published openly by HKEX; may contain errors, provided "as is". Gainers and losers only include stocks with at least HKD 5M turnover that day, to keep out thinly traded names. Nothing here is investment advice or a recommendation. Not affiliated with HKEX. Seek a licensed financial adviser before any investment decision.</span>
                     </p>
                 </div>
             </div>

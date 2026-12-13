@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://ytsang.com/projects/amr-genome/">
     <meta property="og:site_name" content="Yuu">
     <meta property="og:title" content="Antimicrobial Resistance Analysis">
-    <meta property="og:description" content="Predicting antimicrobial resistance from bacterial genomes — k-mer features and a genomic BERT classifier, on public PATRIC data.">
+    <meta property="og:description" content="Predicting antimicrobial resistance from bacterial genomes with k-mer features and a genomic BERT classifier, using public PATRIC data.">
     <meta property="og:image" content="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1600&q=90&auto=format&fit=crop">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" type="application/rss+xml" title="Yuu" href="https://ytsang.com/feed.xml">
@@ -68,7 +68,7 @@
     <section class="hero">
         <div class="hero-title"><span data-lang="en">Antimicrobial Resistance Analysis</span></div>
         <p class="hero-subtitle">
-            <span data-lang="en">Two ways to read resistance out of a bacterial genome — a research project in progress</span>
+            <span data-lang="en">Two ways to predict antibiotic resistance from a bacterial genome, still in progress</span>
         </p>
     </section>
 
@@ -81,13 +81,13 @@
             <header class="section-head">
                 <div class="section-head__lead">
                     <div class="section-kicker">§ 01 / <span data-lang="en">The problem</span></div>
-                    <h2 class="section-title"><span data-lang="en">Resistance is written in the DNA</span></h2>
+                    <h2 class="section-title"><span data-lang="en">Predicting resistance from DNA</span></h2>
                 </div>
                 <a href="https://github.com/yutsang/amr-genome" class="section-head__action" rel="noopener noreferrer"><span data-lang="en">Repo on GitHub →</span></a>
             </header>
             <div class="about-prose">
                 <p>
-                    <span data-lang="en">Antimicrobial resistance (AMR) is one of the more quietly serious problems in public health: bacteria evolve resistance to the antibiotics meant to kill them, and predicting which strains are resistant to which drugs — fast, and from genomic data alone — matters for both treatment decisions and surveillance. This project explores two different machine-learning approaches to the same underlying question: can a model read resistance directly out of a bacterial genome, using the public <a href="https://www.bv-brc.org/" rel="noopener noreferrer">PATRIC</a> genome database as its data source?</span>
+                    <span data-lang="en">Bacteria evolve resistance to the antibiotics meant to kill them. Knowing quickly which strains resist which drugs, from the genome alone, helps with both treatment and surveillance. This project tries two machine-learning approaches to that question, using genomes and resistance labels from the public <a href="https://www.bv-brc.org/" rel="noopener noreferrer">PATRIC</a> database (now part of BV-BRC).</span>
                 </p>
             </div>
 
@@ -95,13 +95,13 @@
                 <div class="proj-approach">
                     <h3><span data-lang="en">Approach 1 · k-mer + classical ML</span></h3>
                     <p>
-                        <span data-lang="en">A Kedro-orchestrated PySpark pipeline breaks each genome down into overlapping k-mers (short DNA subsequences, k=11) and counts their frequencies as features — a standard, well-understood way to turn raw sequence into something a classical model can learn from. The pipeline filters by antibiotic class (tetracycline being the first target), using PATRIC's 2021 metadata and a GPT-assisted antibiotic classification scheme to organize labels, then splits data 64/16/20 into train/validation/test.</span>
+                        <span data-lang="en">A PySpark pipeline, run with Kedro, splits each genome into overlapping k-mers (short DNA substrings, here k=11) and uses their counts as features for a classical model. Labels come from PATRIC's 2021 metadata, with antibiotics grouped into classes using a GPT-assisted mapping. Tetracycline is the first class modelled. The data is split 64/16/20 into training, validation and test sets.</span>
                     </p>
                 </div>
                 <div class="proj-approach">
                     <h3><span data-lang="en">Approach 2 · genomic BERT classifier</span></h3>
                     <p>
-                        <span data-lang="en">A second component runs a pre-trained BERT-family model directly over raw nucleotide sequences from <code>.fna</code> (FASTA) files — no hand-engineered k-mer counting, just the sequence itself, optionally split by contig. The model classifies each sequence and exposes its hidden-state features per token, which are saved alongside predictions for downstream analysis. This is the more experimental of the two arms: it asks whether a language model's learned representation of DNA already captures what k-mer counting has to be told explicitly.</span>
+                        <span data-lang="en">The second approach runs a pre-trained BERT-family model over raw nucleotide sequences from <code>.fna</code> (FASTA) files, optionally split by contig, with no k-mer counting. It classifies each sequence and saves the per-token hidden states next to the predictions for later analysis. This is the more experimental of the two: the question is whether the model's learned representation of DNA picks up the same signal that k-mer counts capture by construction.</span>
                     </p>
                 </div>
             </div>
@@ -114,7 +114,7 @@
             </header>
             <div class="about-prose">
                 <p>
-                    <span data-lang="en">This is an active research project, not a finished product — both arms are still being extended, and the two approaches haven't yet been rigorously compared against each other on the same held-out set. That comparison, once it exists, is the natural next thing to add here.</span>
+                    <span data-lang="en">Both approaches are still being worked on, and they have not yet been compared on the same held-out test set. That comparison is the next thing to add here.</span>
                 </p>
             </div>
             <div class="project-tags">

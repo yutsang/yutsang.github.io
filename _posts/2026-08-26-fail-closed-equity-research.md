@@ -6,7 +6,7 @@ tags: [AI, Agents, Engineering]
 permalink: /insights/fail-closed-equity-research/
 thumbnail: https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=90&auto=format&fit=crop
 hero_image: https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=2000&q=90&auto=format&fit=crop
-excerpt: "Most \"AI does equity research\" demos have the model eyeball a filing and state a number, with no way to check it. This one works differently: deterministic Python does every calculation, the LLM only drafts prose from numbers it didn't compute, and the pipeline refuses to publish when something looks wrong. Packaged as a Claude Code skill, shown with a real SK hynix run."
+excerpt: "An equity research pipeline where deterministic Python does every calculation, the LLM only writes prose around numbers it didn't compute, and the run refuses to publish when the data looks wrong. Packaged as a Claude Code skill and tried on SK hynix."
 ---
 
 ## The problem with "AI does equity research" demos
@@ -22,9 +22,8 @@ system would rather ship nothing than ship something wrong. I built it as a
 local tool, tried it on one real company, SK hynix (KRX 000660), and
 packaged the workflow as a Claude Code skill so it can point at any ticker.
 
-This post is about the engineering. Every SK hynix figure below comes from
-public filings and is there to show how the system behaves. None of it is
-investment advice; the disclosure at the end says more.
+Every SK hynix figure below comes from public filings and is there to show
+how the system behaves. None of it is investment advice.
 
 ## The one rule
 
@@ -39,7 +38,7 @@ Forecasting, discounted cash flow, sensitivity tables, and event-to-valuation
 deltas are pure Python functions; none of them call a model. The LLM sits
 upstream of that math, researching filings and deciding on a reasonable
 WACC, and downstream of it, turning already-computed numbers into prose.
-What it doesn't do is anything in between.
+It does nothing in between.
 
 ## Five modules, one direction
 
@@ -129,7 +128,7 @@ only WACC and terminal growth:
 | 9% | ₩1,739,634 | ₩1,940,801 | ₩2,222,434 |
 | 10% | ₩1,541,843 | ₩1,687,306 | ₩1,881,257 |
 
-I didn't just trust the code. I rebuilt the same DCF as live formulas in a
+I didn't take the code on trust. I rebuilt the same DCF as live formulas in a
 separate spreadsheet tool, ran a formula-evaluation library against it
 independent of the Python, and checked all nine cells above against the
 pipeline's own output. They matched to the rounding digit.
@@ -140,13 +139,13 @@ report](/downloads/equity-research-skill/sk-hynix-report.html).
 
 ## Packaging it as a skill
 
-The pipeline was never the hard part. Deterministic finance math is a
-solved problem; the actual work sits in the layer around it: given a
+The pipeline was never the hard part. Deterministic finance maths is a
+solved problem. The work sits in the layer around it: given a
 company name, find the filings, decide what to trust, write the assumptions
 somewhere a person can see them before they become model input, then hand
 off to the code. The skill encodes that as a sequence.
 
-1. Research comes first: official IR releases, the matching regulatory
+1. Research first: official IR releases, the matching regulatory
    filing, a share-count disclosure, a market-price snapshot. All free and
    public. The skill's instructions rule out assuming access to Bloomberg,
    FactSet, or any paid feed.
@@ -159,13 +158,13 @@ off to the code. The skill encodes that as a sequence.
 4. Draft the narrative next: thesis, drivers, catalysts, risks, all
    grounded in what step 1 actually turned up.
 5. Run the deterministic pipeline. This is the only step that produces a number.
-6. Report validation honestly. A `review_required` run gets reported as
-   exactly that.
+6. Report validation as it came out. A `review_required` run is reported as
+   `review_required`.
 7. Self-score against a fixed 100-point rubric, and write down what a paid
    data source or another quarter of history would actually add.
 
 The instructions above, as an actual `SKILL.md` you can drop into
-`.claude/skills/equity-research/`: **[github.com/yutsang/public-skills](https://github.com/yutsang/public-skills)**.
+`.claude/skills/equity-research/`: [github.com/yutsang/public-skills](https://github.com/yutsang/public-skills).
 It's the methodology without the calculation engine, so step 5 still needs
 wiring to a deterministic pipeline of your own, shaped like the one
 described above.
@@ -173,9 +172,9 @@ described above.
 ## What free data can't do
 
 Broker consensus, licensed shipment data, contract pricing. None of it
-shows up for free, and no amount of clever prompting produces it. It's a
-subscription decision someone has to make on purpose, and the skill says so
-plainly instead of padding the report to look complete. The SK hynix run
+shows up for free, and no amount of clever prompting produces it. Paying for
+it is a decision someone has to make on purpose, and the skill says so
+instead of padding the report to look complete. The SK hynix run
 scored itself 76 out of 100 and put the gap down to four missing inputs:
 reviewed first-half cash flow, point-in-time broker consensus, licensed HBM
 shipment and contract-price data, and enough historical vintages to test

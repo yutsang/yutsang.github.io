@@ -7,7 +7,7 @@
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <meta name="theme-color" content="#00338d">
     <title data-title-en="Traffic — Yuu">Traffic — Yuu</title>
-    <meta name="description" content="Hong Kong public transport explorer with live ETA from KMB, Citybus, GMB, and MTR Bus open data.">
+    <meta name="description" content="Hong Kong public transport explorer with live arrival times from KMB, Citybus, green minibus, MTR Bus and MTR open data, plus Macau buses, light rail and casino shuttles.">
 
     <!-- Site fonts + base styles. Must come BEFORE the widget's stylesheet so
          the widget's CSS-var fall-through picks up the site's --color-* tokens. -->
@@ -56,7 +56,7 @@
     <section class="hero">
         <div class="hero-title"><span data-lang="en">Traffic</span></div>
         <p class="hero-subtitle">
-            <span data-lang="en">Hong Kong public transport — live ETA, route maps, and nearest-stop search</span>
+            <span data-lang="en">Hong Kong buses, minibuses and MTR, plus Macau buses, light rail and casino shuttles: live arrival times, route maps, nearby stops and a trip planner</span>
         </p>
     </section>
 
@@ -104,8 +104,8 @@
 
             <main class="yuu-main">
                 <section id="yuu-welcome" class="yuu-welcome">
-                    <p class="yuu-welcome-lead">Search a route number or destination. Focus the search box empty to see routes passing within 300 m of your current location.</p>
-                    <p class="yuu-hint">Static data refreshes weekly · Live ETA fetched directly from HK government open data</p>
+                    <p class="yuu-welcome-lead">Search for a route number or destination. Tap the empty search box to see routes that pass within 300 m of where you are.</p>
+                    <p class="yuu-hint">Routes and stops refreshed weekly · live arrival times come straight from Hong Kong government open data</p>
                     <p class="yuu-legend">
                         <span class="yuu-eta-time yuu-live">⚡ Live ETA</span>
                         <span class="yuu-eta-time yuu-scheduled">⏱ Scheduled</span>
@@ -114,7 +114,7 @@
                 </section>
 
                 <section id="yuu-shuttle-view" class="yuu-shuttle-view" hidden>
-                    <div class="yuu-shuttle-intro">Pick a transit hub to see which casinos run a shuttle there. From → To search lives in the <strong>Plan</strong> tab.</div>
+                    <div class="yuu-shuttle-intro">Pick a hub to see which casinos run shuttles from it. To search from one place to another, use the <strong>Plan</strong> tab.</div>
                     <div class="yuu-shuttle-hubs" role="tablist">
                         <button type="button" class="yuu-hub-btn" data-hub="BG"   data-stop="MOSC_BG">關閘<br><small>Border Gate</small></button>
                         <button type="button" class="yuu-hub-btn" data-hub="OHFT" data-stop="MOSC_OHFT">外港碼頭<br><small>Outer Harbour FT</small></button>

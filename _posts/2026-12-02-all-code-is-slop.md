@@ -10,9 +10,9 @@ excerpt: "Drawn from the talk All Code Is Slop (Except Mine) and the skills Tan 
 
 ## Sources for these notes
 
-On November 11, 2026, Lauren Tan spoke at AI Engineer CODE in San Francisco under the title All Code Is Slop (Except Mine). Tan works on Grok Bot at SpaceXSI, goes by poteto online, and reported more than 3,000 pull requests shipped to production in October. The talk puts it down to trust, built by investing in the environment an agent works in until you can rely on it to do the right thing. Getting there took Tan six months.
+On November 11, 2026, Lauren Tan spoke at AI Engineer CODE in San Francisco under the title All Code Is Slop (Except Mine). Tan goes by poteto online and works on Grok Bot at SpaceXAI, the AI group Cursor [joined](https://alternativeto.net/news/2026/8/cursor-joins-spacex-as-part-of-spacexai-to-enhance-grok-platform/) after SpaceX bought it this year. In the talk Tan reports personally shipping 3,000 pull requests to production the month before. Tan puts that down to trust, built by investing in the environment an agent works in until you can rely on it to do the right thing. Getting there took Tan six months.
 
-Tan also publishes a plugin of skills called [pstack](https://github.com/cursor/plugins/tree/main/pstack) and describes them as the ones used every day. What follows draws on the [talk](https://www.youtube.com/live/O_zcc6Xl12g), with help from [a third party's slides and cleaned transcript](https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html), and on the pstack documentation as read on December 3, which is newer than the talk.
+Tan also publishes a plugin of skills called [pstack](https://github.com/cursor/plugins/tree/main/pstack) and describes them as the ones used every day. What follows draws on the [talk](https://www.youtube.com/live/O_zcc6Xl12g), with help from [a third party's slides and cleaned transcript](https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html), and on the pstack documentation as it stood at the time of writing, which is newer than the talk.
 
 ## After you correct an agent
 
@@ -91,7 +91,7 @@ On permissions, Tan's mode lets reversible work and some external actions go ahe
 
 ## Scale and limits
 
-These figures are Tan's own, about Tan's own team. Merged PRs went from 809 in June to 10,926 in October while monthly contributors rose from 15 to 227, with reverted commits near 0.5% since August. The talk says startup, typing and chat switching got faster. The same slide also lists measures that got worse, such as JavaScript and CSS loaded at startup growing from 2.0 MB to 7.7 MB. Grok Bot is the team's own product.
+These figures are Tan's own, about Tan's own team. The team shipped about 11,000 pull requests to production in October, from roughly 227 contributors, with reverts steady at about half a percent. The talk says startup, typing and chat switching got faster, and the slides also list measures that got worse, such as the amount of JavaScript and CSS loaded at startup. Grok Bot is the team's own product, so nobody outside has checked any of this.
 
 ## Borrowing it for a smaller project
 

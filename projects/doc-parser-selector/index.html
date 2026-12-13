@@ -6,7 +6,7 @@
     <link rel="icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <title data-title-en="Document Parser Selector - Yuu">Document Parser Selector - Yuu</title>
-    <meta name="description" content="Pick a document-parsing stack (MarkItDown, PaddleOCR, MinerU, Docling) by your actual inputs and constraints — grounded in the comparison at /insights/ocr-tools-comparison/.">
+    <meta name="description" content="Score MarkItDown, PaddleOCR, MinerU and Docling against your documents and constraints, using the reasoning from my written comparison of the four.">
     <link rel="canonical" href="https://ytsang.com/projects/doc-parser-selector/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +67,7 @@
     <section class="hero">
         <div class="hero-title"><span data-lang="en">Document Parser Selector</span></div>
         <p class="hero-subtitle">
-            <span data-lang="en">Four real open-source tools, scored by your inputs and constraints — the reasoning is straight from the comparison write-up, just made interactive.</span>
+            <span data-lang="en">Tell it what your documents look like and what you care about, and it scores four open-source parsers. The scoring follows my written comparison of the same tools.</span>
         </p>
     </section>
 
@@ -76,25 +76,25 @@
             <div class="section-head">
                 <div class="section-head__lead">
                     <div class="section-kicker">§ 01 / <span data-lang="en">Inputs</span></div>
-                    <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">What are you feeding it?</span></h2>
+                    <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">What are your documents like?</span></h2>
                 </div>
             </div>
 
             <fieldset class="option-grid" id="inputTypes" style="border:none; padding:0; margin:0;">
                 <label class="opt"><input type="checkbox" value="office" checked><span><span class="t"><span data-lang="en">Office docs &amp; clean digital PDFs</span></span><span class="d"><span data-lang="en">DOCX, XLSX, PPTX, text-layer PDFs</span></span></span></label>
-                <label class="opt"><input type="checkbox" value="scans"><span><span class="t"><span data-lang="en">Scans or photographed pages</span></span><span class="d"><span data-lang="en">No text layer — needs real OCR</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="scans"><span><span class="t"><span data-lang="en">Scans or photographed pages</span></span><span class="d"><span data-lang="en">No text layer, so it needs real OCR</span></span></span></label>
                 <label class="opt"><input type="checkbox" value="hardest"><span><span class="t"><span data-lang="en">Hard layouts: tables, formulas, multi-column</span></span><span class="d"><span data-lang="en">Technical papers, dense financial reports</span></span></span></label>
                 <label class="opt"><input type="checkbox" value="broad"><span><span class="t"><span data-lang="en">Many formats beyond PDF</span></span><span class="d"><span data-lang="en">Email, audio, video, XBRL, EPUB</span></span></span></label>
-                <label class="opt"><input type="checkbox" value="cjk"><span><span class="t"><span data-lang="en">Mostly Chinese-language documents</span></span><span class="d"><span data-lang="en">Incl. Traditional/Simplified mix, handwriting</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="cjk"><span><span class="t"><span data-lang="en">Mostly Chinese-language documents</span></span><span class="d"><span data-lang="en">Including mixed Traditional and Simplified, and handwriting</span></span></span></label>
             </fieldset>
 
             <div class="selector-step" style="margin-top:2.5rem;">
                 <div class="section-kicker">§ 02 / <span data-lang="en">Priority</span></div>
                 <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">What matters most?</span></h2>
                 <fieldset class="option-grid" id="priority" style="border:none; padding:0; margin-top:1.25rem;">
-                    <label class="opt"><input type="radio" name="priority" value="simplicity" checked><span><span class="t"><span data-lang="en">Least setup</span></span><span class="d"><span data-lang="en">One pip install, zero decisions</span></span></span></label>
-                    <label class="opt"><input type="radio" name="priority" value="accuracy"><span><span class="t"><span data-lang="en">Peak table/formula accuracy</span></span><span class="d"><span data-lang="en">Squeeze every point out of hard documents</span></span></span></label>
-                    <label class="opt"><input type="radio" name="priority" value="license"><span><span class="t"><span data-lang="en">Permissive license</span></span><span class="d"><span data-lang="en">Shipping to customers, no AGPL question</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="simplicity" checked><span><span class="t"><span data-lang="en">Least setup</span></span><span class="d"><span data-lang="en">One pip install and no configuration</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="accuracy"><span><span class="t"><span data-lang="en">Peak table/formula accuracy</span></span><span class="d"><span data-lang="en">Best results on hard documents</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="license"><span><span class="t"><span data-lang="en">Permissive licence</span></span><span class="d"><span data-lang="en">Shipping to customers without AGPL concerns</span></span></span></label>
                     <label class="opt"><input type="radio" name="priority" value="rag"><span><span class="t"><span data-lang="en">RAG framework integration</span></span><span class="d"><span data-lang="en">LangChain, LlamaIndex, Haystack, MCP</span></span></span></label>
                 </fieldset>
             </div>
@@ -103,8 +103,8 @@
                 <div class="section-kicker">§ 03 / <span data-lang="en">Constraints</span></div>
                 <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">Anything else to rule out?</span></h2>
                 <fieldset class="option-grid" id="constraints" style="border:none; padding:0; margin-top:1.25rem;">
-                    <label class="opt"><input type="checkbox" id="commercial" value="commercial"><span><span class="t"><span data-lang="en">Shipping as a commercial product</span></span><span class="d"><span data-lang="en">Makes AGPL-3.0 (MinerU) a real question for legal</span></span></span></label>
-                    <label class="opt"><input type="checkbox" id="cpuOnly" value="cpuOnly"><span><span class="t"><span data-lang="en">CPU only, no GPU available</span></span><span class="d"><span data-lang="en">Rules out GPU-recommended paths</span></span></span></label>
+                    <label class="opt"><input type="checkbox" id="commercial" value="commercial"><span><span class="t"><span data-lang="en">Shipping as a commercial product</span></span><span class="d"><span data-lang="en">MinerU's AGPL-3.0 licence then needs a legal review</span></span></span></label>
+                    <label class="opt"><input type="checkbox" id="cpuOnly" value="cpuOnly"><span><span class="t"><span data-lang="en">CPU only, no GPU available</span></span><span class="d"><span data-lang="en">Penalises tools that need a GPU for reasonable speed</span></span></span></label>
                 </fieldset>
             </div>
 
@@ -115,7 +115,7 @@
             </div>
 
             <p class="selector-note">
-                <span data-lang="en">Scoring and verdicts come straight from <a href="/insights/ocr-tools-comparison/">MarkItDown, MinerU, PaddleOCR, or Docling? Choosing a Document-Parsing Stack in 2026</a> — this page just turns that article's own "How I'd actually choose" section into something you click through instead of read linearly. Always evaluate on your own documents before committing.</span>
+                <span data-lang="en">The scores and reasons come from the closing section of <a href="/insights/ocr-tools-comparison/">my comparison of MarkItDown, MinerU, PaddleOCR and Docling</a>, turned into something you can click through. The weights are rough, so test the top pick on a sample of your own documents before committing to it.</span>
             </p>
         </div>
     </section>
