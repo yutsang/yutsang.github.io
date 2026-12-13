@@ -27,6 +27,8 @@
         .deck-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #0C233C; }
         .deck-poster { display: none; position: relative; color: #fff; text-decoration: none; }
         .deck-poster img { display: block; width: 100%; height: auto; }
+        .deck-panel.deck-fallback .deck-frame { display: none; }
+        .deck-panel.deck-fallback .deck-poster { display: block; }
         .deck-poster span { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.1rem 1rem; background: linear-gradient(0deg, rgba(12,35,60,.92), rgba(12,35,60,0)); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
         .deck-bar { display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; align-items: center; padding: 0.85rem 0 0; }
         .deck-bar .btn { padding: 0.6rem 1.05rem; font-size: 0.72rem; cursor: pointer; background: transparent; }
@@ -87,8 +89,8 @@
                 </div>
             </header>
             <div class="deck-panel">
-                <iframe id="deckFrame" class="deck-frame" title="Power BI Design slides" allow="fullscreen" allowfullscreen></iframe>
-                <a class="deck-poster" id="deckPoster" href="/pbi-design/slides/"><img src="/images/pbi-design-card.jpg" alt="Power BI Design"><span><span data-lang="en" style="position:static;padding:0;background:none">Open the slides (best in landscape) →</span></span></a>
+                <iframe id="deckFrame" class="deck-frame" title="Power BI Design slides" src="/pbi-design/slides/?lang=en" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+                <a class="deck-poster" id="deckPoster" href="/pbi-design/slides/"><img src="/images/pbi-design-card.jpg" alt="Cover slide of the Power BI Design session: the title and a screenshot of a sales dashboard with bar and scatter charts."><span><span data-lang="en" style="position:static;padding:0;background:none">Open the slides (best in landscape) →</span></span></a>
             </div>
             <noscript><p><a href="/pbi-design/slides/">Open the slides</a></p></noscript>
             <div class="deck-bar">
@@ -194,6 +196,10 @@
         var small = window.matchMedia('(max-width: 760px)');
         function load() { if (!frame.getAttribute('src') && !small.matches) frame.src = '/pbi-design/slides/?lang=' + cur(); }
         load();
+        // If the embedded deck has not loaded after a few seconds, show the cover image and link instead of a blank box.
+        var panel = frame.parentNode;
+        frame.addEventListener('load', function () { if (frame.contentWindow && frame.contentWindow.location.href !== 'about:blank') frame.setAttribute('data-ok', '1'); });
+        setTimeout(function () { if (!frame.getAttribute('data-ok') && getComputedStyle(frame).display !== 'none') panel.classList.add('deck-fallback'); }, 6000);
         (small.addEventListener ? small.addEventListener('change', load) : small.addListener(load));
         function toDeck() {
             try { var d = frame.contentWindow && frame.contentWindow.__deck; if (d && d.setLang) d.setLang(cur()); } catch (e) {}
