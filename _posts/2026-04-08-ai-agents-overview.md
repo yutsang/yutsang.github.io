@@ -23,7 +23,7 @@ Anthropic's essay [Building effective agents](https://www.anthropic.com/research
 
 ## Patterns that hold up
 
-These are the patterns from Anthropic's post that I've seen survive real use, in other people's systems and in my own prototypes.
+These are the patterns from Anthropic's post.
 
 ### The augmented LLM
 
@@ -59,7 +59,7 @@ One planner model splits the task and hands pieces to worker models. This is whe
 
 One model writes a draft, another critiques it, and the first revises. It pays off when the task has clear criteria to check against, such as a translation, code with tests, or writing against a rubric. [Self-Refine](https://arxiv.org/abs/2303.17651) is the closest research reference, though it has one model play both roles, and [Reflexion](https://arxiv.org/abs/2303.11366) is a related idea in which an agent keeps written lessons from failed attempts. Don't expect it to work everywhere. [Huang et al.](https://arxiv.org/abs/2310.01798) found that models struggle to correct their own reasoning without outside feedback and sometimes get worse, so give the evaluator something external to check, such as test results or a spec.
 
-My rule of thumb is to use the simplest pattern that works and add complexity only when you can show the simpler one failing. Many teams jump straight to multi-agent orchestration because it sounds impressive, and end up with a slower, pricier and less reliable version of the augmented LLM.
+Anthropic's own advice is to use the simplest pattern that works and add complexity only when you can show the simpler one failing. Many teams jump straight to multi-agent orchestration because it sounds impressive, and end up with a slower, pricier and less reliable version of the augmented LLM.
 
 ## Frameworks
 
@@ -125,7 +125,7 @@ Every tool is an attack surface. Prompt injection through retrieved documents ha
 
 Multi-agent orchestration is almost always premature. If one well-prompted agent with good tools can't do the job, a team of agents usually can't either, and when it can, it is slower, more expensive and harder to debug. Start with a single agent and split only when you have evidence that specialisation helps.
 
-When I wrote this, the agents that earned their keep were narrow systems with carefully chosen tools, each replacing one specific workflow. Since most LLM interfaces now come with tools, the more useful design question is usually which tools a system should have, not whether it should be called an agent.
+Since most LLM interfaces now come with tools, the more useful design question is usually which tools a system should have, not whether it should be called an agent.
 
 ## Further reading
 

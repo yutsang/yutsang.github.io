@@ -107,7 +107,7 @@ The wording matters more than beginners expect. Telling the model to use only th
 
 ## Techniques beyond the basic pipeline
 
-Anthropic's [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) (September 2024) is the biggest practical improvement to RAG I have seen in years. Before each chunk is embedded, a model writes 50 to 100 tokens on where the chunk sits in the document, and that note is stored with the chunk. Anthropic reports 49% fewer failed retrievals when the note is added to both the embeddings and BM25, and 67% fewer with reranking on top. It is cheap and easy to add, so I would switch it on by default.
+Anthropic's [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) (September 2024) adds context to each chunk before it is embedded: a model writes 50 to 100 tokens on where the chunk sits in the document, and that note is stored with the chunk. Anthropic reports 49% fewer failed retrievals when the note is added to both the embeddings and BM25, and 67% fewer with reranking on top. It puts the one-time indexing cost at about $1.02 per million document tokens when prompt caching is used.
 
 HyDE, from [Gao et al. (2022)](https://arxiv.org/abs/2212.10496), turns the search around. Instead of embedding the user's question, you ask the model to write a plausible answer, embed that, and search with it. It sounds backwards, but it works well when users phrase questions very differently from the way the documents are written.
 

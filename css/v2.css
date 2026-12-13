@@ -200,3 +200,9 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 800; margin: 0 0 4px; }
 /* Reserve the CBBC chart height so the page does not jump when data arrives */
 #cbbc { display: block; width: 100%; min-height: 260px; }
 #cbbc .svg-loading { fill: var(--muted); font-size: 14px; }
+
+/* Recommendations */
+.note { color: var(--soft); margin: 4px 0 8px; max-width: 62ch; }
+.pr .thumb { display: block; width: 160px; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 6px; margin: 0 0 10px; }
+.pr .meta { margin: 6px 0 0; }
+.pr .more { margin: 6px 0 0; font-size: 14px; }

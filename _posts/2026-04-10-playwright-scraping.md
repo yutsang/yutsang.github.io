@@ -29,7 +29,7 @@ On much of today's web that is no longer true. The HTML that `requests` receives
 
 ## Deciding what to use
 
-This is the order I work in, and it decides whether I need a browser at all.
+Work through these in order. The order decides whether you need a browser at all.
 
 1. Inspect the site first. Open DevTools, watch the Network tab and look for the XHR or GraphQL calls that carry the data. If the data already arrives as JSON, leave the rendered HTML alone and request that endpoint directly. When this works it is still the fastest and most reliable approach.
 2. If the page is static HTML, `requests` and BeautifulSoup are enough. Documentation, Wikipedia, arXiv and most government data fall here.

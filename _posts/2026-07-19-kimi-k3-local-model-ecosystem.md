@@ -24,7 +24,7 @@ The price changed too. K3 costs $3 per million input tokens and $15 per million 
 
 ## What it means for Claude and Codex
 
-For Claude, not much in the short run. Fable 5 is still ahead on the evaluations Artificial Analysis weights most heavily, and in my view Claude still wins on writing, on conversation, and on the product around the model (Projects, Artifacts, Cowork), none of which shows up in a benchmark. K3's gains are concentrated in agentic coding and tool use, which is what Moonshot optimised for.
+For Claude, not much in the short run. Fable 5 is still ahead on the evaluations Artificial Analysis weights most heavily. Writing, conversation and the product around the model (Projects, Artifacts, Cowork) do not show up in a benchmark, so the numbers say little about them. K3's gains are concentrated in agentic coding and tool use, which is what Moonshot optimised for.
 
 What has changed is the distance. A year earlier, "open-weight Chinese model" and "frontier lab model" were separate conversations. With K3 they are the same conversation, and a $3/$15 alternative that is mostly competitive makes premium pricing harder to defend, whatever the leaderboard says in a given week.
 

@@ -15,7 +15,7 @@ Every few months someone declares prompt engineering dead. The models are so cap
 
 What has changed is the set of tricks. "Let's think step by step" was a magic phrase in 2022. Reasoning models now think step by step on their own, so the phrase adds nothing. The underlying question hasn't moved: how do I describe a task so the model understands it the way I mean it? Small changes in wording still change the output a lot.
 
-Below is what I reach for when a prompt isn't working, roughly in order from "always do this" to "use when needed". The three big labs each publish an official guide that is worth bookmarking:
+Below are the techniques to try when a prompt isn't working, roughly in order from "always do this" to "use when needed". The three big labs each publish an official guide that is worth bookmarking:
 
 - [Anthropic: Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 - [OpenAI: Prompt engineering guide](https://platform.openai.com/docs/guides/prompt-engineering)
@@ -103,7 +103,7 @@ The tags make it clear which part is the instruction, which is the data and whic
 
 ## System prompts
 
-The system prompt holds lasting behaviour: the persona, the rules, the things that never change. The user prompt holds the actual task. Mixing the two is the most common mistake I see.
+The system prompt holds lasting behaviour: the persona, the rules, the things that never change. The user prompt holds the actual task. Mixing the two is a common mistake.
 
 A good system prompt is short and concrete, for example: "You are a cautious financial analyst writing for a CFO. Favour specific numbers over adjectives. Refuse to speculate beyond the data provided." It doesn't contradict itself ("be concise but thorough" gives the model permission to do neither), and it avoids vague adjectives. "Professional" means little; "use formal English, no contractions, no emoji" is something the model can follow.
 
