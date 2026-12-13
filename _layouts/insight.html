@@ -7,7 +7,7 @@
 {% include v2-top.html nav="writing" %}
 <main id="main">
 <div class="band art"><article class="narrow">
-  <p class="meta"><a href="/insights/">Writing</a> · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | first }}{% endif %}</p>
+  <p class="meta"><a href="/insights/">Writing</a> · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time>{% if page.updated %} · Updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: "%-d %b %Y" }}</time>{% endif %}{% if page.tags.size > 0 %} · {{ page.tags | first }}{% endif %}</p>
   <h1>{{ page.title }}</h1>
   {% if page.excerpt %}<p class="dek">{{ page.excerpt | strip_html }}</p>{% endif %}
   <div class="post-body">

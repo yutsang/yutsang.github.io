@@ -2,6 +2,7 @@
 layout: insight
 title: "Antigravity, Claude Code and Codex: Three AIs That Write Programs for You"
 date: 2026-12-03
+updated: 2026-12-13
 tags: [AI, Agents, Engineering]
 permalink: /insights/antigravity-claude-code-codex/
 thumbnail: https://ytsang.com/images/insights/coding-agents/thumb.png

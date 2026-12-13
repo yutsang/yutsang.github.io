@@ -2,6 +2,7 @@
 layout: insight
 title: "When to Use Playwright for Web Data"
 date: 2026-04-10
+updated: 2026-12-13
 tags: [Tutorial, Engineering]
 permalink: /insights/playwright-scraping/
 thumbnail: terminal

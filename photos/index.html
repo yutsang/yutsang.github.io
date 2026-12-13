@@ -1,31 +1,18 @@
 ---
 layout: null
-title: "Photos"
-description: "Pictures from walking around Hong Kong and wherever else I end up."
+permalink: /photos/
+sitemap: false
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-{% include v2-head.html %}
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/">
+<title>Moved</title>
 </head>
 <body>
-{% include v2-top.html nav="photos" %}
-<main id="main">
-<div class="band"><div class="in">
-  <h1>Photos</h1>
-  <p class="intro">Pictures from walking around Hong Kong and wherever else I end up.</p>
-  {% assign photo_posts = site.posts | where: "layout", "photo" | sort: "date" | reverse %}
-  <div class="ph">
-    {% for post in photo_posts %}<a href="{{ post.url }}"><img src="{{ post.thumbnail }}" alt="{{ post.excerpt | strip_html | escape }}" loading="lazy"><span class="cap">{{ post.title }}</span></a>
-    {% endfor %}
-  </div>
-  <div class="sets">
-    <div class="head"><h2>Sets</h2></div>
-    {% for post in photo_posts %}<a class="post" href="{{ post.url }}"><span class="d">{{ post.date | date: "%-d %b" }}</span><span class="t">{{ post.title }}<span class="s">{{ post.excerpt | strip_html }}</span></span><span class="tag">{{ post.location }}</span></a>
-    {% endfor %}
-  </div>
-</div></div>
-</main>
-{% include v2-foot.html %}
+<p>This page has moved to <a href="/">/</a>.</p>
+<script>location.replace("/");</script>
 </body>
 </html>

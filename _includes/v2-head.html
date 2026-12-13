@@ -1,5 +1,5 @@
 {%- assign t_en = page.title | default: "Yuu" -%}
-{%- if page.title and page.url != "/" -%}{%- assign full_en = t_en | append: " - Yuu" -%}{%- else -%}{%- assign full_en = "Yuu" -%}{%- endif -%}
+{%- if page.url == "/" -%}{%- assign full_en = page.title | default: "Yuu" -%}{%- elsif page.title -%}{%- assign full_en = t_en | append: " - Yuu" -%}{%- else -%}{%- assign full_en = "Yuu" -%}{%- endif -%}
 {%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 -%}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

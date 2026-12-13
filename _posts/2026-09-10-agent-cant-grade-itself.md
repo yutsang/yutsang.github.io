@@ -2,6 +2,7 @@
 layout: insight
 title: "The Agent Can't Grade Its Own Work"
 date: 2026-09-10
+updated: 2026-12-13
 tags: [AI, Agents, Engineering]
 permalink: /insights/agent-cant-grade-itself/
 thumbnail: https://images.unsplash.com/photo-1564457461758-8ff96e439e83?w=1600&q=90&auto=format&fit=crop
@@ -16,6 +17,8 @@ Gartner put out its first Hype Cycle for Agentic AI in [April 2026](https://www.
 Most of those reasons come back to one problem: nobody can say with confidence whether the agent did what it claims.
 
 ## The obvious fix doesn't hold up
+
+<figure class="post-figure"><img src="/images/posts/agent-checks.svg" alt="Two ways to judge agent output: the same model judging its own work, or tests, rules and a human sample outside the model." loading="lazy"><figcaption>A diagram of the two set-ups. It is not data: the post does not report judge accuracy figures to chart.</figcaption></figure>
 
 The instinctive answer to "how do we know the agent's output is right" is to have a second model check the first one's work. It's cheap to build and it scales the way the rest of the system does. It also feels like verification, which is the trouble.
 

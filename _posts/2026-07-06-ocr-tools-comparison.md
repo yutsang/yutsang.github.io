@@ -2,6 +2,7 @@
 layout: insight
 title: "MarkItDown, MinerU, PaddleOCR, or Docling? Choosing a Document-Parsing Stack in 2026"
 date: 2026-07-06
+updated: 2026-12-13
 tags: [AI, Tutorial, Engineering]
 permalink: /insights/ocr-tools-comparison/
 thumbnail: database
@@ -99,6 +100,8 @@ Its licence is plain MIT. It accepts the widest range of inputs of the four: PDF
 Where it gives ground is the hardest documents. On dense multi-column scans and complex nested tables, the comparisons published so far put MinerU ahead on table and formula accuracy. Docling reliably detects that a table is there, but the rows and cells come out intact less consistently than with MinerU's dedicated table model. It also has fewer published benchmark results: MinerU reports its scores on OmniDocBench, and Docling is not in the headline rankings there, so you will need to test it on your own documents.
 
 ## Side by side
+
+<figure class="post-figure"><img src="/images/posts/ocr-pipeline.svg" alt="Schematic of the OCR path: a PDF or scan goes through layout and text recognition, then table and formula handling, and comes out as Markdown or JSON for an LLM or search index." loading="lazy"><figcaption>A schematic of the path, not a real output. The tools below differ mostly in the middle steps.</figcaption></figure>
 
 | | MarkItDown | PaddleOCR | MinerU | Docling |
 |---|---|---|---|---|

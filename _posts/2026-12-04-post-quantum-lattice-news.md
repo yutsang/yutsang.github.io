@@ -2,6 +2,7 @@
 layout: insight
 title: "An AI Found a New Attack on Next-Generation Encryption. What It Means for You"
 date: 2026-12-04
+updated: 2026-12-13
 tags: [AI, Security]
 permalink: /insights/post-quantum-lattice-news/
 thumbnail: https://ytsang.com/images/insights/pq-news/thumb.png

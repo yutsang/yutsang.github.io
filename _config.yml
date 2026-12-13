@@ -4,7 +4,9 @@
 # Name of the site(header)
 name: "Yuu"
 # Short bio(header)
-description: "Finance & data science · Operations research enthusiast"
+description: "Data scientist in Hong Kong. Writing about LLM tools, financial data and AI at work."
+author:
+  name: "Yuu"
 
 ##----------------------------------------------------##
 ## Optional configs:
@@ -27,7 +29,7 @@ navigation:
   - name: Projects
     url: /projects/
   - name: Me
-    url: /contact/
+    url: /about/
 
 # Pagination (off: no page uses it, and jekyll-paginate was generating /page2/ copy of the home page)
 

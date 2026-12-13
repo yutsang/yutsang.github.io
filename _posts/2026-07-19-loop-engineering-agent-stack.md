@@ -2,6 +2,7 @@
 layout: insight
 title: "Loop Engineering: The Stack Above Prompting"
 date: 2026-07-19
+updated: 2026-12-13
 tags: [AI, Agents, Engineering]
 permalink: /insights/loop-engineering-agent-stack/
 thumbnail: https://images.unsplash.com/photo-1606778303039-9fc1488b1d8a?w=1600&q=90&auto=format&fit=crop

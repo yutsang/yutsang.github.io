@@ -2,6 +2,7 @@
 layout: insight
 title: "Understanding RAG: Retrieval-Augmented Generation"
 date: 2026-04-01
+updated: 2026-12-13
 tags: [Tutorial, AI]
 permalink: /insights/understanding-rag/
 thumbnail: https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=90&auto=format&fit=crop
@@ -20,6 +21,8 @@ That one change has several useful effects. You can update what the system knows
 Most company LLM projects I have come across since 2023 are built on RAG: customer support, legal research, internal wikis, medical Q&A, code help over private repositories. When the answer depends on specific documents, retrieval is usually cheaper than fine-tuning and much easier to keep current.
 
 ## The pipeline, end to end
+
+<figure class="post-figure"><img src="/images/posts/rag-pipeline.svg" alt="Four-stage RAG pipeline: documents are chunked and embedded into an index once; each question is embedded, matched against the index, and the best passages go to the model." loading="lazy"><figcaption>The pipeline in two rows. The top row runs once per document set; the bottom row runs for every question.</figcaption></figure>
 
 A RAG system in real use has more parts than the usual "vector database plus LLM" diagram shows. There are four stages.
 

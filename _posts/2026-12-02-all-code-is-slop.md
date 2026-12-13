@@ -2,6 +2,7 @@
 layout: insight
 title: "How Lauren Tan Works with Coding Agents"
 date: 2026-12-02
+updated: 2026-12-13
 tags: [AI, Agents, Engineering]
 permalink: /insights/all-code-is-slop/
 thumbnail: terminal

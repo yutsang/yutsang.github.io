@@ -2,6 +2,7 @@
 layout: insight
 title: "Common AI Agent Patterns"
 date: 2026-04-08
+updated: 2026-12-13
 tags: [AI, Agents, Tutorial]
 permalink: /insights/ai-agents-overview/
 thumbnail: sparkles

@@ -1,5 +1,6 @@
 ---
 layout: photo
+published: false
 title: "Streets of Hong Kong"
 date: 2026-04-13
 location: "Hong Kong"

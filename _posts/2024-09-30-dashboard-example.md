@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "Archived Dashboard Example"
 date:   2023-09-30
 tags: [Tableau]

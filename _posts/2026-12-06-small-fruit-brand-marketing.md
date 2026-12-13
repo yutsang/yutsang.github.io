@@ -2,6 +2,7 @@
 layout: insight
 title: "Good Fruit, Few Customers: Marketing Ideas for a Small Fruit Brand"
 date: 2026-12-06
+updated: 2026-12-13
 tags: [Marketing, Brand]
 permalink: /insights/small-fruit-brand-marketing/
 thumbnail: https://ytsang.com/images/insights/marketing-ideas/thumb.png

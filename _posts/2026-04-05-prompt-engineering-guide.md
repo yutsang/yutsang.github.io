@@ -2,6 +2,7 @@
 layout: insight
 title: "Prompt Structure and Task Design"
 date: 2026-04-05
+updated: 2026-12-13
 tags: [Tutorial, AI]
 permalink: /insights/prompt-engineering-guide/
 thumbnail: terminal

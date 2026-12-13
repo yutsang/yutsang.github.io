@@ -2,6 +2,7 @@
 layout: insight
 title: "Kimi K3 and the Two Kinds of Open Model"
 date: 2026-07-19
+updated: 2026-12-13
 tags: [AI, LLM, Open Source]
 permalink: /insights/kimi-k3-local-model-ecosystem/
 thumbnail: https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1600&q=90&auto=format&fit=crop
@@ -9,17 +10,17 @@ hero_image: https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=2000&
 excerpt: "Moonshot's Kimi K3 is a 2.8-trillion-parameter open-weight model that scores close to the best closed models. Open weights do not make it something you can run at home, and that gap matters more than the benchmark table."
 ---
 
-When Moonshot AI announced Kimi K3 in mid-July 2026, the headline was size: 2.8 trillion parameters, the largest open-weight model anyone had released. The second headline was the benchmarks, which put it close to Claude and GPT at the top of the table. Both are worth looking at. But the thing I keep coming back to is simpler. "Open-weight" and "runnable on your own machine" are two different properties, and K3 has only the first.
+When Moonshot AI announced Kimi K3 in mid-July 2026, the headline was size: [2.8 trillion parameters](https://tomshardware.com/tech-industry/artificial-intelligence/moonshot-releases-2-8-trillion-parameter-kimi-k3), the largest open-weight model anyone had released. The second headline was the benchmarks, which put it close to Claude and GPT at the top of the table. Both are worth looking at. But the thing I keep coming back to is simpler. "Open-weight" and "runnable on your own machine" are two different properties, and K3 has only the first.
 
 ## What K3 is
 
 K3 is a sparse mixture-of-experts model with a 1M-token context window, native vision and an always-on thinking mode. It uses two techniques Moonshot had already published: Kimi Delta Attention, a hybrid linear attention scheme that speeds up decoding on very long contexts, and Attention Residuals, which Moonshot says improve training efficiency. At launch it was available only through Moonshot's own API, with the weights promised for 27 July.
 
-On Artificial Analysis's Intelligence Index it came third, behind Claude Fable 5 and GPT-5.6 Sol and just ahead of Claude Opus 4.8. On Artificial Analysis's long-horizon knowledge-work evaluation it was second only to Fable 5, and Moonshot's own figures have it leading several agentic coding and browsing benchmarks. Simon Willison's "SVG of a pelican riding a bicycle" test, informal but run against every major model for years, showed a visible improvement over K2.5.
+On [Artificial Analysis's Intelligence Index](https://artificialanalysis.ai/articles/kimi-k3-achieves-3-in-the-artificial-analysis-intelligence-index-comparable-to-opus-4-8-and-gpt-5-5) it came third, behind Claude Fable 5 and GPT-5.6 Sol and just ahead of Claude Opus 4.8. On Artificial Analysis's long-horizon knowledge-work evaluation it was second only to Fable 5, and Moonshot's own figures have it leading several agentic coding and browsing benchmarks. Simon Willison's "SVG of a pelican riding a bicycle" test, informal but run against every major model for years, showed a visible improvement over K2.5.
 
 Two things temper that. Most of the numbers at the time of writing were Moonshot's own or came from a single evaluator, so treat them as directional. And Artificial Analysis measured K3's hallucination rate going up compared with K2.6, even as its accuracy on the same knowledge test improved.
 
-The price changed too. K3 costs $3 per million input tokens and $15 per million output, against $0.95 and $4 for K2.6. That puts it in the same bracket as Claude's Sonnet line. Chinese open-weight labs have usually priced to undercut, so this is a change of posture: Moonshot is charging what a frontier model costs to serve, and no longer feels it has to win on price.
+The price changed too. K3 costs $3 per million input tokens and $15 per million output, against $0.95 and $4 for K2.6. These are launch list prices; check the current rates before relying on them. That puts it in the same bracket as Claude's Sonnet line. Chinese open-weight labs have usually priced to undercut, so this is a change of posture: Moonshot is charging what a frontier model costs to serve, and no longer feels it has to win on price.
 
 ## What it means for Claude and Codex
 

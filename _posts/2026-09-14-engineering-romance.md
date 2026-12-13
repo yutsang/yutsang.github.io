@@ -2,6 +2,7 @@
 layout: insight
 title: "The Romance Hidden in the Code"
 date: 2026-09-14
+updated: 2026-12-13
 tags: [Culture, Engineering]
 permalink: /insights/engineering-romance/
 thumbnail: https://images.unsplash.com/photo-1780563514568-8034612f5b1a?w=1600&q=90&auto=format&fit=crop
