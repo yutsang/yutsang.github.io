@@ -4,18 +4,26 @@
  * Photos and About. Older pages still load css/site.css.
  */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#eceef0, #101418);
-  --ink: light-dark(#101418, #eef1f4);
-  --soft: light-dark(#46505a, #b7c0c9);
-  --muted: light-dark(#6b7580, #8f99a3);
-  --line: light-dark(#d3d8dd, #262d34);
-  --bear: light-dark(#a9b1b9, #4a535c);
+  color-scheme: light;
+  --bg: #eceef0;
+  --ink: #101418;
+  --soft: #46505a;
+  --muted: #56606a;
+  --line: #d3d8dd;
+  --bear: #7c858e;
   --hi: #ffd84a;
   --hi-ink: #101418;
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+/* Dark is opt-in (data-theme="dark" on <html>); the OS setting no longer switches it. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101418;
+  --ink: #eef1f4;
+  --soft: #b7c0c9;
+  --muted: #8f99a3;
+  --line: #262d34;
+  --bear: #4a535c;
+}
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
@@ -82,7 +90,7 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 800; margin: 0 0 4px; }
 .now ul { margin: 0; padding-left: 18px; }
 .now li { margin: 3px 0; }
 .now p { margin: 0; color: var(--hi-ink); }
-.now small { display: block; margin-top: 10px; font-size: 13px; opacity: .75; }
+.now small { display: block; margin-top: 10px; font-size: 13px; color: var(--soft); }
 
 .shot { display: block; border: 1px solid var(--line); border-radius: 6px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; width: 100%; }
 
