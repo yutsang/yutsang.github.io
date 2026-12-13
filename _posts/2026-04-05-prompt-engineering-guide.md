@@ -15,11 +15,7 @@ Every few months someone declares prompt engineering dead. The models are so cap
 
 What has changed is the set of tricks. "Let's think step by step" was a magic phrase in 2022. Reasoning models now think step by step on their own, so the phrase adds nothing. The underlying question hasn't moved: how do I describe a task so the model understands it the way I mean it? Small changes in wording still change the output a lot.
 
-Below are the techniques to try when a prompt isn't working, roughly in order from "always do this" to "use when needed". The three big labs each publish an official guide that is worth bookmarking:
-
-- [Anthropic: Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
-- [OpenAI: Prompt engineering guide](https://platform.openai.com/docs/guides/prompt-engineering)
-- [Google: Prompting with Gemini](https://ai.google.dev/gemini-api/docs/prompting-intro)
+Below are the techniques to try when a prompt isn't working, roughly in order from "always do this" to "use when needed". The three big labs each publish an official guide that is worth bookmarking: [Anthropic's prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), [OpenAI's prompt engineering guide](https://platform.openai.com/docs/guides/prompt-engineering) and [Google's guide to prompting Gemini](https://ai.google.dev/gemini-api/docs/prompting-intro).
 
 ## The prompt is only one of the things you control
 
@@ -136,6 +132,8 @@ Older Claude models let you write the first part of the reply yourself: start th
 A typical set-up for anything that isn't trivial has four parts: a system prompt with the role and the rules that never change; a user prompt split into XML tags such as `<context>`, `<examples>` and `<task>`; a step where the model writes its reasoning before answering (unless it is a reasoning model that does this anyway); and a fixed place for the answer, either an `<answer>` tag or a JSON schema. Setting that up takes a few minutes and saves a lot of tinkering with phrasing later.
 
 ## Before you ship a prompt
+
+This is the one list in the post, and it stays a list because it is meant to be worked through item by item before a prompt goes live.
 
 1. Does the model have all the context it needs, or am I assuming knowledge it lacks?
 2. Have I shown at least one example of the exact output I want?

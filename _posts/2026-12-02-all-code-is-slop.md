@@ -25,24 +25,13 @@ The rule in the talk is to turn each correction into a deterministic check, or i
 
 On the team, `useEffect` is banned in product code and allowed only inside some APIs of Dune, their Electron framework. Main-process and renderer code sit in separate top-level directories, and a dependency analyser with lint rules rejects imports between them. About 99% of comments are banned, after agents in Cursor justified timer-based quick fixes in comments and the timers spread. Lint errors now tell the agent to fix the root cause.
 
-pstack turns the habit into a skill called `/correct`. It reads commits, reverts, review comments and agent instruction files, groups the mistakes into classes, and counts a class once it has happened twice. Each class is fixed at the highest level that works:
-
-1. Architecture, so the wrong way cannot be written
-2. Types, or a lint or CI check whose error names what to use instead
-3. A test of behaviour
-4. Documentation or agent rules, kept for judgement calls
+pstack turns the habit into a skill called `/correct`. It reads commits, reverts, review comments and agent instruction files, groups the mistakes into classes, and counts a class once it has happened twice. Each class is fixed at the highest level that works. The order, from best to last resort, is architecture (so the wrong way cannot be written), then types or a lint or CI check whose error names what to use instead, then a test of behaviour, and only then documentation or agent rules, which are kept for judgement calls.
 
 A new check has to fail on a real past mistake. A table in the instruction file records what enforces each rule, and any exception needs a reason, an expiry date and a human's approval. The skill assumes an agent sees only the files it opened, copies the nearest example and takes the shortest path that compiles.
 
 ## How to brief it
 
-The pstack guide says a useful prompt carries up to five things, a sentence each:
-
-- The goal
-- A done check that can pass or fail
-- The proof you want to see
-- What you already know, such as a log line or a repro step
-- Real constraints, such as "repro first"
+The pstack guide says a useful prompt carries up to five things, a sentence each: the goal, a done check that can pass or fail, the proof you want to see, what you already know (a log line or a repro step, say), and any real constraints, such as "repro first".
 
 Its example:
 
@@ -68,12 +57,7 @@ Beyond runtime checks, the team model-checks flows such as multi-device notifica
 
 ## Running many at once
 
-Every engineer, Tan says, is now a team of hundreds or even thousands of agents. pstack puts one condition first, which is that you can trust a single agent before you multiply it. After that:
-
-- Each task gets a cloud agent or its own worktree, because agents sharing one overwrite each other
-- `/arena` gives several agents the same brief, picks one result as the base and grafts in the best of the others
-- `/swarm` splits work into slices, one worker each, and returns one report
-- `/interrogate` has other models try to break a diff and keeps only findings that a run proves
+Every engineer, Tan says, is now a team of hundreds or even thousands of agents. pstack puts one condition first, which is that you can trust a single agent before you multiply it. After that, each task gets a cloud agent or its own worktree, because agents sharing one overwrite each other. `/arena` gives several agents the same brief, picks one result as the base and grafts in the best of the others. `/swarm` splits work into slices, one worker each, and returns one report. `/interrogate` has other models try to break a diff and keeps only findings that a run proves.
 
 For larger work, a Cursor Project gives one coordinator agent, which writes no code, a set of cloud subagents to direct.
 
@@ -83,7 +67,7 @@ Some delegation habits recur through the documents. Bulk reading goes to subagen
 
 In the talk, routines start Cursor cloud agents. Each new release makes Grok Bot open a Cursor project that fuzzes the build by using it like a real user, opens fix PRs for the bugs and merges them automatically. Most product code no longer needs deep human review. Tan is firm about the order, though. Fix the codebase first and make verification strong, because automating a loop that produces slop gives you more slop and a bigger token bill.
 
-The pstack guide to overnight runs wants four things true before a loop runs alone:
+The pstack guide to overnight runs wants four things true before a loop runs alone. This is the one list in these notes, and it stays a list because the guide treats it as a gate: all four have to hold.
 
 1. You have done the task by hand once, or watched an agent do it
 2. The agent has the tools and signals you would use

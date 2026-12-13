@@ -115,13 +115,9 @@ the bear or bull inputs and the same function returns ₩847,792 or
 margin and HBM share carry almost all the weight, and the arithmetic
 underneath them barely matters.
 
-| Scenario | WACC | Terminal growth | Value / share |
-|---|---:|---:|---:|
-| Bear | 10.5% | 2% | ₩847,792 |
-| Base | 9.0% | 3% | ₩1,940,801 |
-| Bull | 8.0% | 4% | ₩4,765,361 |
+The bear case uses a 10.5% WACC and 2% terminal growth, and the bull case 8% and 4%.
 
-The bear and bull rows change the cash-flow forecast as well, which is why
+The bear and bull cases change the cash-flow forecast as well, which is why
 they land outside the grid below.
 
 The full sensitivity grid, holding the cash-flow forecast fixed and varying
@@ -150,27 +146,15 @@ company name, find the filings, decide what to trust, write the assumptions
 somewhere a person can see them before they become model input, then hand
 off to the code. The skill encodes that as a sequence.
 
-1. Research first: official IR releases, the matching regulatory
-   filing, a share-count disclosure, a market-price snapshot. All free and
-   public. The skill's instructions rule out assuming access to Bloomberg,
-   FactSet, or any paid feed.
-2. Write the source pack. Every fact gets a citation, a timestamp, a status
-   tag.
-3. Write the assumptions, then stop and show them to the user before
-   running anything. It's the one deliberate pause in an otherwise
-   automatic flow, so a plausible catalyst that turned up during research
-   can't reshape the base case unseen.
-4. Draft the narrative next: thesis, drivers, catalysts, risks, all
-   grounded in what step 1 actually turned up.
-5. Run the deterministic pipeline. This is the only step that produces a number.
-6. Report validation as it came out. A `review_required` run is reported as
-   `review_required`.
-7. Self-score against a fixed 100-point rubric, and write down what a paid
-   data source or another quarter of history would actually add.
+Research comes first: official IR releases, the matching regulatory filing, a share-count disclosure and a market-price snapshot, all free and public. The skill's instructions rule out assuming access to Bloomberg, FactSet or any paid feed. Next is the source pack, where every fact gets a citation, a timestamp and a status tag.
+
+Then the assumptions are written, and the skill stops to show them to the user before running anything. It is the one deliberate pause in an otherwise automatic flow, so a plausible catalyst that turned up during research cannot reshape the base case unseen. After that comes the narrative (thesis, drivers, catalysts, risks), grounded in what the research actually turned up.
+
+The deterministic pipeline runs next, and it is the only step that produces a number. Validation is reported as it came out, so a `review_required` run is reported as `review_required`. The last step is a self-score against a fixed 100-point rubric, with a note on what a paid data source or another quarter of history would add.
 
 The instructions above, as an actual `SKILL.md` you can drop into
 `.claude/skills/equity-research/`: [github.com/yutsang/public-skills](https://github.com/yutsang/public-skills).
-It's the methodology without the calculation engine, so step 5 still needs
+It's the methodology without the calculation engine, so the pipeline step still needs
 wiring to a deterministic pipeline of your own, shaped like the one
 described above.
 
