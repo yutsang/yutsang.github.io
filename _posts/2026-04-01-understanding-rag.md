@@ -16,9 +16,9 @@ Ask a chatbot about a document your team wrote last week and it will guess, conf
 
 Retrieval-augmented generation (RAG), introduced by [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401), is the usual fix. When a question comes in, the system searches a separate store of documents, pulls out the most relevant passages and puts them into the prompt. The model then answers by reading instead of remembering.
 
-That one change has several useful effects. You can update what the system knows in seconds by re-indexing a document, with no retraining. Answers can cite sources, because you know exactly which chunks went to the model. Smaller models become competitive: a 7B model with good retrieval often beats a 70B model answering from memory. And private documents stay in your own database instead of being trained into model weights, where they could leak.
+That one change has several useful effects. You can update what the system knows in seconds by re-indexing a document, with no retraining. Answers can cite sources, because you know exactly which chunks went to the model. And private documents stay in your own database instead of being trained into model weights, where they could leak.
 
-Most company LLM projects I have come across since 2023 are built on RAG: customer support, legal research, internal wikis, medical Q&A, code help over private repositories. When the answer depends on specific documents, retrieval is usually cheaper than fine-tuning and much easier to keep current.
+RAG is the usual starting point for customer support, legal research, internal wikis, medical Q&A and code help over private repositories. When the answer depends on specific documents, retrieval is usually cheaper than fine-tuning and much easier to keep current.
 
 ## The pipeline, end to end
 
@@ -30,11 +30,11 @@ A RAG system in real use has more parts than the usual "vector database plus LLM
 
 You start with raw documents such as PDFs, web pages, Slack exports, Notion pages and Markdown files. Each one has to be parsed into plain text (with tools such as [Unstructured](https://unstructured.io/), [Apache Tika](https://tika.apache.org/), [pdfplumber](https://github.com/jsvine/pdfplumber) or [Docling](https://github.com/docling-project/docling)), cleaned of boilerplate such as navigation and repeated headers, and chunked into passages small enough for the embedding model and focused enough that each is about one thing.
 
-Chunking is where most RAG systems lose quality without anyone noticing. The default is a fixed 512-token window that cuts sentences in half. Splitting on headings, on meaning (semantic chunking) or around single sentences (sentence-window retrieval) usually finds the right passage more often. [LlamaIndex's chunking guide](https://docs.llamaindex.ai/en/stable/optimizing/basic_strategies/basic_strategies/) is a good place to start.
+Chunking is a common place for a RAG system to lose quality without anyone noticing. The default is a fixed 512-token window that cuts sentences in half. Splitting on headings, on meaning (semantic chunking) or around single sentences (sentence-window retrieval) usually finds the right passage more often. [LlamaIndex's chunking guide](https://docs.llamaindex.ai/en/stable/optimizing/basic_strategies/basic_strategies/) is a good place to start.
 
 ### 2. Embedding and indexing
 
-An embedding model turns each chunk into a fixed-length list of numbers (a vector), usually between 384 and 3,072 of them. This is probably the most important choice in the pipeline, and most people make it by copying whatever their tutorial used. These were the main options at the time of writing. New models appear every few months, so treat the tables as a starting list and check prices and the leaderboard before you choose.
+An embedding model turns each chunk into a fixed-length list of numbers (a vector), usually between 384 and 3,072 of them. This is probably the most important choice in the pipeline, and most people make it by copying whatever their tutorial used. These were the main options when this post was first written, in April 2026. New models appear every few months, so treat the list as a starting point and check prices and the leaderboard before you choose.
 
 Hosted embedding APIs:
 
@@ -49,22 +49,11 @@ Hosted embedding APIs:
 
 "Matryoshka" means you can cut the vector down, say from 3,072 numbers to 512, and lose only a little quality, which helps when storage is tight.
 
-Open models you can host yourself, all of which run with `pip install sentence-transformers`. With a GPU, or a decent CPU for the smaller ones, they are very good and often beat the paid APIs within a particular field:
-
-| Model | Dim | Context | Size | Notes |
-| --- | --- | --- | --- | --- |
-| [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) | 1024 | 8,192 | 2.3 GB | Multilingual (100+ languages), dense, sparse and multi-vector in one model; the usual open default |
-| [`BAAI/bge-large-en-v1.5`](https://huggingface.co/BAAI/bge-large-en-v1.5) | 1024 | 512 | 1.3 GB | English, competitive with paid APIs, well proven |
-| [`intfloat/e5-mistral-7b-instruct`](https://huggingface.co/intfloat/e5-mistral-7b-instruct) | 4096 | 32k | 14 GB | Instruction-tuned, high MTEB scores, needs a GPU |
-| [`nomic-embed-text-v2`](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) | 768 | 8,192 | 1.3 GB | Mixture of experts, fully open training data, Apache 2.0 |
-| [`mixedbread-ai/mxbai-embed-large-v1`](https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1) | 1024 (Matryoshka) | 512 | 1.3 GB | Strong English retrieval, supports binary and int8 quantisation |
-| [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) | 384 | 256 | 90 MB | The classic fast, cheap baseline; runs on a phone, weak on hard queries |
-| [`Alibaba-NLP/gte-Qwen2-7B-instruct`](https://huggingface.co/Alibaba-NLP/gte-Qwen2-7B-instruct) | 3584 | 32k | 14 GB | High open MTEB scores, instruction-tuned |
-| [`jinaai/jina-embeddings-v3`](https://huggingface.co/jinaai/jina-embeddings-v3) | 1024 | 8,192 | 2.2 GB | Open weights of Jina's v3, multilingual |
+Open models you can host yourself all run with `pip install sentence-transformers`. [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) (1024 dimensions, 8,192-token context, 2.3 GB) is multilingual across 100+ languages and gives dense, sparse and multi-vector retrieval in one model, which makes it the usual open default. [`BAAI/bge-large-en-v1.5`](https://huggingface.co/BAAI/bge-large-en-v1.5) (1024, 512 tokens, 1.3 GB) is English only and well proven. [`nomic-embed-text-v2`](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) (768, 8,192, 1.3 GB) is a mixture-of-experts model with fully open training data under Apache 2.0. [`mixedbread-ai/mxbai-embed-large-v1`](https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1) (1024, 512, 1.3 GB) is strong on English and supports binary and int8 quantisation. [`jinaai/jina-embeddings-v3`](https://huggingface.co/jinaai/jina-embeddings-v3) (1024, 8,192, 2.2 GB) is the open-weights release of Jina's multilingual v3. [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (384, 256, 90 MB) is the classic fast baseline: it runs on a phone and is weak on hard queries. The two 7B models, [`intfloat/e5-mistral-7b-instruct`](https://huggingface.co/intfloat/e5-mistral-7b-instruct) (4096, 32k, 14 GB) and [`Alibaba-NLP/gte-Qwen2-7B-instruct`](https://huggingface.co/Alibaba-NLP/gte-Qwen2-7B-instruct) (3584, 32k, 14 GB), score highly on MTEB but need a GPU.
 
 For most projects, `bge-m3` is the free model to start with. It handles many languages and long chunks, and one model gives you both dense and sparse retrieval. For English only, on the cheapest setup that still works, `bge-large-en-v1.5` holds up well.
 
-The [MTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard) is the standard reference, and rankings shift every few months. Look past the top spot: the leading models often have 7B or more parameters and run slowly, and in production the practical choice is usually a 300M to 1.5B model a few places down.
+The [MTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard) is the standard reference, and rankings shift every few months. Look past the top spot: the leading models often have 7B or more parameters and run slowly.
 
 A few things the tutorials tend to skip. Never mix embedding models in one index; changing models means embedding everything again, so plan for that from the start. Quantise the vectors: storing each number as an 8-bit integer costs very little accuracy on most models, and binary quantisation cuts storage 32 times while keeping most of the quality if you re-score the top results with the full vectors ([Mixedbread's post](https://www.mixedbread.com/blog/binary-mrl) explains how). Test on your own data, because MTEB scores average many kinds of task and a model ranked tenth there can come first in your field; a small test set built from real queries is enough. And for code, use a code-specific model. General text embeddings do poorly at code search. [Voyage code-3](https://blog.voyageai.com/2024/12/04/voyage-code-3/) is built for it, and an open model such as [`Alibaba-NLP/gte-large-en-v1.5`](https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5) does much better once fine-tuned on code.
 
@@ -82,9 +71,9 @@ results = index.search(query_vector, top_k=20, filter={"doc_type": "policy"})
 
 Two things matter here that most tutorials skim over.
 
-The first is hybrid search. Pure vector search misses exact matches on product names, error codes and SKU numbers. Combining dense retrieval with a keyword method such as BM25, and merging the two rankings with [Reciprocal Rank Fusion](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf), reliably beats either on its own. Weaviate, Qdrant and Elasticsearch all support it natively.
+The first is hybrid search. Pure vector search misses exact matches on product names, error codes and SKU numbers. Combining dense retrieval with a keyword method such as BM25, and merging the two rankings with [Reciprocal Rank Fusion](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf), usually beats either on its own. Weaviate, Qdrant and Elasticsearch all support it natively. For Chinese text, BM25 needs the text segmented into words first (for example with jieba) or split into character n-grams; split on spaces and every sentence becomes a single term that no query will match.
 
-The second is reranking. After vector search returns, say, 20 candidates, a cross-encoder reranker such as [Cohere Rerank](https://cohere.com/rerank), the [BGE reranker](https://huggingface.co/BAAI/bge-reranker-large) or [Voyage rerank-2](https://docs.voyageai.com/docs/reranker) scores each pair of query and chunk directly, and only the top three to five go to the LLM. Of all the single changes you can make, this one usually helps the final answers most, and it is worth the extra latency.
+The second is reranking. After vector search returns, say, 20 candidates, a cross-encoder reranker such as [Cohere Rerank](https://cohere.com/rerank), the [BGE reranker](https://huggingface.co/BAAI/bge-reranker-large) or [Voyage rerank-2](https://docs.voyageai.com/docs/reranker) scores each pair of query and chunk directly, and only the top three to five go to the LLM. In Anthropic's Contextual Retrieval test, adding a reranker took the reduction in failed retrievals from 49% to 67%, at the cost of extra latency.
 
 ### 4. Generation
 
@@ -117,19 +106,17 @@ Agentic RAG lets the model decide when and how to search. Retrieval becomes a to
 
 ## Testing a RAG system
 
-Most RAG systems in production are never properly tested, so they get worse without anyone noticing. You need at least three measures: whether the retrieved chunks are relevant to the query, whether the answer sticks to what is in the context (faithfulness), and whether the final answer is correct, which needs known correct answers to compare against.
+Many RAG systems are never properly tested, so they can get worse without anyone noticing. You need at least three measures: whether the retrieved chunks are relevant to the query, whether the answer sticks to what is in the context (faithfulness), and whether the final answer is correct, which needs known correct answers to compare against.
 
-[Ragas](https://github.com/explodinggradients/ragas) and [TruLens](https://www.trulens.org/) score these by using a second model as a judge. Run them against a labelled test set; fifty hand-written pairs of question and good answer are enough to catch big regressions. Re-run the tests whenever you change the chunker, the embedding model or the prompt. It takes effort to set up, and skipping it is how quality quietly slips.
+[Ragas](https://github.com/explodinggradients/ragas) and [TruLens](https://www.trulens.org/) score these by using a second model as a judge. Run them against a labelled test set; fifty hand-written pairs of question and good answer are enough to catch big regressions. Re-run the tests whenever you change the chunker, the embedding model or the prompt. It takes effort to set up, and skipping it is how quality quietly slips. Judge scores come from a model too, so they can be wrong in ways that are hard to see, and there is no agreed pass mark. Read the failed cases by hand instead of trusting one number.
 
 ## Common failures
 
-These are the problems I see most often once a RAG prototype meets real users.
+These problems show up often once a RAG prototype meets real users.
 
-- Too much context. Three to five good chunks beat twenty noisy ones. Long-context models accept more, but accuracy still drops (see [Lost in the Middle](https://arxiv.org/abs/2307.03172)).
-- No chunk overlap. A fact that straddles two chunks gets lost; an overlap of 10 to 20% fixes it.
-- A static index. Documents change, so rebuild the index on a schedule instead of waiting for something to break.
-- Ignoring metadata. Filtering by `doc_type`, `date`, `author` or `version` before the vector search improves accuracy at no cost.
-- No fallback. If retrieval finds nothing, the model will happily make something up unless you tell it to say "I don't know".
+Too much context is one. Three to five good chunks beat twenty noisy ones, and long-context models accept more but accuracy still drops (see [Lost in the Middle](https://arxiv.org/abs/2307.03172)). Without chunk overlap, a fact that straddles two chunks gets lost; an overlap of 10 to 20% reduces that. A static index goes stale as documents change, so rebuild it on a schedule instead of waiting for something to break.
+
+Ignoring metadata wastes a cheap filter: narrowing by `doc_type`, `date`, `author` or `version` before the vector search costs little. And without a fallback, a model facing empty retrieval results will make something up unless you tell it to say "I don't know".
 
 ## Learning the basics
 

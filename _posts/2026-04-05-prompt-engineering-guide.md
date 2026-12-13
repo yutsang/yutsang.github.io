@@ -6,7 +6,7 @@ updated: 2026-12-13
 tags: [Tutorial, AI]
 permalink: /insights/prompt-engineering-guide/
 thumbnail: terminal
-excerpt: "How I structure prompts: being specific, few-shot examples, structured output and task breakdown, and what reasoning models changed about those habits."
+excerpt: "How to structure prompts: being specific, few-shot examples, structured output and task breakdown, and what reasoning models changed about those habits."
 ---
 
 ## Prompt engineering hasn't gone away
@@ -45,7 +45,7 @@ When a prompt isn't working, ask what you left implicit. It is usually the audie
 
 ## Few-shot examples
 
-The [GPT-3 paper](https://arxiv.org/abs/2005.14165) introduced the idea, and it is still underused. Two to five worked examples before the real query teach the model the format, tone and edge cases more reliably than any description.
+The [GPT-3 paper](https://arxiv.org/abs/2005.14165) introduced the idea. Two to five worked examples before the real query teach the model the format, tone and edge cases more reliably than any description.
 
 ```
 Classify each customer message as: BILLING, TECHNICAL, ACCOUNT, or OTHER.
@@ -63,7 +63,7 @@ Message: "{user_message}"
 Category:
 ```
 
-The examples cover the categories you care about, include the edge cases worth showing, and use one consistent format, which the model will copy. As a rough guide, three examples beat one by a lot, five beat three by a little, and ten rarely beat five. Variety among the examples matters more than how many there are.
+The examples cover the categories you care about, include the edge cases worth showing, and use one consistent format, which the model will copy. Anthropic's guide suggests three to five diverse examples, and variety among them matters more than the count.
 
 ## Ask for structured output
 
@@ -81,7 +81,7 @@ Respond in JSON with exactly these keys:
 Do not include any text outside the JSON object.
 ```
 
-With Claude, XML tags work very well. Anthropic recommends them in its [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), and I use them by default for anything complex:
+With Claude, XML tags work very well. Anthropic recommends them in its [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) for prompts that mix instructions, context and examples:
 
 ```
 <instructions>
@@ -125,15 +125,15 @@ Before answering, first write out:
 Then give your final answer inside <answer> tags.
 ```
 
-What helps is the pause before the answer. Any wording that produces it will do.
+What helps is the pause before the answer. Any wording that produces it will do. Whether writing the reasoning out improves accuracy or only makes mistakes easier to spot depends on the task, and the only way to find out is to test it.
 
-## Prefilling no longer works on recent Claude models
+## Prefilling no longer works on newer Claude models
 
-Older Claude models let you write the first part of the reply yourself: start the assistant turn with `{` and the model continues in JSON. Anthropic dropped this. From Claude Opus 4.6 and Sonnet 4.6 onwards, a request that ends with a prefilled assistant message is rejected with an error. To control the format on these models, use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) when you need guaranteed JSON, or state the format in the system prompt and show it in an example.
+Older Claude models let you write the first part of the reply yourself: start the assistant turn with `{` and the model continues in JSON. Anthropic dropped this. Its [Sonnet 5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5/migration-guide) says a request that ends with a prefilled assistant message returns a 400 error on Claude Sonnet 4.6 and later, including Sonnet 5, and developer reports show the same on Opus 4.6 (checked December 2026). To control the format on these models, use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) when you need guaranteed JSON, or state the format in the system prompt and show it in an example.
 
 ## Putting it together
 
-For anything that isn't trivial, I combine four things: a system prompt with the role and the rules that never change; a user prompt split into XML tags such as `<context>`, `<examples>` and `<task>`; a step where the model writes its reasoning before answering (unless it is a reasoning model that does this anyway); and a fixed place for the answer, either an `<answer>` tag or a JSON schema. Setting that up takes a few minutes and saves a lot of tinkering with phrasing later.
+A typical set-up for anything that isn't trivial has four parts: a system prompt with the role and the rules that never change; a user prompt split into XML tags such as `<context>`, `<examples>` and `<task>`; a step where the model writes its reasoning before answering (unless it is a reasoning model that does this anyway); and a fixed place for the answer, either an `<answer>` tag or a JSON schema. Setting that up takes a few minutes and saves a lot of tinkering with phrasing later.
 
 ## Before you ship a prompt
 
@@ -151,7 +151,7 @@ Negative instructions tend to backfire. "Don't mention pricing" often leads to t
 
 Very long system prompts get partly ignored. Five thousand tokens of rules means most of them lose out; prune to the ten that matter.
 
-For classification, extraction and parsing, people often reach for temperature 0 to make the output consistent. That still works on APIs that expose temperature, but recent Claude models don't accept sampling parameters at all, so on Claude the consistency has to come from structured outputs, clear rules and good examples.
+For classification, extraction and parsing, people often reach for temperature 0 to make the output consistent. That still works on APIs that expose temperature, but according to the same migration guide, Sonnet 4.6 and Sonnet 5 return a 400 error for non-default temperature, top_p or top_k values (Haiku 4.5 still accepts them). On those models the consistency has to come from structured outputs, clear rules and good examples.
 
 Look at how the model actually failed before blaming the prompt. Did it misread the input, make something up, or pick the wrong format? Each needs a different fix.
 
