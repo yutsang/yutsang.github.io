@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <title data-title-en="Document Parser Selector - Yuu" data-title-zh="文件解析工具選擇器 - Yuu">Document Parser Selector - Yuu</title>
+    <title data-title-en="Document Parser Selector - Yuu">Document Parser Selector - Yuu</title>
     <meta name="description" content="Pick a document-parsing stack (MarkItDown, PaddleOCR, MinerU, Docling) by your actual inputs and constraints — grounded in the comparison at /insights/ocr-tools-comparison/.">
     <link rel="canonical" href="https://ytsang.com/projects/doc-parser-selector/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,20 +56,18 @@
                 <span></span><span></span><span></span>
             </button>
             <div class="nav-links" id="primary-nav">
-                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/projects/" class="active"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
-                <button type="button" class="lang-toggle" aria-label="Switch language"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
+                <a href="/index.html"><span data-lang="en">Home</span></a>
+                <a href="/projects/" class="active"><span data-lang="en">Projects</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span></a>
+                <a href="/contact/"><span data-lang="en">About</span></a>
             </div>
         </div>
     </nav>
 
     <section class="hero">
-        <div class="hero-title"><span data-lang="en">Document Parser Selector</span><span data-lang="zh">文件解析工具選擇器</span></div>
+        <div class="hero-title"><span data-lang="en">Document Parser Selector</span></div>
         <p class="hero-subtitle">
             <span data-lang="en">Four real open-source tools, scored by your inputs and constraints — the reasoning is straight from the comparison write-up, just made interactive.</span>
-            <span data-lang="zh">四個真實的開源工具，按你的輸入與限制計分，邏輯完全來自比較文章，只是變成互動版。</span>
         </p>
     </section>
 
@@ -77,48 +75,47 @@
         <div class="container selector-wrap">
             <div class="section-head">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 01 / <span data-lang="en">Inputs</span><span data-lang="zh">輸入</span></div>
-                    <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">What are you feeding it?</span><span data-lang="zh">你餵的是什麼文件？</span></h2>
+                    <div class="section-kicker">§ 01 / <span data-lang="en">Inputs</span></div>
+                    <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">What are you feeding it?</span></h2>
                 </div>
             </div>
 
             <fieldset class="option-grid" id="inputTypes" style="border:none; padding:0; margin:0;">
-                <label class="opt"><input type="checkbox" value="office" checked><span><span class="t"><span data-lang="en">Office docs &amp; clean digital PDFs</span><span data-lang="zh">Office 文件與乾淨的 PDF</span></span><span class="d"><span data-lang="en">DOCX, XLSX, PPTX, text-layer PDFs</span><span data-lang="zh">DOCX、XLSX、PPTX、有文字層的 PDF</span></span></span></label>
-                <label class="opt"><input type="checkbox" value="scans"><span><span class="t"><span data-lang="en">Scans or photographed pages</span><span data-lang="zh">掃描件或者相片</span></span><span class="d"><span data-lang="en">No text layer — needs real OCR</span><span data-lang="zh">沒有文字層，需要真正的 OCR</span></span></span></label>
-                <label class="opt"><input type="checkbox" value="hardest"><span><span class="t"><span data-lang="en">Hard layouts: tables, formulas, multi-column</span><span data-lang="zh">難版面：表格、公式、多欄</span></span><span class="d"><span data-lang="en">Technical papers, dense financial reports</span><span data-lang="zh">技術論文、密集財務報告</span></span></span></label>
-                <label class="opt"><input type="checkbox" value="broad"><span><span class="t"><span data-lang="en">Many formats beyond PDF</span><span data-lang="zh">超出 PDF 的多種格式</span></span><span class="d"><span data-lang="en">Email, audio, video, XBRL, EPUB</span><span data-lang="zh">Email、音訊、影片、XBRL、EPUB</span></span></span></label>
-                <label class="opt"><input type="checkbox" value="cjk"><span><span class="t"><span data-lang="en">Mostly Chinese-language documents</span><span data-lang="zh">主要為中文文件</span></span><span class="d"><span data-lang="en">Incl. Traditional/Simplified mix, handwriting</span><span data-lang="zh">包括繁簡混排和手寫文件</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="office" checked><span><span class="t"><span data-lang="en">Office docs &amp; clean digital PDFs</span></span><span class="d"><span data-lang="en">DOCX, XLSX, PPTX, text-layer PDFs</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="scans"><span><span class="t"><span data-lang="en">Scans or photographed pages</span></span><span class="d"><span data-lang="en">No text layer — needs real OCR</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="hardest"><span><span class="t"><span data-lang="en">Hard layouts: tables, formulas, multi-column</span></span><span class="d"><span data-lang="en">Technical papers, dense financial reports</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="broad"><span><span class="t"><span data-lang="en">Many formats beyond PDF</span></span><span class="d"><span data-lang="en">Email, audio, video, XBRL, EPUB</span></span></span></label>
+                <label class="opt"><input type="checkbox" value="cjk"><span><span class="t"><span data-lang="en">Mostly Chinese-language documents</span></span><span class="d"><span data-lang="en">Incl. Traditional/Simplified mix, handwriting</span></span></span></label>
             </fieldset>
 
             <div class="selector-step" style="margin-top:2.5rem;">
-                <div class="section-kicker">§ 02 / <span data-lang="en">Priority</span><span data-lang="zh">優先次序</span></div>
-                <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">What matters most?</span><span data-lang="zh">你最重視哪一項？</span></h2>
+                <div class="section-kicker">§ 02 / <span data-lang="en">Priority</span></div>
+                <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">What matters most?</span></h2>
                 <fieldset class="option-grid" id="priority" style="border:none; padding:0; margin-top:1.25rem;">
-                    <label class="opt"><input type="radio" name="priority" value="simplicity" checked><span><span class="t"><span data-lang="en">Least setup</span><span data-lang="zh">最少設定</span></span><span class="d"><span data-lang="en">One pip install, zero decisions</span><span data-lang="zh">一句 pip install，零決策</span></span></span></label>
-                    <label class="opt"><input type="radio" name="priority" value="accuracy"><span><span class="t"><span data-lang="en">Peak table/formula accuracy</span><span data-lang="zh">表格／公式準確度最高</span></span><span class="d"><span data-lang="en">Squeeze every point out of hard documents</span><span data-lang="zh">在難文件上榨盡每一分準確度</span></span></span></label>
-                    <label class="opt"><input type="radio" name="priority" value="license"><span><span class="t"><span data-lang="en">Permissive license</span><span data-lang="zh">授權寬鬆</span></span><span class="d"><span data-lang="en">Shipping to customers, no AGPL question</span><span data-lang="zh">要出貨給客戶，不想有 AGPL 問題</span></span></span></label>
-                    <label class="opt"><input type="radio" name="priority" value="rag"><span><span class="t"><span data-lang="en">RAG framework integration</span><span data-lang="zh">RAG 框架整合</span></span><span class="d"><span data-lang="en">LangChain, LlamaIndex, Haystack, MCP</span><span data-lang="zh">LangChain、LlamaIndex、Haystack、MCP</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="simplicity" checked><span><span class="t"><span data-lang="en">Least setup</span></span><span class="d"><span data-lang="en">One pip install, zero decisions</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="accuracy"><span><span class="t"><span data-lang="en">Peak table/formula accuracy</span></span><span class="d"><span data-lang="en">Squeeze every point out of hard documents</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="license"><span><span class="t"><span data-lang="en">Permissive license</span></span><span class="d"><span data-lang="en">Shipping to customers, no AGPL question</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="rag"><span><span class="t"><span data-lang="en">RAG framework integration</span></span><span class="d"><span data-lang="en">LangChain, LlamaIndex, Haystack, MCP</span></span></span></label>
                 </fieldset>
             </div>
 
             <div class="selector-step">
-                <div class="section-kicker">§ 03 / <span data-lang="en">Constraints</span><span data-lang="zh">限制</span></div>
-                <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">Anything else to rule out?</span><span data-lang="zh">還有什麼要排除？</span></h2>
+                <div class="section-kicker">§ 03 / <span data-lang="en">Constraints</span></div>
+                <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">Anything else to rule out?</span></h2>
                 <fieldset class="option-grid" id="constraints" style="border:none; padding:0; margin-top:1.25rem;">
-                    <label class="opt"><input type="checkbox" id="commercial" value="commercial"><span><span class="t"><span data-lang="en">Shipping as a commercial product</span><span data-lang="zh">要出貨做商業產品</span></span><span class="d"><span data-lang="en">Makes AGPL-3.0 (MinerU) a real question for legal</span><span data-lang="zh">令 AGPL-3.0（MinerU）變成法務部門要處理的問題</span></span></span></label>
-                    <label class="opt"><input type="checkbox" id="cpuOnly" value="cpuOnly"><span><span class="t"><span data-lang="en">CPU only, no GPU available</span><span data-lang="zh">只有 CPU，沒有 GPU</span></span><span class="d"><span data-lang="en">Rules out GPU-recommended paths</span><span data-lang="zh">排除建議用 GPU 的方案</span></span></span></label>
+                    <label class="opt"><input type="checkbox" id="commercial" value="commercial"><span><span class="t"><span data-lang="en">Shipping as a commercial product</span></span><span class="d"><span data-lang="en">Makes AGPL-3.0 (MinerU) a real question for legal</span></span></span></label>
+                    <label class="opt"><input type="checkbox" id="cpuOnly" value="cpuOnly"><span><span class="t"><span data-lang="en">CPU only, no GPU available</span></span><span class="d"><span data-lang="en">Rules out GPU-recommended paths</span></span></span></label>
                 </fieldset>
             </div>
 
             <div class="selector-step">
-                <div class="section-kicker">§ 04 / <span data-lang="en">Result</span><span data-lang="zh">結果</span></div>
-                <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">Recommendation</span><span data-lang="zh">推薦</span></h2>
+                <div class="section-kicker">§ 04 / <span data-lang="en">Result</span></div>
+                <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">Recommendation</span></h2>
                 <div class="results" id="results"></div>
             </div>
 
             <p class="selector-note">
                 <span data-lang="en">Scoring and verdicts come straight from <a href="/insights/ocr-tools-comparison/">MarkItDown, MinerU, PaddleOCR, or Docling? Choosing a Document-Parsing Stack in 2026</a> — this page just turns that article's own "How I'd actually choose" section into something you click through instead of read linearly. Always evaluate on your own documents before committing.</span>
-                <span data-lang="zh">計分與結論來自<a href="/insights/ocr-tools-comparison/">《如何選擇文件解析工具》</a>。本頁把文章中的選擇流程整理成互動步驟，讓讀者快速查看建議。正式採用前，請使用自己的文件進行評估。</span>
             </p>
         </div>
     </section>
@@ -129,28 +126,26 @@
                 <div class="footer-brand">Yuu</div>
                 <p class="footer-tagline">
                     <span data-lang="en">Projects and notes on data analysis, software, and decision modeling.</span>
-                    <span data-lang="zh">數據分析、軟件和決策建模的專案與筆記。</span>
                 </p>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Pages</span><span data-lang="zh">頁面</span></h4>
-                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/projects/"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/recommendations/"><span data-lang="en">Recommendations</span><span data-lang="zh">推薦</span></a>
-                <a href="/photos/"><span data-lang="en">Photos</span><span data-lang="zh">相片</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
+                <h4><span data-lang="en">Pages</span></h4>
+                <a href="/index.html"><span data-lang="en">Home</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span></a>
+                <a href="/projects/"><span data-lang="en">Projects</span></a>
+                <a href="/recommendations/"><span data-lang="en">Recommendations</span></a>
+                <a href="/photos/"><span data-lang="en">Photos</span></a>
+                <a href="/contact/"><span data-lang="en">About</span></a>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Elsewhere</span><span data-lang="zh">其他</span></h4>
-                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span><span data-lang="zh">電郵 →</span></a>
+                <h4><span data-lang="en">Elsewhere</span></h4>
+                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span></a>
                 <a href="https://github.com/yutsang" rel="noopener noreferrer">GitHub →</a>
             </div>
             <div class="footer-col footer-colophon">
-                <h4><span data-lang="en">Colophon</span><span data-lang="zh">版本</span></h4>
+                <h4><span data-lang="en">Colophon</span></h4>
                 <p>
                     <span data-lang="en">Set in Source Serif 4<br>&amp; IBM Plex Mono.<br>Hand-built in HK.</span>
-                    <span data-lang="zh">採用 Source Serif 4<br>與 IBM Plex Mono。<br>於香港手工打造。</span>
                 </p>
             </div>
         </div>

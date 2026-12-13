@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <title data-title-en="Delivery Delay Modeling - Yuu" data-title-zh="配送延誤建模 - Yuu">Delivery Delay Modeling - Yuu</title>
+    <title data-title-en="Delivery Delay Modeling - Yuu">Delivery Delay Modeling - Yuu</title>
     <meta name="description" content="A project note on relative delivery-delay modeling with XGBoost. Source data is not published; the page describes the method and its limits.">
     <link rel="canonical" href="https://ytsang.com/projects/eta-prediction/">
     <meta property="og:type" content="website">
@@ -59,20 +59,18 @@
                 <span></span><span></span><span></span>
             </button>
             <div class="nav-links" id="primary-nav">
-                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/projects/" class="active"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
-                <button type="button" class="lang-toggle" aria-label="Switch language"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
+                <a href="/index.html"><span data-lang="en">Home</span></a>
+                <a href="/projects/" class="active"><span data-lang="en">Projects</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span></a>
+                <a href="/contact/"><span data-lang="en">About</span></a>
             </div>
         </div>
     </nav>
 
     <section class="hero">
-        <div class="hero-title"><span data-lang="en">Delivery Delay Modeling</span><span data-lang="zh">配送延誤建模</span></div>
+        <div class="hero-title"><span data-lang="en">Delivery Delay Modeling</span></div>
         <p class="hero-subtitle">
             <span data-lang="en">Modeling delivery delays with machine learning</span>
-            <span data-lang="zh">以機器學習建立配送延誤模型</span>
         </p>
     </section>
 
@@ -82,73 +80,66 @@
 
             <header class="section-head">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 01 / <span data-lang="en">The problem</span><span data-lang="zh">問題</span></div>
-                    <h2 class="section-title"><span data-lang="en">The modeling question</span><span data-lang="zh">建模問題</span></h2>
+                    <div class="section-kicker">§ 01 / <span data-lang="en">The problem</span></div>
+                    <h2 class="section-title"><span data-lang="en">The modeling question</span></h2>
                 </div>
-                <a href="https://github.com/yutsang/ETA-Prediction" class="section-head__action" rel="noopener noreferrer"><span data-lang="en">Repo on GitHub →</span><span data-lang="zh">GitHub 源碼 →</span></a>
+                <a href="https://github.com/yutsang/ETA-Prediction" class="section-head__action" rel="noopener noreferrer"><span data-lang="en">Repo on GitHub →</span></a>
             </header>
             <div class="about-prose">
                 <p>
                     <span data-lang="en">This project explores whether relative delivery delay can be modeled more usefully than raw duration. The analysis uses operational records that are not included in the public repository. The page therefore focuses on the modeling choices and does not identify the source, locations, or operating period.</span>
-                    <span data-lang="zh">這個專案探討相對配送延誤是否比原始配送時間更適合作為建模目標。分析使用的營運紀錄沒有放在公開 repo，因此頁面只介紹建模方法，不披露數據來源、地點或營運時段。</span>
                 </p>
                 <p>
                     <span data-lang="en">The target is the <strong>delay ratio</strong>: actual duration divided by planned duration. This makes deliveries with different planned durations easier to compare, though the ratio still reflects several operational factors and should not be read as a direct measure of traffic.</span>
-                    <span data-lang="zh">模型目標是<strong>延誤比率</strong>，即實際時長除以計劃時長。這個指標方便比較計劃時長不同的配送紀錄，但也會受多種營運因素影響，不能直接當作交通狀況指標。</span>
                 </p>
             </div>
 
             <div class="proj-stats">
-                <div class="proj-stat"><b>XGBoost</b><span data-lang="en">model</span><span data-lang="zh">模型</span></div>
-                <div class="proj-stat"><b>Ratio</b><span data-lang="en">prediction target</span><span data-lang="zh">預測目標</span></div>
-                <div class="proj-stat"><b>Python</b><span data-lang="en">pipeline</span><span data-lang="zh">流程</span></div>
-                <div class="proj-stat"><b>Streamlit</b><span data-lang="en">demo interface</span><span data-lang="zh">示範介面</span></div>
+                <div class="proj-stat"><b>XGBoost</b><span data-lang="en">model</span></div>
+                <div class="proj-stat"><b>Ratio</b><span data-lang="en">prediction target</span></div>
+                <div class="proj-stat"><b>Python</b><span data-lang="en">pipeline</span></div>
+                <div class="proj-stat"><b>Streamlit</b><span data-lang="en">demo interface</span></div>
             </div>
 
             <header class="section-head" style="margin-top:2rem">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 02 / <span data-lang="en">The data</span><span data-lang="zh">數據</span></div>
-                    <h2 class="section-title"><span data-lang="en">Data and scope</span><span data-lang="zh">數據與範圍</span></h2>
+                    <div class="section-kicker">§ 02 / <span data-lang="en">The data</span></div>
+                    <h2 class="section-title"><span data-lang="en">Data and scope</span></h2>
                 </div>
             </header>
             <div class="about-prose">
                 <p>
                     <span data-lang="en">The source records and their detailed operational attributes are not published. Identifiers, location breakdowns, and other details that could point to a specific operator have been removed from this write-up.</span>
-                    <span data-lang="zh">原始紀錄及營運細節不會公開。本文已省略可能指向特定營運商的識別碼、地點分佈和其他細節。</span>
                 </p>
                 <p>
                     <span data-lang="en">The preparation stage checks data quality, removes unusable records, and constructs features for modeling. Since the source data is not available to readers, the reported results cannot be independently reproduced from this page alone.</span>
-                    <span data-lang="zh">數據準備包括檢查品質、移除不適用紀錄，以及建立模型特徵。由於讀者無法取得原始數據，單靠本頁無法獨立重現結果。</span>
                 </p>
             </div>
 
             <header class="section-head" style="margin-top:2rem">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 03 / <span data-lang="en">What the model found</span><span data-lang="zh">模型的發現</span></div>
-                    <h2 class="section-title"><span data-lang="en">Interpreting model results</span><span data-lang="zh">如何理解模型結果</span></h2>
+                    <div class="section-kicker">§ 03 / <span data-lang="en">What the model found</span></div>
+                    <h2 class="section-title"><span data-lang="en">Interpreting model results</span></h2>
                 </div>
             </header>
             <div class="about-prose">
                 <p>
                     <span data-lang="en">The model compares operational and time-related features for predicting the delay ratio. Any feature ranking depends on this dataset, its preparation, and the model setup; it should not be generalized to other operators or used as a causal explanation.</span>
-                    <span data-lang="zh">模型比較不同營運及時間特徵對延誤比率的預測能力。特徵排名取決於這組數據、清理方式和模型設定，不能直接套用到其他營運商，也不能視為因果解釋。</span>
                 </p>
             </div>
             <div class="proj-finding">
                 <span data-lang="en"><strong>Limit:</strong> delay ratio is a modeling target, not a direct traffic measure. The source data is unavailable, so this page presents the workflow as an example rather than an independently verifiable empirical result.</span>
-                <span data-lang="zh"><strong>限制：</strong>延誤比率是建模目標，並非直接的交通指標。原始數據沒有公開，因此本頁介紹的是分析流程示例，讀者無法獨立核實實證結果。</span>
             </div>
 
             <header class="section-head" style="margin-top:2rem">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 04 / <span data-lang="en">Stack &amp; status</span><span data-lang="zh">技術棧與現況</span></div>
-                    <h2 class="section-title"><span data-lang="en">Try it yourself</span><span data-lang="zh">親自試試</span></h2>
+                    <div class="section-kicker">§ 04 / <span data-lang="en">Stack &amp; status</span></div>
+                    <h2 class="section-title"><span data-lang="en">Try it yourself</span></h2>
                 </div>
             </header>
             <div class="about-prose">
                 <p>
                     <span data-lang="en">The repository contains the modeling code and a Streamlit interface. It does not contain the source data, so readers will need their own suitable data to run the pipeline and evaluate the results.</span>
-                    <span data-lang="zh">repo 收錄建模程式和 Streamlit 介面，但不含原始數據。讀者需要自行準備合適的數據，才能執行流程和評估結果。</span>
                 </p>
             </div>
             <div class="project-tags">
@@ -159,8 +150,8 @@
                 <span class="tag">Logistics</span>
             </div>
             <div class="proj-cta">
-                <a href="https://github.com/yutsang/ETA-Prediction" class="btn btn-primary" rel="noopener noreferrer"><span data-lang="en">View on GitHub →</span><span data-lang="zh">GitHub 查看 →</span></a>
-                <a href="/projects/" class="btn btn-secondary"><span data-lang="en">All projects</span><span data-lang="zh">所有專案</span></a>
+                <a href="https://github.com/yutsang/ETA-Prediction" class="btn btn-primary" rel="noopener noreferrer"><span data-lang="en">View on GitHub →</span></a>
+                <a href="/projects/" class="btn btn-secondary"><span data-lang="en">All projects</span></a>
             </div>
         </div>
     </section>
@@ -171,27 +162,25 @@
                 <div class="footer-brand">Yuu</div>
                 <p class="footer-tagline">
                     <span data-lang="en">Projects and notes on data analysis, software, and decision modeling.</span>
-                    <span data-lang="zh">數據分析、軟件和決策建模的專案與筆記。</span>
                 </p>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Pages</span><span data-lang="zh">頁面</span></h4>
-                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/projects/"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/photos/"><span data-lang="en">Photos</span><span data-lang="zh">相片</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
+                <h4><span data-lang="en">Pages</span></h4>
+                <a href="/index.html"><span data-lang="en">Home</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span></a>
+                <a href="/projects/"><span data-lang="en">Projects</span></a>
+                <a href="/photos/"><span data-lang="en">Photos</span></a>
+                <a href="/contact/"><span data-lang="en">About</span></a>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Elsewhere</span><span data-lang="zh">其他</span></h4>
-                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span><span data-lang="zh">電郵 →</span></a>
+                <h4><span data-lang="en">Elsewhere</span></h4>
+                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span></a>
                 <a href="https://github.com/yutsang" rel="noopener noreferrer">GitHub →</a>
             </div>
             <div class="footer-col footer-colophon">
-                <h4><span data-lang="en">Colophon</span><span data-lang="zh">版本</span></h4>
+                <h4><span data-lang="en">Colophon</span></h4>
                 <p>
                     <span data-lang="en">Set in Source Serif 4<br>&amp; IBM Plex Mono.<br>Hand-built in HK.</span>
-                    <span data-lang="zh">採用 Source Serif 4<br>與 IBM Plex Mono。<br>於香港手工打造。</span>
                 </p>
             </div>
         </div>

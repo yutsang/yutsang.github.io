@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <title data-title-en="Antimicrobial Resistance Analysis - Yuu" data-title-zh="抗生素抗藥性分析 - Yuu">Antimicrobial Resistance Analysis - Yuu</title>
+    <title data-title-en="Antimicrobial Resistance Analysis - Yuu">Antimicrobial Resistance Analysis - Yuu</title>
     <meta name="description" content="Predicting antimicrobial resistance from bacterial genomes: a k-mer feature pipeline and a genomic BERT sequence classifier, built on public PATRIC genome data.">
     <link rel="canonical" href="https://ytsang.com/projects/amr-genome/">
     <meta property="og:type" content="website">
@@ -57,20 +57,18 @@
                 <span></span><span></span><span></span>
             </button>
             <div class="nav-links" id="primary-nav">
-                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/projects/" class="active"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
-                <button type="button" class="lang-toggle" aria-label="Switch language"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
+                <a href="/index.html"><span data-lang="en">Home</span></a>
+                <a href="/projects/" class="active"><span data-lang="en">Projects</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span></a>
+                <a href="/contact/"><span data-lang="en">About</span></a>
             </div>
         </div>
     </nav>
 
     <section class="hero">
-        <div class="hero-title"><span data-lang="en">Antimicrobial Resistance Analysis</span><span data-lang="zh">抗生素抗藥性分析</span></div>
+        <div class="hero-title"><span data-lang="en">Antimicrobial Resistance Analysis</span></div>
         <p class="hero-subtitle">
             <span data-lang="en">Two ways to read resistance out of a bacterial genome — a research project in progress</span>
-            <span data-lang="zh">兩種從細菌基因組讀出抗藥性的方法——一個持續進行中的研究專題</span>
         </p>
     </section>
 
@@ -78,49 +76,45 @@
         <div class="proj-wrap">
             <img class="proj-hero-img" src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1600&q=90&auto=format&fit=crop" alt="">
 
-            <span class="proj-status"><span data-lang="en">Research example · source data omitted</span><span data-lang="zh">研究示例 · 不公開原始數據</span></span>
+            <span class="proj-status"><span data-lang="en">Research example · source data omitted</span></span>
 
             <header class="section-head">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 01 / <span data-lang="en">The problem</span><span data-lang="zh">問題</span></div>
-                    <h2 class="section-title"><span data-lang="en">Resistance is written in the DNA</span><span data-lang="zh">抗藥性寫在 DNA 之中</span></h2>
+                    <div class="section-kicker">§ 01 / <span data-lang="en">The problem</span></div>
+                    <h2 class="section-title"><span data-lang="en">Resistance is written in the DNA</span></h2>
                 </div>
-                <a href="https://github.com/yutsang/amr-genome" class="section-head__action" rel="noopener noreferrer"><span data-lang="en">Repo on GitHub →</span><span data-lang="zh">GitHub 源碼 →</span></a>
+                <a href="https://github.com/yutsang/amr-genome" class="section-head__action" rel="noopener noreferrer"><span data-lang="en">Repo on GitHub →</span></a>
             </header>
             <div class="about-prose">
                 <p>
                     <span data-lang="en">Antimicrobial resistance (AMR) is one of the more quietly serious problems in public health: bacteria evolve resistance to the antibiotics meant to kill them, and predicting which strains are resistant to which drugs — fast, and from genomic data alone — matters for both treatment decisions and surveillance. This project explores two different machine-learning approaches to the same underlying question: can a model read resistance directly out of a bacterial genome, using the public <a href="https://www.bv-brc.org/" rel="noopener noreferrer">PATRIC</a> genome database as its data source?</span>
-                    <span data-lang="zh">抗微生物抗藥性（AMR）是公共衛生領域一個看似安靜、實則嚴重的問題：細菌會對本應殺死它們的抗生素演化出抗藥性，而能否快速地、單憑基因組數據就預測哪些菌株對哪些藥物具抗藥性，對治療決策與監測都至關重要。這個專題探索兩種不同的機器學習方法，回答同一個根本問題：模型能否直接從細菌基因組讀出抗藥性，使用公開的 <a href="https://www.bv-brc.org/" rel="noopener noreferrer">PATRIC</a> 基因組資料庫作為數據來源？</span>
                 </p>
             </div>
 
             <div class="proj-grid2">
                 <div class="proj-approach">
-                    <h3><span data-lang="en">Approach 1 · k-mer + classical ML</span><span data-lang="zh">方法一 · k-mer 特徵 + 傳統機器學習</span></h3>
+                    <h3><span data-lang="en">Approach 1 · k-mer + classical ML</span></h3>
                     <p>
                         <span data-lang="en">A Kedro-orchestrated PySpark pipeline breaks each genome down into overlapping k-mers (short DNA subsequences, k=11) and counts their frequencies as features — a standard, well-understood way to turn raw sequence into something a classical model can learn from. The pipeline filters by antibiotic class (tetracycline being the first target), using PATRIC's 2021 metadata and a GPT-assisted antibiotic classification scheme to organize labels, then splits data 64/16/20 into train/validation/test.</span>
-                        <span data-lang="zh">以 Kedro 編排的 PySpark 流程，把每個基因組拆解成重疊的 k-mer（短 DNA 子序列，k=11），並統計其出現頻率作為特徵——這是把原始序列轉化成傳統模型可學習輸入的標準做法。流程按抗生素類別篩選（四環素為首個目標），使用 PATRIC 2021 年後設資料，並以 GPT 輔助建立的抗生素分類方案整理標籤，再以 64/16/20 比例切分訓練／驗證／測試集。</span>
                     </p>
                 </div>
                 <div class="proj-approach">
-                    <h3><span data-lang="en">Approach 2 · genomic BERT classifier</span><span data-lang="zh">方法二 · 基因組 BERT 分類器</span></h3>
+                    <h3><span data-lang="en">Approach 2 · genomic BERT classifier</span></h3>
                     <p>
                         <span data-lang="en">A second component runs a pre-trained BERT-family model directly over raw nucleotide sequences from <code>.fna</code> (FASTA) files — no hand-engineered k-mer counting, just the sequence itself, optionally split by contig. The model classifies each sequence and exposes its hidden-state features per token, which are saved alongside predictions for downstream analysis. This is the more experimental of the two arms: it asks whether a language model's learned representation of DNA already captures what k-mer counting has to be told explicitly.</span>
-                        <span data-lang="zh">第二個部分讓一個預訓練的 BERT 系列模型直接讀取 <code>.fna</code>（FASTA）檔案內的原始核苷酸序列——不經人手設計的 k-mer 計數，只有序列本身，可選擇按 contig 分開處理。模型為每條序列分類，並輸出每個 token 的隱藏狀態特徵，連同預測結果一併保存供後續分析。這是兩條路線中較實驗性的一支：它探問的是，語言模型對 DNA 學到的表示，是否已經隱含了 k-mer 計數需要明確告知模型的資訊。</span>
                     </p>
                 </div>
             </div>
 
             <header class="section-head" style="margin-top:1.5rem">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 02 / <span data-lang="en">Status</span><span data-lang="zh">現況</span></div>
-                    <h2 class="section-title"><span data-lang="en">Still open</span><span data-lang="zh">仍在進行</span></h2>
+                    <div class="section-kicker">§ 02 / <span data-lang="en">Status</span></div>
+                    <h2 class="section-title"><span data-lang="en">Still open</span></h2>
                 </div>
             </header>
             <div class="about-prose">
                 <p>
                     <span data-lang="en">This is an active research project, not a finished product — both arms are still being extended, and the two approaches haven't yet been rigorously compared against each other on the same held-out set. That comparison, once it exists, is the natural next thing to add here.</span>
-                    <span data-lang="zh">這是一個持續進行中的研究專題，並非已完成的產品——兩條路線都仍在延伸中，而兩種方法目前尚未在同一個保留測試集上做過嚴謹的正面比較。一旦這個比較完成，將會是本頁自然而然的下一步補充內容。</span>
                 </p>
             </div>
             <div class="project-tags">
@@ -131,8 +125,8 @@
                 <span class="tag">Genomics</span>
             </div>
             <div class="proj-cta">
-                <a href="https://github.com/yutsang/amr-genome" class="btn btn-primary" rel="noopener noreferrer"><span data-lang="en">View on GitHub →</span><span data-lang="zh">GitHub 查看 →</span></a>
-                <a href="/projects/" class="btn btn-secondary"><span data-lang="en">All projects</span><span data-lang="zh">所有專案</span></a>
+                <a href="https://github.com/yutsang/amr-genome" class="btn btn-primary" rel="noopener noreferrer"><span data-lang="en">View on GitHub →</span></a>
+                <a href="/projects/" class="btn btn-secondary"><span data-lang="en">All projects</span></a>
             </div>
         </div>
     </section>
@@ -143,27 +137,25 @@
                 <div class="footer-brand">Yuu</div>
                 <p class="footer-tagline">
                     <span data-lang="en">Projects and notes on data analysis, software, and decision modeling.</span>
-                    <span data-lang="zh">數據分析、軟件和決策建模的專案與筆記。</span>
                 </p>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Pages</span><span data-lang="zh">頁面</span></h4>
-                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/projects/"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/photos/"><span data-lang="en">Photos</span><span data-lang="zh">相片</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
+                <h4><span data-lang="en">Pages</span></h4>
+                <a href="/index.html"><span data-lang="en">Home</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span></a>
+                <a href="/projects/"><span data-lang="en">Projects</span></a>
+                <a href="/photos/"><span data-lang="en">Photos</span></a>
+                <a href="/contact/"><span data-lang="en">About</span></a>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Elsewhere</span><span data-lang="zh">其他</span></h4>
-                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span><span data-lang="zh">電郵 →</span></a>
+                <h4><span data-lang="en">Elsewhere</span></h4>
+                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span></a>
                 <a href="https://github.com/yutsang" rel="noopener noreferrer">GitHub →</a>
             </div>
             <div class="footer-col footer-colophon">
-                <h4><span data-lang="en">Colophon</span><span data-lang="zh">版本</span></h4>
+                <h4><span data-lang="en">Colophon</span></h4>
                 <p>
                     <span data-lang="en">Set in Source Serif 4<br>&amp; IBM Plex Mono.<br>Hand-built in HK.</span>
-                    <span data-lang="zh">採用 Source Serif 4<br>與 IBM Plex Mono。<br>於香港手工打造。</span>
                 </p>
             </div>
         </div>

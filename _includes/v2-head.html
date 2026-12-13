@@ -1,12 +1,11 @@
 {%- assign t_en = page.title | default: "Yuu" -%}
-{%- assign t_zh = page.title_zh | default: t_en -%}
-{%- if page.title and page.url != "/" -%}{%- assign full_en = t_en | append: " - Yuu" -%}{%- assign full_zh = t_zh | append: " - Yuu" -%}{%- else -%}{%- assign full_en = "Yuu" -%}{%- assign full_zh = "Yuu" -%}{%- endif -%}
+{%- if page.title and page.url != "/" -%}{%- assign full_en = t_en | append: " - Yuu" -%}{%- else -%}{%- assign full_en = "Yuu" -%}{%- endif -%}
 {%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 -%}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/images/favicon.ico">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<title data-title-en="{{ full_en }}" data-title-zh="{{ full_zh }}">{{ full_en }}</title>
+<title data-title-en="{{ full_en }}">{{ full_en }}</title>
 <meta name="description" content="{{ desc | escape }}">
 <link rel="canonical" href="https://ytsang.com{{ page.url | replace: 'index.html', '' }}">
 <meta property="og:type" content="{% if page.layout == 'insight' or page.layout == 'photo' %}article{% else %}website{% endif %}">

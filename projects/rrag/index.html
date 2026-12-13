@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <title data-title-en="rrag — LLM-Maintained Knowledge Wiki - Yuu" data-title-zh="rrag——LLM 自主維護的知識 Wiki - Yuu">rrag — LLM-Maintained Knowledge Wiki - Yuu</title>
+    <title data-title-en="rrag — LLM-Maintained Knowledge Wiki - Yuu">rrag — LLM-Maintained Knowledge Wiki - Yuu</title>
     <meta name="description" content="A live graph of rrag — an Obsidian knowledge wiki compiled and maintained by a Claude agent. 150+ cross-referenced pages on optimization, finance, and machine learning.">
     <link rel="canonical" href="https://ytsang.com/projects/rrag/">
     <meta property="og:type" content="website">
@@ -153,11 +153,10 @@
                 <span></span><span></span><span></span>
             </button>
             <div class="nav-links" id="primary-nav">
-                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/projects/" class="active"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
-                <button type="button" class="lang-toggle" aria-label="Switch language"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
+                <a href="/index.html"><span data-lang="en">Home</span></a>
+                <a href="/projects/" class="active"><span data-lang="en">Projects</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span></a>
+                <a href="/contact/"><span data-lang="en">About</span></a>
             </div>
         </div>
     </nav>
@@ -166,7 +165,6 @@
         <div class="hero-title">rrag</div>
         <p class="hero-subtitle">
             <span data-lang="en">A knowledge wiki compiled and maintained by an LLM agent — mapped live below</span>
-            <span data-lang="zh">由 LLM agent 編纂及維護的知識 wiki——下方即時呈現整個網絡</span>
         </p>
     </section>
 
@@ -174,18 +172,16 @@
         <div class="graph-wrap">
             <header class="section-head">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 01 / <span data-lang="en">The idea</span><span data-lang="zh">概念</span></div>
-                    <h2 class="section-title"><span data-lang="en">An LLM as librarian.</span><span data-lang="zh">讓 LLM 做圖書管理員</span></h2>
+                    <div class="section-kicker">§ 01 / <span data-lang="en">The idea</span></div>
+                    <h2 class="section-title"><span data-lang="en">An LLM as librarian.</span></h2>
                 </div>
             </header>
             <div class="about-prose">
                 <p>
                     <span data-lang="en">rrag implements Karpathy's <em>LLM Wiki</em> pattern: raw sources — course notes, papers, articles — go into an Obsidian vault, and a Claude agent compiles them into a structured, cross-referenced wiki. The agent summarizes, links related pages with <code>[[wikilinks]]</code>, rates its own confidence per page, and keeps the index healthy through <code>/ingest</code>, <code>/query</code>, and <code>/lint</code> workflows.</span>
-                    <span data-lang="zh">rrag 實作 Karpathy 的 <em>LLM Wiki</em> pattern：原始文件、論文和文章放入 Obsidian vault，由 Claude agent 編纂成結構化、互相引用的 wiki。Agent 負責摘要、以 <code>[[wikilinks]]</code> 連結相關頁面、為每頁標注 confidence 評級，並透過 <code>/ingest</code>、<code>/query</code>、<code>/lint</code> 等 workflows 維持索引健康。</span>
                 </p>
                 <p>
                     <span data-lang="en">The graph below is the wiki's actual link structure, rebuilt weekly by a GitHub Action that parses every page. Hubs like <em>optimization</em>, <em>linear-programming</em>, and <em>financial-ratios</em> emerge on their own — nobody planned the taxonomy; it grew out of what got ingested.</span>
-                    <span data-lang="zh">下方的 graph 是 wiki 真實的連結結構，由 GitHub Action 每週解析所有頁面自動重建。<em>optimization</em>、<em>linear-programming</em>、<em>financial-ratios</em> 這些 hub 是自然浮現的——沒有人預先設計分類，它由被 ingest 的內容自己長出來。</span>
                 </p>
             </div>
         </div>
@@ -195,21 +191,21 @@
         <div class="graph-wrap">
             <header class="section-head">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 02 / <span data-lang="en">Live map</span><span data-lang="zh">即時地圖</span></div>
-                    <h2 class="section-title"><span data-lang="en">The graph.</span><span data-lang="zh">知識網絡</span></h2>
+                    <div class="section-kicker">§ 02 / <span data-lang="en">Live map</span></div>
+                    <h2 class="section-title"><span data-lang="en">The graph.</span></h2>
                 </div>
-                <a href="https://github.com/yutsang/rrag" class="section-head__action" rel="noopener noreferrer"><span data-lang="en">Wiki on GitHub →</span><span data-lang="zh">GitHub 上的 wiki →</span></a>
+                <a href="https://github.com/yutsang/rrag" class="section-head__action" rel="noopener noreferrer"><span data-lang="en">Wiki on GitHub →</span></a>
             </header>
 
             <div class="graph-panel" id="rrag-graph">
                 <div class="graph-toolbar">
                     <div class="graph-legend" aria-hidden="false">
-                        <span style="--dot:#c14a2b"><span data-lang="en">Sources</span><span data-lang="zh">Sources 來源</span></span>
-                        <span style="--dot:#2e7d51"><span data-lang="en">Concepts</span><span data-lang="zh">Concepts 概念</span></span>
+                        <span style="--dot:#c14a2b"><span data-lang="en">Sources</span></span>
+                        <span style="--dot:#2e7d51"><span data-lang="en">Concepts</span></span>
                         <span style="--dot:#8f6a12">MOCs</span>
-                        <span style="--dot:#5158b8"><span data-lang="en">Index &amp; meta</span><span data-lang="zh">索引與 meta</span></span>
+                        <span style="--dot:#5158b8"><span data-lang="en">Index &amp; meta</span></span>
                     </div>
-                    <button type="button" class="graph-reset" id="rrag-reset"><span data-lang="en">Reset view</span><span data-lang="zh">重設視圖</span></button>
+                    <button type="button" class="graph-reset" id="rrag-reset"><span data-lang="en">Reset view</span></button>
                 </div>
                 <canvas aria-label="Force-directed graph of wiki pages and their links"></canvas>
                 <div class="graph-tooltip" hidden>
@@ -218,7 +214,6 @@
                 </div>
                 <div class="graph-hint">
                     <span data-lang="en">Drag nodes · scroll to zoom · click a node to open the page on GitHub</span>
-                    <span data-lang="zh">拖動節點 · 滾輪縮放 · 點擊節點在 GitHub 開啟該頁</span>
                 </div>
             </div>
 
@@ -230,9 +225,9 @@
             </noscript>
 
             <div class="graph-stats" id="rrag-stats">
-                <div class="graph-stat"><b data-stat="pages">—</b><span data-lang="en">wiki pages</span><span data-lang="zh">wiki 頁面</span></div>
-                <div class="graph-stat"><b data-stat="links">—</b><span data-lang="en">cross-references</span><span data-lang="zh">互相引用</span></div>
-                <div class="graph-stat"><b data-stat="updated">—</b><span data-lang="en">graph last rebuilt</span><span data-lang="zh">graph 最後重建</span></div>
+                <div class="graph-stat"><b data-stat="pages">—</b><span data-lang="en">wiki pages</span></div>
+                <div class="graph-stat"><b data-stat="links">—</b><span data-lang="en">cross-references</span></div>
+                <div class="graph-stat"><b data-stat="updated">—</b><span data-lang="en">graph last rebuilt</span></div>
             </div>
         </div>
     </section>
@@ -243,27 +238,25 @@
                 <div class="footer-brand">Yuu</div>
                 <p class="footer-tagline">
                     <span data-lang="en">Projects and notes on data analysis, software, and decision modeling.</span>
-                    <span data-lang="zh">數據分析、軟件和決策建模的專案與筆記。</span>
                 </p>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Pages</span><span data-lang="zh">頁面</span></h4>
-                <a href="/index.html"><span data-lang="en">Home</span><span data-lang="zh">首頁</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span><span data-lang="zh">觀察</span></a>
-                <a href="/projects/"><span data-lang="en">Projects</span><span data-lang="zh">專案</span></a>
-                <a href="/photos/"><span data-lang="en">Photos</span><span data-lang="zh">相片</span></a>
-                <a href="/contact/"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
+                <h4><span data-lang="en">Pages</span></h4>
+                <a href="/index.html"><span data-lang="en">Home</span></a>
+                <a href="/insights/"><span data-lang="en">Insights</span></a>
+                <a href="/projects/"><span data-lang="en">Projects</span></a>
+                <a href="/photos/"><span data-lang="en">Photos</span></a>
+                <a href="/contact/"><span data-lang="en">About</span></a>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Elsewhere</span><span data-lang="zh">其他</span></h4>
-                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span><span data-lang="zh">電郵 →</span></a>
+                <h4><span data-lang="en">Elsewhere</span></h4>
+                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span></a>
                 <a href="https://github.com/yutsang" rel="noopener noreferrer">GitHub →</a>
             </div>
             <div class="footer-col footer-colophon">
-                <h4><span data-lang="en">Colophon</span><span data-lang="zh">版本</span></h4>
+                <h4><span data-lang="en">Colophon</span></h4>
                 <p>
                     <span data-lang="en">Set in Source Serif 4<br>&amp; IBM Plex Mono.<br>Hand-built in HK.</span>
-                    <span data-lang="zh">採用 Source Serif 4<br>與 IBM Plex Mono。<br>於香港手工打造。</span>
                 </p>
             </div>
         </div>

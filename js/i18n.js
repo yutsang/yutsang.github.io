@@ -34,7 +34,13 @@
     } catch (e) {}
   }
 
+  // The site is English only now. Chinese markup was removed; keep the API so
+  // older page scripts that call SiteI18n.current() still work.
   function detectInitial() {
+    return "en";
+  }
+
+  function detectInitialUnused() {
     var stored = safeGet();
     if (stored && SUPPORTED.indexOf(stored) !== -1) return stored;
     // First visit: infer from browser language, default to en.
@@ -44,7 +50,7 @@
   }
 
   function applyLang(lang) {
-    if (SUPPORTED.indexOf(lang) === -1) lang = "en";
+    lang = "en";
     document.documentElement.lang = lang;
     // Also update title if a bilingual <title data-title-en/zh> pattern is used.
     var t = document.querySelector("title[data-title-en]");
@@ -63,9 +69,8 @@
   }
 
   function toggle() {
-    var next = current() === "zh" ? "en" : "zh";
-    safeSet(next);
-    applyLang(next);
+    safeSet("en");
+    applyLang("en");
   }
 
   function init() {

@@ -12,45 +12,43 @@ description: "Yuu is a data scientist in Hong Kong who builds LLM tools for fina
 <main id="main">
 <div class="band"><div class="in hero">
   <div class="lede">
-    <h1><span data-lang="en">I'm Yuu. I build LLM tools for financial documents in Hong Kong.</span><span data-lang="zh">我是 Yuu，在香港為財務文件做 LLM 工具。</span></h1>
-    <p data-lang="en">I'm a data scientist in Hong Kong. Most of my time goes into LLM workflows: weekly newsfeeds, first drafts of reports, pulling figures out of PDFs. The rest is data analysis.</p>
-    <p data-lang="zh">我是香港的數據科學家。大部分時間做 LLM workflow：每週新聞摘要、報告初稿、從 PDF 抽出數字。其餘時間做數據分析。</p>
-    <p data-lang="en">I write about what works and what breaks when you put AI on real work, and I build small tools with Hong Kong's public data.</p>
-    <p data-lang="zh">我在這裡寫 AI 用在真實工作上，哪些行得通、哪些會出錯，也用香港的公開數據做些小工具。</p>
+    <h1>I'm Yuu. I build LLM tools for financial documents in Hong Kong.</h1>
+    <p>I'm a data scientist in Hong Kong. Most of my time goes into LLM workflows: weekly newsfeeds, first drafts of reports, pulling figures out of PDFs. The rest is data analysis.</p>
+    <p>I write about what works and what breaks when you put AI on real work, and I build small tools with Hong Kong's public data.</p>
     <div class="now">
-      <b><span data-lang="en">Right now</span><span data-lang="zh">最近在做</span></b>
+      <b>Right now</b>
       <ul>
-        <li><span data-lang="en">Reading about operations research</span><span data-lang="zh">讀運籌學</span></li>
-        <li><span data-lang="en">Building one database of Hong Kong buildings from property listings</span><span data-lang="zh">把地產代理的樓盤資料整合成一個香港大廈數據庫</span></li>
-        <li><span data-lang="en">Writing about coding agents</span><span data-lang="zh">寫關於 coding agents 的文章</span></li>
+        <li>Reading about operations research</li>
+        <li>Building one database of Hong Kong buildings from property listings</li>
+        <li>Writing about coding agents</li>
       </ul>
-      <small><span data-lang="en">Updated December 2026</span><span data-lang="zh">2026 年 12 月更新</span></small>
+      <small>Updated December 2026</small>
     </div>
   </div>
   <figure class="chart">
-    <b id="cbbc-title"><span data-lang="en">Where Hang Seng bull and bear contracts sit</span><span data-lang="zh">恒指牛熊證的收回價分佈</span></b>
-    <p class="sub"><span data-lang="en">Outstanding CBBC units by call level, grouped every 200 points,</span><span data-lang="zh">按收回價每 200 點分組的牛熊證街貨量，</span> <span id="cbbc-date"><span data-lang="en">latest trading day</span><span data-lang="zh">最近交易日</span></span></p>
+    <b id="cbbc-title">Where Hang Seng bull and bear contracts sit</b>
+    <p class="sub">Outstanding CBBC units by call level, grouped every 200 points, <span id="cbbc-date">latest trading day</span></p>
     <svg id="cbbc" role="img" aria-label="Bar chart of Hang Seng Index CBBC outstanding by call level"></svg>
-    <figcaption class="src"><span data-lang="en">From my <a href="/projects/hkex-data/">HKEX dashboards</a>, built from HKEX public files.</span><span data-lang="zh">來自我的 <a href="/projects/hkex-data/">HKEX dashboard</a>，數據取自港交所公開檔案。</span></figcaption>
+    <figcaption class="src">From my <a href="/projects/hkex-data/">HKEX dashboards</a>, built from HKEX public files.</figcaption>
   </figure>
 </div></div>
 
 <div class="band"><div class="in">
-  <div class="head"><h2><span data-lang="en">Writing</span><span data-lang="zh">文章</span></h2><a href="/insights/"><span data-lang="en">Everything I've written</span><span data-lang="zh">全部文章</span></a></div>
+  <div class="head"><h2>Writing</h2><a href="/insights/">Everything I've written</a></div>
   {% assign insight_posts = site.posts | where: "layout", "insight" %}
   {% for post in insight_posts limit:6 %}{% include v2-post-row.html post=post %}
   {% endfor %}
 </div></div>
 
 <div class="band"><div class="in">
-  <div class="head"><h2><span data-lang="en">Things I've built</span><span data-lang="zh">我做過的東西</span></h2><a href="/projects/"><span data-lang="en">All projects</span><span data-lang="zh">全部專案</span></a></div>
+  <div class="head"><h2>Things I've built</h2><a href="/projects/">All projects</a></div>
   <div class="proj">
-    <a href="/projects/doc-parser-selector/"><img class="shot" src="/images/projects/doc-parser-selector-card.jpg" alt="Document Parser Selector" loading="lazy"><h3><span data-lang="en">Document Parser Selector</span><span data-lang="zh">文件解析工具選擇器</span></h3><p><span data-lang="en">Answer three questions about your documents and see four parsing tools scored against them.</span><span data-lang="zh">回答三條關於文件的問題，看四個解析工具各自的得分。</span></p></a>
-    <a href="/pbi-design/"><img class="shot" src="/images/pbi-design-card.jpg" alt="Power BI design workshop" loading="lazy"><h3><span data-lang="en">Power BI design workshop</span><span data-lang="zh">Power BI 設計工作坊</span></h3><p><span data-lang="en">Colour, layout and chart choice for reports, with two hands-on builds.</span><span data-lang="zh">報表的顏色、版面和選圖，附兩個動手做的練習。</span></p></a>
+    <a href="/projects/doc-parser-selector/"><img class="shot" src="/images/projects/doc-parser-selector-card.jpg" alt="Document Parser Selector" loading="lazy"><h3>Document Parser Selector</h3><p>Answer three questions about your documents and see four parsing tools scored against them.</p></a>
+    <a href="/pbi-design/"><img class="shot" src="/images/pbi-design-card.jpg" alt="Power BI design workshop" loading="lazy"><h3>Power BI design workshop</h3><p>Colour, layout and chart choice for reports, with two hands-on builds.</p></a>
   </div>
   <div class="rows">
-    <a class="row" href="/projects/traffic/"><b><span data-lang="en">HK Transport Explorer</span><span data-lang="zh">香港交通探索</span></b><span><span data-lang="en">Live arrival times and a trip planner across buses, minibuses and the MTR.</span><span data-lang="zh">巴士、小巴和港鐵的即時到站時間與行程規劃。</span></span></a>
-    <a class="row" href="/projects/rrag/"><b>rrag</b><span><span data-lang="en">A knowledge wiki that a Claude agent keeps up to date.</span><span data-lang="zh">由 Claude agent 自動維護的知識 wiki。</span></span></a>
+    <a class="row" href="/projects/traffic/"><b>HK Transport Explorer</b><span>Live arrival times and a trip planner across buses, minibuses and the MTR.</span></a>
+    <a class="row" href="/projects/rrag/"><b>rrag</b><span>A knowledge wiki that a Claude agent keeps up to date.</span></a>
   </div>
 </div></div>
 </main>

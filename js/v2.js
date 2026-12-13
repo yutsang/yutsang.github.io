@@ -2,7 +2,6 @@
 (function () {
   "use strict";
   var html = document.documentElement;
-  var zh = function () { return html.lang === "zh"; };
 
   // ---- Filter chips (Writing, Projects) ----
   var chips = document.getElementById("chips");
@@ -83,15 +82,9 @@
     var pk = below.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
     var gap = Math.max(100, Math.round((D.spot - (pk[0] + D.step / 2)) / 100) * 100);
     var t = document.getElementById("cbbc-title");
-    if (t) {
-      t.querySelector('[data-lang="en"]').textContent = "Hang Seng bull contracts are stacked about " + fmt(gap) + " points below the index";
-      t.querySelector('[data-lang="zh"]').textContent = "恒指牛證集中在指數下方約 " + fmt(gap) + " 點";
-    }
+    if (t) t.textContent = "Hang Seng bull contracts are stacked about " + fmt(gap) + " points below the index";
     var s = document.getElementById("cbbc-date");
-    if (s && D.date) {
-      s.querySelector('[data-lang="en"]').textContent = D.date.d + " " + MON[D.date.m - 1] + " " + D.date.y;
-      s.querySelector('[data-lang="zh"]').textContent = D.date.y + " 年 " + D.date.m + " 月 " + D.date.d + " 日";
-    }
+    if (s && D.date) s.textContent = D.date.d + " " + MON[D.date.m - 1] + " " + D.date.y;
   }
 
   function draw() {
@@ -99,7 +92,6 @@
     if (!D) return;
     var W = svg.clientWidth, H = svg.clientHeight;
     if (!W || !H) return;
-    var z = zh();
     var pad = { l: 4, r: 4, t: 34, b: 30 };
     var rows = D.rows, lo = D.lo, hi = D.hi;
     var x = function (v) { return pad.l + (v - lo) / (hi - lo) * (W - pad.l - pad.r); };
@@ -114,7 +106,7 @@
     });
     var sx = x(D.spot);
     el("line", { x1: sx, x2: sx, y1: pad.t - 12, y2: H - pad.b, stroke: "var(--ink)", "stroke-dasharray": "3 3" });
-    el("text", { x: sx, y: pad.t - 18, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "var(--ink)" }, (z ? "恒指 " : "HSI ") + fmt(D.spot));
+    el("text", { x: sx, y: pad.t - 18, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "var(--ink)" }, "HSI " + fmt(D.spot));
     var below = rows.filter(function (r) { return r[0] < D.spot; });
     var above = rows.filter(function (r) { return r[0] > D.spot; });
     var lab = function (r, v, txt, anchor, dx) {
@@ -122,11 +114,11 @@
     };
     if (below.length) {
       var bp = below.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
-      if (bp[1]) lab(bp, bp[1] + bp[2], (z ? "牛證 " : "Bull ") + fmt(bp[1]), "end", -6);
+      if (bp[1]) lab(bp, bp[1] + bp[2], "Bull " + fmt(bp[1]), "end", -6);
     }
     if (above.length) {
       var ap = above.reduce(function (a, b) { return b[2] > a[2] ? b : a; });
-      if (ap[2]) lab(ap, ap[1] + ap[2], (z ? "熊證 " : "Bear ") + fmt(ap[2]), "start", 6);
+      if (ap[2]) lab(ap, ap[1] + ap[2], "Bear " + fmt(ap[2]), "start", 6);
     }
     var tick = W < 480 ? 2000 : 1000;
     for (var v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) {
@@ -143,7 +135,6 @@
       draw();
       if (window.ResizeObserver) new ResizeObserver(draw).observe(svg);
       else window.addEventListener("resize", draw);
-      document.addEventListener("langchange", draw);
     })
     .catch(function () {
       var f = svg.closest("figure");

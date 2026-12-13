@@ -7,13 +7,13 @@
 {% include v2-top.html nav="photos" %}
 <main id="main">
 <div class="band art"><article class="narrow">
-  <p class="meta"><a href="/photos/"><span data-lang="en">Photos</span><span data-lang="zh">相片</span></a> · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time>{% if page.location %} · <span data-lang="en">{{ page.location }}</span><span data-lang="zh">{{ page.location_zh | default: page.location }}</span>{% endif %}</p>
-  <h1><span data-lang="en">{{ page.title }}</span><span data-lang="zh">{{ page.title_zh | default: page.title }}</span></h1>
+  <p class="meta"><a href="/photos/">Photos</a> · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time>{% if page.location %} · {{ page.location }}{% endif %}</p>
+  <h1>{{ page.title }}</h1>
   {% if page.hero_image %}<figure class="photo-hero"><img src="{{ page.hero_image }}" alt="{{ page.excerpt | strip_html | escape }}"></figure>{% endif %}
   <div class="post-body">
 {{ content }}
   </div>
-  <nav class="pn" aria-label="More photos"><a href="/photos/"><small><span data-lang="en">Back to</span><span data-lang="zh">返回</span></small><b><span data-lang="en">All photos</span><span data-lang="zh">全部相片</span></b></a></nav>
+  <nav class="pn" aria-label="More photos"><a href="/photos/"><small>Back to</small><b>All photos</b></a></nav>
 </article></div>
 </main>
 {% include v2-foot.html %}

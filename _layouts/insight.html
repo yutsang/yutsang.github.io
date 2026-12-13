@@ -7,9 +7,9 @@
 {% include v2-top.html nav="writing" %}
 <main id="main">
 <div class="band art"><article class="narrow">
-  <p class="meta"><a href="/insights/"><span data-lang="en">Writing</span><span data-lang="zh">文章</span></a> · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | first }}{% endif %}</p>
-  <h1><span data-lang="en">{{ page.title }}</span><span data-lang="zh">{{ page.title_zh | default: page.title }}</span></h1>
-  {% if page.excerpt %}<p class="dek"><span data-lang="en">{{ page.excerpt | strip_html }}</span><span data-lang="zh">{{ page.excerpt_zh | default: page.excerpt | strip_html }}</span></p>{% endif %}
+  <p class="meta"><a href="/insights/">Writing</a> · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | first }}{% endif %}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.excerpt %}<p class="dek">{{ page.excerpt | strip_html }}</p>{% endif %}
   <div class="post-body">
 {{ content }}
   </div>
@@ -18,8 +18,8 @@
   {% for p in insight_posts %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
   {% if i %}{% if i > 0 %}{% assign li = i | minus: 1 %}{% assign later = insight_posts[li] %}{% endif %}{% assign ei = i | plus: 1 %}{% assign earlier = insight_posts[ei] %}{% endif %}
   <nav class="pn" aria-label="More writing">
-    {% if earlier %}<a href="{{ earlier.url }}"><small><span data-lang="en">Earlier</span><span data-lang="zh">上一篇</span></small><b><span data-lang="en">{{ earlier.title }}</span><span data-lang="zh">{{ earlier.title_zh | default: earlier.title }}</span></b></a>{% endif %}
-    {% if later %}<a class="later" href="{{ later.url }}"><small><span data-lang="en">Later</span><span data-lang="zh">下一篇</span></small><b><span data-lang="en">{{ later.title }}</span><span data-lang="zh">{{ later.title_zh | default: later.title }}</span></b></a>{% endif %}
+    {% if earlier %}<a href="{{ earlier.url }}"><small>Earlier</small><b>{{ earlier.title }}</b></a>{% endif %}
+    {% if later %}<a class="later" href="{{ later.url }}"><small>Later</small><b>{{ later.title }}</b></a>{% endif %}
   </nav>
 </article></div>
 </main>

@@ -13,10 +13,10 @@ description: "Notes on AI at work, the tools I use, and the odd piece on somethi
 {% include v2-top.html nav="writing" %}
 <main id="main">
 <div class="band"><div class="in">
-  <h1><span data-lang="en">Writing</span><span data-lang="zh">文章</span></h1>
-  <p class="intro"><span data-lang="en">Notes on AI at work, the tools I use, and the odd piece on something else. Newest first.</span><span data-lang="zh">AI 用在工作上的筆記、我用的工具，偶爾也寫其他題目。最新的排最前。</span></p>
+  <h1>Writing</h1>
+  <p class="intro">Notes on AI at work, the tools I use, and the odd piece on something else. Newest first.</p>
   <div class="chips" id="chips" role="group" aria-label="Filter by topic">
-    <button class="chip" type="button" data-f="" aria-pressed="true"><span data-lang="en">All</span><span data-lang="zh">全部</span></button>
+    <button class="chip" type="button" data-f="" aria-pressed="true">All</button>
     {% assign topics = "AI,Agents,Engineering,Tutorial,Marketing,Security,Culture" | split: "," %}
     {% for t in topics %}<button class="chip" type="button" data-f="{{ t | downcase }}" aria-pressed="false">{{ t }}</button>
     {% endfor %}
@@ -30,7 +30,7 @@ description: "Notes on AI at work, the tools I use, and the odd piece on somethi
     {% include v2-post-row.html post=post %}
     {% endfor %}
   </div>
-  <p class="intro" id="empty" hidden><span data-lang="en">Nothing under that topic yet.</span><span data-lang="zh">這個題目暫時未有文章。</span></p>
+  <p class="intro" id="empty" hidden>Nothing under that topic yet.</p>
 </div></div>
 </main>
 {% include v2-foot.html %}

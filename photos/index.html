@@ -13,16 +13,16 @@ description: "Pictures from walking around Hong Kong and wherever else I end up.
 {% include v2-top.html nav="photos" %}
 <main id="main">
 <div class="band"><div class="in">
-  <h1><span data-lang="en">Photos</span><span data-lang="zh">相片</span></h1>
-  <p class="intro"><span data-lang="en">Pictures from walking around Hong Kong and wherever else I end up.</span><span data-lang="zh">在香港和其他地方隨處走走時拍的相片。</span></p>
+  <h1>Photos</h1>
+  <p class="intro">Pictures from walking around Hong Kong and wherever else I end up.</p>
   {% assign photo_posts = site.posts | where: "layout", "photo" | sort: "date" | reverse %}
   <div class="ph">
-    {% for post in photo_posts %}<a href="{{ post.url }}"><img src="{{ post.thumbnail }}" alt="{{ post.excerpt | strip_html | escape }}" loading="lazy"><span class="cap"><span data-lang="en">{{ post.title }}</span><span data-lang="zh">{{ post.title_zh | default: post.title }}</span></span></a>
+    {% for post in photo_posts %}<a href="{{ post.url }}"><img src="{{ post.thumbnail }}" alt="{{ post.excerpt | strip_html | escape }}" loading="lazy"><span class="cap">{{ post.title }}</span></a>
     {% endfor %}
   </div>
   <div class="sets">
-    <div class="head"><h2><span data-lang="en">Sets</span><span data-lang="zh">相集</span></h2></div>
-    {% for post in photo_posts %}<a class="post" href="{{ post.url }}"><span class="d">{{ post.date | date: "%-d %b" }}</span><span class="t"><span data-lang="en">{{ post.title }}</span><span data-lang="zh">{{ post.title_zh | default: post.title }}</span><span class="s"><span data-lang="en">{{ post.excerpt | strip_html }}</span><span data-lang="zh">{{ post.excerpt_zh | default: post.excerpt | strip_html }}</span></span></span><span class="tag"><span data-lang="en">{{ post.location }}</span><span data-lang="zh">{{ post.location_zh | default: post.location }}</span></span></a>
+    <div class="head"><h2>Sets</h2></div>
+    {% for post in photo_posts %}<a class="post" href="{{ post.url }}"><span class="d">{{ post.date | date: "%-d %b" }}</span><span class="t">{{ post.title }}<span class="s">{{ post.excerpt | strip_html }}</span></span><span class="tag">{{ post.location }}</span></a>
     {% endfor %}
   </div>
 </div></div>

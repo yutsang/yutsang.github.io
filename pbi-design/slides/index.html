@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-lang="zh">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -875,7 +875,7 @@ kbd{background:#1c3252;border:1px solid #4a6a96;border-radius:4px;padding:1px 7p
 .fa-r{display:flex;flex-direction:column;gap:14px}
 .fa-r .card li{font-size:16.5px;margin-bottom:5px}
 .fa-note p{margin:0;font-size:16.5px;line-height:1.55}
-</style>
+#bLang{display:none!important}</style>
 </head>
 <body>
 <div id="app">
@@ -980,7 +980,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const L = (zh, en) => ({ zh, en });
-let lang = 'zh';
+let lang = 'en';
 const t = x => (x == null ? '' : typeof x === 'string' ? x : (x[lang] != null ? x[lang] : (x.zh != null ? x.zh : x.en)));
 const md = s => esc(t(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\{\{(.+?)\}\}/g, '<span class="hl">$1</span>').replace(/\[\[(.+?)\]\]/g, '<em>$1</em>');
 const img = (key, attrs = '') => {
@@ -3065,7 +3065,7 @@ addEventListener('resize', fit); window.visualViewport && window.visualViewport.
 /* back to the website: same tab when served under /pbi-design/, a new tab from a downloaded copy; hidden when the deck is embedded in the page itself */
 try { if (window.self !== window.top) document.documentElement.classList.add('embedded'); } catch (e) { document.documentElement.classList.add('embedded'); }
 $('#bSite').onclick = () => { if (location.protocol.indexOf('http') === 0 && location.pathname.indexOf('/pbi-design/') === 0) location.href = '/pbi-design/'; else window.open('https://ytsang.com/pbi-design/', '_blank', 'noopener'); };
-$('#bPrev').onclick = prev; $('#bNext').onclick = next; $('#bAgenda').onclick = toggleAgenda; $('#bBack').onclick = back; $('#bLang').onclick = () => setLang(lang === 'zh' ? 'en' : 'zh');
+$('#bPrev').onclick = prev; $('#bNext').onclick = next; $('#bAgenda').onclick = toggleAgenda; $('#bBack').onclick = back; $('#bLang').hidden = true;
 $('#bNotes').onclick = () => toggleNotes(); $('#bTimer').onclick = toggleTimer; $('#bOverview').onclick = toggleOverview;
 $('#bDownload').onclick = downloadDeck; $('#bLegal').onclick = toggleLegal; $('#bHelp').onclick = toggleHelp; $('#bRecipe').onclick = toggleRecipe;
 if (canFS) { $('#bFull').hidden = false; $('#bFull').onclick = toggleFS; }
@@ -3086,7 +3086,7 @@ addEventListener('keydown', e => {
   else if (k === 'a' || k === 'A') toggleAgenda(); else if (k === 'p' || k === 'P') setPresenter(!presenter);
   else if (k === 'r' || k === 'R') toggleRecipe(); else if ((k === 'n' || k === 'N') && presenter) toggleNotes();
   else if ((k === 't' || k === 'T') && presenter) toggleTimer(); else if ((k === 'o' || k === 'O' || k === 'g' || k === 'G') && presenter) toggleOverview();
-  else if (k === 'l' || k === 'L') setLang(lang === 'zh' ? 'en' : 'zh'); else if ((k === 'f' || k === 'F') && canFS && presenter) toggleFS();
+  else if (k === 'l' || k === 'L') { } else if ((k === 'f' || k === 'F') && canFS && presenter) toggleFS();
   else if (k === 'd' || k === 'D') downloadDeck(); else if (k === 'i' || k === 'I') toggleLegal(); else if (k === '?') toggleHelp();
   else if (k === 'Escape') { const z = $('#zoom'); if (z) z.remove(); else closePanels(); }
   else if (/^\d$/.test(k)) { jump += k; clearTimeout(jumpT); jumpT = setTimeout(() => jump = '', 1800); }
@@ -3114,7 +3114,7 @@ addEventListener('keydown', e => {
 
 /* ---------- boot ---------- */
 if (typeof REVIEW !== 'undefined' && REVIEW) $('#reviewflag').hidden = false;
-setLang(detectLang(), true);
+setLang('en', true);
 (function initPresenter() {
   const q = new URLSearchParams(location.search).get('presenter'); let on = false;
   try { on = localStorage.getItem('pbi-presenter') === '1'; } catch (e) { }
