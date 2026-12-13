@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign newest = "" -%}
+{%- for p in site.posts -%}
+  {%- if p.sitemap == false -%}{%- continue -%}{%- endif -%}
+  {%- assign d = p.updated | default: p.date | date: "%Y-%m-%d" -%}
+  {%- if d > newest -%}{%- assign newest = d -%}{%- endif -%}
+{%- endfor %}
+<url><loc>{{ site.url }}/</loc><lastmod>{{ newest }}</lastmod></url>
+<url><loc>{{ site.url }}/insights/</loc><lastmod>{{ newest }}</lastmod></url>
+{%- for p in site.posts -%}
+  {%- if p.sitemap == false -%}{%- continue -%}{%- endif %}
+<url><loc>{{ site.url }}{{ p.url }}</loc><lastmod>{{ p.updated | default: p.date | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor -%}
+{%- for e in site.data.sitemap_pages %}
+<url><loc>{{ site.url }}{{ e.url }}</loc>{% if e.lastmod %}<lastmod>{{ e.lastmod | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>
+{%- endfor %}
+</urlset>

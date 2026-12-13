@@ -1,0 +1,24 @@
+# Pages listed in /sitemap.xml besides the posts. `lastmod` is the date the
+# page last changed in git; leave it out when unknown rather than guessing.
+# Update the date when you edit the page. Home and Writing take the newest
+# post date automatically, so they have no entry here.
+# Not listed on purpose: redirect stubs, 404, and noindex pages (the PBI guide
+# and slides).
+- url: /projects/
+  lastmod: 2026-12-13
+- url: /recommendations/
+  lastmod: 2026-12-13
+- url: /about/
+  lastmod: 2026-12-13
+- url: /pbi-design/
+  lastmod: 2026-12-13
+- url: /projects/amr-genome/
+  lastmod: 2026-12-13
+- url: /projects/doc-parser-selector/
+  lastmod: 2026-12-13
+- url: /projects/eta-prediction/
+  lastmod: 2026-12-13
+- url: /projects/hkex-data/
+  lastmod: 2026-12-13
+- url: /projects/rrag/
+  lastmod: 2026-12-13

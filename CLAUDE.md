@@ -30,3 +30,7 @@ Plain, specific prose. Avoid heavy bold, a heading every few paragraphs, quotabl
 - When using Unsplash images, prefer URLs with `?w=1600&q=90&auto=format&fit=crop` (or `2000w` for hero) so thumbnails render sharp on retina and hero scaling.
 - `css/insights.css` owns the `.insight-thumb`, `.insight-card`, `.post-body`, and `.post-hero` styling. Global styles for older pages live in `css/site.css`.
 - `js/i18n.js` owns language state. `js/site-ui.js` handles nav, anchors, and forms and calls `SiteI18n.init()` as a safety net — don't duplicate language logic elsewhere.
+
+## Sitemap
+
+`sitemap.xml` is a custom template, not the jekyll-sitemap output. Posts use `updated` (else `date`) for `lastmod`; Home and Writing use the newest post date. Other pages are listed in `_data/sitemap_pages.yml`: add a new page there, and bump its `lastmod` when you edit it. Leave out redirect stubs, 404 and `noindex` pages.
