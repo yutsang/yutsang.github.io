@@ -76,7 +76,7 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 800; margin: 0 0 4px; }
 .post:hover .t { text-decoration: underline; text-underline-offset: 3px; }
 .d { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .t { font-weight: 700; font-size: 18px; line-height: 1.35; }
-.s { display: block; color: var(--soft); font-size: 15px; font-weight: 400; margin-top: 3px; }
+.sum { display: block; color: var(--soft); font-size: 15px; font-weight: 400; margin-top: 3px; }
 .tag { font-size: 13px; color: var(--muted); white-space: nowrap; }
 
 /* Filter chips */
@@ -195,7 +195,7 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 800; margin: 0 0 4px; }
   .pn { grid-template-columns: minmax(0, 1fr); }
   .pn a.later { text-align: left; grid-column: auto; }
 }
-.post .s { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.post .sum { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Reserve the CBBC chart height so the page does not jump when data arrives */
 #cbbc { display: block; width: 100%; min-height: 260px; }
