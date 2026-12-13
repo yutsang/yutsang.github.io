@@ -1141,7 +1141,9 @@ section.section:nth-of-type(2n + 1) {
   max-width: 22rem;
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col h2 {
+  line-height: inherit;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 0.6875rem;

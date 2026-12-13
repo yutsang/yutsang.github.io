@@ -38,7 +38,7 @@
         }
         html[lang="zh"] .result-card.top::before { content: "推薦"; }
         .result-card .result-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; flex-wrap: wrap; }
-        .result-card h4 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; margin: 0; }
+        .result-card .result-head h3 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; margin: 0; text-transform: none; letter-spacing: normal; line-height: inherit; color: var(--color-text); }
         .result-card .score { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); }
         .result-card .why { font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.55; margin: 0 0 0.7rem; }
         .result-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -65,7 +65,7 @@
     </nav>
 
     <section class="hero">
-        <div class="hero-title"><span data-lang="en">Document Parser Selector</span></div>
+        <h1 class="hero-title"><span data-lang="en">Document Parser Selector</span></h1>
         <p class="hero-subtitle">
             <span data-lang="en">Tell it what your documents look like and what you care about, and it scores four open-source parsers. The scoring follows my written comparison of the same tools.</span>
         </p>
@@ -129,7 +129,7 @@
                 </p>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Pages</span></h4>
+                <h2><span data-lang="en">Pages</span></h2>
                 <a href="/index.html"><span data-lang="en">Home</span></a>
                 <a href="/insights/"><span data-lang="en">Insights</span></a>
                 <a href="/projects/"><span data-lang="en">Projects</span></a>
@@ -137,12 +137,12 @@
                 <a href="/about/"><span data-lang="en">About</span></a>
             </div>
             <div class="footer-col">
-                <h4><span data-lang="en">Elsewhere</span></h4>
+                <h2><span data-lang="en">Elsewhere</span></h2>
                 <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span></a>
                 <a href="https://github.com/yutsang" rel="noopener noreferrer">GitHub →</a>
             </div>
             <div class="footer-col footer-colophon">
-                <h4><span data-lang="en">Colophon</span></h4>
+                <h2><span data-lang="en">Colophon</span></h2>
                 <p>
                     <span data-lang="en">Written in Hong Kong.</span>
                 </p>
@@ -286,7 +286,7 @@
                 const card = document.createElement("div");
                 card.className = "result-card" + (i === 0 ? " top" : "");
                 card.innerHTML =
-                    '<div class="result-head"><h4>' + tool.name + '</h4>' +
+                    '<div class="result-head"><h3>' + tool.name + '</h3>' +
                     '<span class="score">' + scoreLabel + ' ' + (s[key] >= 0 ? "+" : "") + s[key] + ' · ' + tool.maker + '</span></div>' +
                     '<p class="why"><strong>' + whatIsLabel + ':</strong> ' + tool.whatIs[lang] + '</p>' +
                     '<p class="why">' + (reasons.length ? reasons.map(function (r) { return "— " + r; }).join("<br>") : noSignal) + '</p>' +
