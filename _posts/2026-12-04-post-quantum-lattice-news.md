@@ -17,7 +17,7 @@ The next evening, US time, Anthropic published four mathematics papers. They had
 This post covers what the papers say, how independent experts and governments responded, and whether you need to do anything. The short answer is that nothing in use today has been broken, and every organisation that has commented advises carrying on with the planned move to the new locks.
 
 <figure>
-  <img src="/images/insights/pq-news/timeline-en.svg" width="440" alt="Timeline: 28 July HAWK attack reported, 16 November results shared with CIRG, 29 November RSA rumour, 30 November four papers published, 1 December NCSC and Cloudflare statements, 2 December US joint statement.">
+  <img decoding="async" src="/images/insights/pq-news/timeline-en.svg" width="440" height="540" alt="Timeline: 28 July HAWK attack reported, 16 November results shared with CIRG, 29 November RSA rumour, 30 November four papers published, 1 December NCSC and Cloudflare statements, 2 December US joint statement.">
   <figcaption>The order of events</figcaption>
 </figure>
 

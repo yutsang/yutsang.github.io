@@ -68,7 +68,7 @@ actually says. Anything without a source doesn't reach the model.
 
 ## A real anomaly, caught closed
 
-<figure class="post-figure"><img src="/images/posts/sk-hynix-report.png" alt="Top of the SK hynix worked example report: a yellow review-required banner, the report title, and the start of the quality self-review section." loading="lazy"><figcaption>The top of the worked example report. The review-required badge is part of the output, not a footnote added afterwards.</figcaption></figure>
+<figure class="post-figure"><img decoding="async" width="1100" height="730" src="/images/posts/sk-hynix-report.png" alt="Top of the SK hynix worked example report: a yellow review-required banner, the report title, and the start of the quality self-review section." loading="lazy"><figcaption>The top of the worked example report. The review-required badge is part of the output, not a footnote added afterwards.</figcaption></figure>
 
 SK hynix's 2Q26 release makes a good stress test. Net income (₩93.92T) came
 in higher than revenue (₩79.32T), driven by a large one-time

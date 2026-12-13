@@ -101,7 +101,7 @@ Where it gives ground is the hardest documents. On dense multi-column scans and 
 
 ## Side by side
 
-<figure class="post-figure"><img src="/images/posts/ocr-pipeline.svg" alt="Schematic of the OCR path: a PDF or scan goes through layout and text recognition, then table and formula handling, and comes out as Markdown or JSON for an LLM or search index." loading="lazy"><figcaption>A schematic of the path, not a real output. The tools below differ mostly in the middle steps.</figcaption></figure>
+<figure class="post-figure"><img decoding="async" width="860" height="240" src="/images/posts/ocr-pipeline.svg" alt="Schematic of the OCR path: a PDF or scan goes through layout and text recognition, then table and formula handling, and comes out as Markdown or JSON for an LLM or search index." loading="lazy"><figcaption>A schematic of the path, not a real output. The tools below differ mostly in the middle steps.</figcaption></figure>
 
 | | MarkItDown | PaddleOCR | MinerU | Docling |
 |---|---|---|---|---|

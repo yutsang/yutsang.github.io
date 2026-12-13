@@ -15,7 +15,7 @@ The brand in this post is hypothetical, and the examples come from public source
 Being seen splits into three gates: people have to remember the brand, recognise it on a shelf or a payment screen, and be able to buy it. They differ in cost. Memory costs the least and is usually the weakest, so start there. Recognition is the base that stops traffic leaking away at checkout. Distribution costs the most and only pays off once the other two are in place. The sections below go in that order.
 
 <figure>
-  <img src="/images/insights/marketing-ideas/gates-en.svg" width="440" alt="Three gates in the order to work on them. One: will they remember it, the cheapest. Two: can they recognise it, the base layer. Three: can they buy it, which costs the most.">
+  <img decoding="async" src="/images/insights/marketing-ideas/gates-en.svg" width="440" height="226" alt="Three gates in the order to work on them. One: will they remember it, the cheapest. Two: can they recognise it, the base layer. Three: can they buy it, which costs the most.">
   <figcaption>The three gates, in the order to work on them</figcaption>
 </figure>
 
@@ -50,7 +50,7 @@ Use real photos. A generated image looks fine as a thumbnail and falls apart whe
 Round fruit is hard to light. A sphere lit from every direction turns into a flat disc. Put it against a dark backdrop, light it from one side, and add a rim light behind to draw its outline. A wet or glossy surface in front adds a reflection.
 
 <figure>
-  <img src="/images/insights/marketing-ideas/light-en.svg" width="440" alt="Top view: a dark backdrop behind a round fruit, a main light on the left, a rim light behind on the right, the camera in front.">
+  <img decoding="async" src="/images/insights/marketing-ideas/light-en.svg" width="440" height="292" alt="Top view: a dark backdrop behind a round fruit, a main light on the left, a rim light behind on the right, the camera in front.">
   <figcaption>Top view of the lighting</figcaption>
 </figure>
 
@@ -77,7 +77,7 @@ Many small businesses carry several names at once: the brand, the online shop, t
 Bring the domain, handles, payment account, invoice header, packaging and applications for grants and certificates under one legal entity. Run the old and new names side by side for a season and say so on the website. Check the accounting and tax side with an accountant and your bank before you move anything.
 
 <figure>
-  <img src="/images/insights/marketing-ideas/names-en.svg" width="440" alt="Before: brand, shop, social handle, bank account and invoice each carry a different name, and the customer sees the bank account name at payment. After: all five carry the same name.">
+  <img decoding="async" src="/images/insights/marketing-ideas/names-en.svg" width="440" height="262" alt="Before: brand, shop, social handle, bank account and invoice each carry a different name, and the customer sees the bank account name at payment. After: all five carry the same name.">
   <figcaption>Five names before, one name after</figcaption>
 </figure>
 

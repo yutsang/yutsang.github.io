@@ -29,7 +29,7 @@ With a chatbot such as ChatGPT you ask, and it replies with text. If the answer 
 A coding agent takes over that legwork. You point it at a folder. It reads what is there, creates and edits files, then runs commands to see what happens. Often it also opens a web browser to look at the page it made, and if a button does nothing it goes back and fixes it. What is left for you is saying clearly what you want and checking the result.
 
 <figure>
-  <img src="/images/insights/coding-agents/flow-en.svg" width="520" alt="Five steps: you ask, it reads your files, it builds, it tests and fixes errors, you check">
+  <img decoding="async" src="/images/insights/coding-agents/flow-en.svg" width="520" height="544" alt="Five steps: you ask, it reads your files, it builds, it tests and fixes errors, you check">
   <figcaption>Roughly how one request travels from you and back</figcaption>
 </figure>
 
@@ -78,7 +78,7 @@ Side by side, the differences you would notice are these. Video means watching a
 Each company's own figures use different questions and scoring, so they are hard to line up. These come from Artificial Analysis, an independent testing firm. It gives each tool more than 300 tasks of three kinds: changing real open-source projects well enough for the change to be merged, getting jobs done by typing commands, and reading a large body of code and then answering questions about it.
 
 <figure>
-  <img src="/images/insights/coding-agents/scores-en.svg" width="520" alt="Antigravity 58.6, 30 minutes, US$6.86. Claude Code 58.5, 53 minutes, US$15.47. Codex 53.5, 25 minutes, US$5.12.">
+  <img decoding="async" src="/images/insights/coding-agents/scores-en.svg" width="520" height="489" alt="Antigravity 58.6, 30 minutes, US$6.86. Claude Code 58.5, 53 minutes, US$15.47. Codex 53.5, 25 minutes, US$5.12.">
   <figcaption>Each tool at its highest-scoring setting</figcaption>
 </figure>
 
