@@ -226,15 +226,12 @@
 
             <!-- Shared freshness panel (one for all three dashboards) -->
             <div class="hkex-fresh">
-                <span class="hkex-state" id="hkex-state-live" style="--c:#b8881f" hidden>
-                    <span data-lang="en">Market open: showing the last completed update</span>
-                </span>
-                <span class="hkex-state" id="hkex-state-fresh" style="--c:#2e7d51" hidden>
-                    <span data-lang="en">Same-day data published</span>
-                </span>
-                <span class="hkex-state" id="hkex-state-stale" style="--c:#c14a2b" hidden>
-                    <span data-lang="en">Data may be stale (holiday or pipeline failure)</span>
-                </span>
+                <span class="hkex-state" id="hkex-state-live" style="--c:#b8881f" hidden>Market open: showing the last completed update</span>
+                <span class="hkex-state" id="hkex-state-fresh" style="--c:#2e7d51" hidden>Latest trading day published</span>
+                <span class="hkex-state" id="hkex-state-pending" style="--c:#b8881f" hidden>Latest session not published yet</span>
+                <span class="hkex-state" id="hkex-state-weekend" style="--c:#6b7580" hidden>Weekend: latest data is for <span class="hkex-asof"></span></span>
+                <span class="hkex-state" id="hkex-state-holiday" style="--c:#6b7580" hidden>Market holiday: latest data is for <span class="hkex-asof"></span></span>
+                <span class="hkex-state" id="hkex-state-stale" style="--c:#c14a2b" hidden>Data may be stale: a trading day is missing, or this page does not know about a holiday</span>
                 <span>
                     <span id="hkex-meta-wait">Checking the latest data date…</span>
                     <span id="hkex-meta-ok" hidden>Data for <span class="hkex-asof"></span> · pipeline ran <span class="hkex-generated"></span></span>

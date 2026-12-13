@@ -35,9 +35,33 @@
 
   /* ---------- shared freshness bar ---------- */
 
-  function hktNow() {
-    var n = new Date();
-    return new Date(n.getTime() + (480 + n.getTimezoneOffset()) * 60000);
+  // Hong Kong market holidays that fall on weekdays (YYYY-MM-DD). Add each year's dates from
+  // HKEX's securities market holiday circular. 2026 is confirmed through 25 December only;
+  // a weekday holiday missing from this list shows as "stale", and the wording says so.
+  var HOLIDAYS = ["2026-12-25"];
+
+  function ms(s) { var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function shift(s, n) { return new Date(ms(s) + n * 864e5).toISOString().slice(0, 10); }
+  function isWeekend(s) { var w = new Date(ms(s)).getUTCDay(); return w === 0 || w === 6; }
+  function isClosed(s) { return isWeekend(s) || HOLIDAYS.indexOf(s) !== -1; }
+  function prevTradingDay(s) { var d = shift(s, -1); while (isClosed(d)) d = shift(d, -1); return d; }
+
+  // `now` is a Date whose UTC fields hold Hong Kong time (UTC+8).
+  function freshnessState(dataDate, now) {
+    var today = now.toISOString().slice(0, 10);
+    var hm = now.getUTCHours() * 100 + now.getUTCMinutes();
+    var tradingToday = !isClosed(today);
+    if (tradingToday && hm >= 930 && hm <= 1610) return "live";
+    // The newest session that has finished by now.
+    var expected = tradingToday && hm > 1610 ? today : prevTradingDay(today);
+    if (dataDate && dataDate >= expected) {
+      if (tradingToday) return "fresh";
+      return isWeekend(today) ? "weekend" : "holiday";
+    }
+    // One session behind is normal for up to a day after the close, while the pipeline catches up.
+    var closeAt = ms(expected) + (16 * 60 + 10) * 6e4;
+    if (dataDate && dataDate >= prevTradingDay(expected) && now.getTime() - closeAt < 864e5) return "pending";
+    return "stale";
   }
 
   // The status line shows one of three things: waiting, the data date, or a failure notice.
@@ -57,12 +81,8 @@
           el.textContent = (d.generated || "unknown").replace(" UTC", "");
         });
         setMeta("ok");
-        var now = hktNow();
-        var day = now.getDay(), hm = now.getHours() * 100 + now.getMinutes();
-        var trading = day >= 1 && day <= 5 && hm >= 930 && hm <= 1610;
-        var sameDay = d.date === now.toISOString().slice(0, 10);
-        var stateName = trading ? "live" : (sameDay ? "fresh" : "stale");
-        ["live", "fresh", "stale"].forEach(function (s) {
+        var stateName = freshnessState(d.date, new Date(Date.now() + 8 * 36e5));
+        ["live", "fresh", "pending", "weekend", "holiday", "stale"].forEach(function (s) {
           var el = document.getElementById("hkex-state-" + s);
           if (el) el.hidden = s !== stateName;
         });
