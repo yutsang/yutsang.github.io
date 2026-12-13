@@ -125,7 +125,7 @@ What helps is the pause before the answer. Any wording that produces it will do.
 
 ## Prefilling no longer works on newer Claude models
 
-Older Claude models let you write the first part of the reply yourself: start the assistant turn with `{` and the model continues in JSON. Anthropic dropped this. Its [Sonnet 5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5/migration-guide) says a request that ends with a prefilled assistant message returns a 400 error on Claude Sonnet 4.6 and later, including Sonnet 5, and developer reports show the same on Opus 4.6 (checked December 2026). To control the format on these models, use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) when you need guaranteed JSON, or state the format in the system prompt and show it in an example.
+Older Claude models let you write the first part of the reply yourself: start the assistant turn with `{` and the model continues in JSON. Anthropic dropped this. Its [Claude Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) says a request that ends with a prefilled assistant message returns a 400 error on Claude Sonnet 5.5, as it does on Sonnet 5 and Sonnet 4.6, while Sonnet 4.5, Haiku 4.5 and older models still accept one (checked December 2026). To control the format on these models, use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) when you need guaranteed JSON, or state the format in the system prompt and show it in an example.
 
 ## Putting it together
 
@@ -149,7 +149,7 @@ Negative instructions tend to backfire. "Don't mention pricing" often leads to t
 
 Very long system prompts get partly ignored. Five thousand tokens of rules means most of them lose out; prune to the ten that matter.
 
-For classification, extraction and parsing, people often reach for temperature 0 to make the output consistent. That still works on APIs that expose temperature, but according to the same migration guide, Sonnet 4.6 and Sonnet 5 return a 400 error for non-default temperature, top_p or top_k values (Haiku 4.5 still accepts them). On those models the consistency has to come from structured outputs, clear rules and good examples.
+For classification, extraction and parsing, people often reach for temperature 0 to make the output consistent. That still works on APIs that expose temperature, but according to the same migration guide, Sonnet 5.5 returns an error for sampling parameters (temperature, top_p and top_k), and anyone moving to it from Sonnet 4.6 or earlier has to remove them. On that model the consistency has to come from structured outputs, clear rules and good examples.
 
 Look at how the model actually failed before blaming the prompt. Did it misread the input, make something up, or pick the wrong format? Each needs a different fix.
 
