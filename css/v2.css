@@ -197,7 +197,7 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 800; margin: 0 0 4px; }
   .pn { grid-template-columns: minmax(0, 1fr); }
   .pn a.later { text-align: left; grid-column: auto; }
 }
-.post .sum { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.post .sum { display: block; }
 
 /* Reserve the CBBC chart height so the page does not jump when data arrives */
 #cbbc { display: block; width: 100%; min-height: 260px; }
