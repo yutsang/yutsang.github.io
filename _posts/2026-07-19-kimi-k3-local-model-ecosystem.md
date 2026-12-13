@@ -12,21 +12,21 @@ When Moonshot AI announced Kimi K3 in mid-July 2026, the headline was size: [2.8
 
 ## What K3 is
 
-K3 is a sparse mixture-of-experts model with a 1M-token context window, native vision and an always-on thinking mode. It uses two techniques Moonshot had already published: Kimi Delta Attention, a hybrid linear attention scheme that speeds up decoding on very long contexts, and Attention Residuals, which Moonshot says improve training efficiency. At launch it was available only through Moonshot's own API, with the weights promised for 27 July.
+Moonshot described K3 at its announcement on 16 July 2026 as a sparse mixture-of-experts model with a 1M-token context window, native vision and an always-on thinking mode. It uses two techniques Moonshot had already published: Kimi Delta Attention, a hybrid linear attention scheme that speeds up decoding on very long contexts, and Attention Residuals, which Moonshot says improve training efficiency. At launch it was available only through Moonshot's own API, with the weights promised for 27 July.
 
-On [Artificial Analysis's Intelligence Index](https://artificialanalysis.ai/articles/kimi-k3-achieves-3-in-the-artificial-analysis-intelligence-index-comparable-to-opus-4-8-and-gpt-5-5) it came third, behind Claude Fable 5 and GPT-5.6 Sol and just ahead of Claude Opus 4.8. On Artificial Analysis's long-horizon knowledge-work evaluation it was second only to Fable 5, and Moonshot's own figures have it leading several agentic coding and browsing benchmarks. Simon Willison's "SVG of a pelican riding a bicycle" test, informal but run against every major model for years, showed a visible improvement over K2.5.
+On [Artificial Analysis's Intelligence Index](https://artificialanalysis.ai/articles/kimi-k3-achieves-3-in-the-artificial-analysis-intelligence-index-comparable-to-opus-4-8-and-gpt-5-5) it came third on 17 July 2026, behind Claude Fable 5 and GPT-5.6 Sol and just ahead of Claude Opus 4.8. On Artificial Analysis's long-horizon knowledge-work evaluation it was second only to Fable 5, and Moonshot's own figures have it leading several agentic coding and browsing benchmarks. [Simon Willison's "SVG of a pelican riding a bicycle" test](https://simonwillison.net/2026/Jul/16/kimi-k3/), which he himself calls a weak benchmark, showed a visible improvement over K2.5.
 
-Two things temper that. Most of the numbers available in mid-July 2026 were Moonshot's own or came from a single evaluator, so treat them as directional. And Artificial Analysis measured K3's hallucination rate going up compared with K2.6, even as its accuracy on the same knowledge test improved.
+Two things temper that. Most of the numbers available in mid-July 2026 were Moonshot's own or came from a single evaluator, so treat them as directional. And [Artificial Analysis](https://artificialanalysis.ai/articles/kimi-k3-achieves-3-in-the-artificial-analysis-intelligence-index-comparable-to-opus-4-8-and-gpt-5-5) measured K3's hallucination rate on its knowledge test going up from 39% to 51% compared with K2.6, even as its accuracy rose from 33% to 46%; [The Decoder](https://the-decoder.com/kimis-open-model-k3-nears-gpt-5-6-sol-and-fable-5-while-signaling-the-end-of-super-cheap-chinese-ai/) reported the same trade-off.
 
-The price changed too. K3 costs $3 per million input tokens and $15 per million output, against $0.95 and $4 for K2.6. These are launch list prices; check the current rates before relying on them. That puts it in the same bracket as Claude's Sonnet line. Chinese open-weight labs have usually priced below the closed labs, so a Sonnet-class price is a shift.
+The price changed too. K3 was listed at $3 per million input tokens and $15 per million output, against $0.95 and $4 for K2.6, on Moonshot's [K3](https://kimi.com/resources/kimi-k3-pricing) and [K2.6](https://kimi.com/resources/kimi-k2-6-pricing) pricing pages as checked in December 2026. Moonshot has released newer variants since, such as [K3.1 Pro in October 2026](https://simonwillison.net/2026/Oct/23/), so check the current rates before relying on these. That puts it in the same bracket as Claude's Sonnet line. Chinese open-weight labs have usually priced below the closed labs, so a Sonnet-class price is a shift.
 
 ## What it means for Claude and Codex
 
-For Claude, not much in the short run. Fable 5 is still ahead on the evaluations Artificial Analysis weights most heavily. Writing, conversation and the product around the model (Projects, Artifacts, Cowork) do not show up in a benchmark, so the numbers say little about them. K3's gains are concentrated in agentic coding and tool use, which is what Moonshot optimised for.
+When K3 launched, the effect on Claude looked small in the short run. Fable 5 was still ahead on the evaluations Artificial Analysis weights most heavily. Writing, conversation and the product around the model (Projects, Artifacts, Cowork) do not show up in a benchmark, so the numbers say little about them. K3's gains are concentrated in agentic coding and tool use, which is what Moonshot optimised for.
 
-What has changed is the distance. A year earlier, "open-weight Chinese model" and "frontier lab model" were separate conversations. With K3 they are the same conversation, and a $3/$15 alternative that is mostly competitive makes premium pricing harder to defend, whatever the leaderboard says in a given week.
+What had changed was the distance. A year before the launch, "open-weight Chinese model" and "frontier lab model" were separate conversations. With K3 they became the same conversation, and a $3/$15 alternative that was mostly competitive made premium pricing harder to defend, whatever the leaderboard said in a given week.
 
-OpenAI's April 2026 Codex update added background computer use on the Mac, an in-app browser, more than 90 plugins and a memory preview. One reading is that, once a credible open model gets close enough on raw coding, per-token intelligence stops being a moat, because anyone with the hardware can fine-tune and deploy open weights. An agent that can see your screen, drive your apps and remember how you work is much harder to copy. That is an interpretation, not something OpenAI has said.
+OpenAI's [April 2026 Codex update](https://openai.com/index/codex-for-almost-everything/) added background computer use on the Mac, an in-app browser, more than 90 plugins and a memory preview. One reading is that, once a credible open model gets close enough on raw coding, per-token intelligence stops being a moat, because anyone with the hardware can fine-tune and deploy open weights. An agent that can see your screen, drive your apps and remember how you work is much harder to copy. That is an interpretation, not something OpenAI has said.
 
 ## Open weights, but whose hardware?
 
@@ -34,7 +34,7 @@ This is the part most of the K3 coverage skipped.
 
 Local inference is limited by memory. The model has to fit in VRAM (or unified memory), and once it fits, speed depends mostly on memory bandwidth, because generating each token means streaming the weights through the GPU again. Raw compute matters less. In practice that gives three rough tiers, as of mid-2026. A consumer GPU with 8 to 12 GB is comfortable with 3 to 8B models. A high-end card with 24 to 32 GB, an RTX 5090 for example, runs quantised 30B-class models well and is about the ceiling for one person's desk. Anything bigger, the 70B-plus dense models and large MoE models, needs data-centre cards with 80 GB or more each, usually several of them.
 
-K3 is 2.8 trillion parameters. Even squeezed to 2 bits per weight, that is about 700 GB before the KV cache. When the weights did come out on 27 July, as promised, the native MXFP4 checkpoint needed roughly 1.4 TB of memory, which means a multi-node cluster, not a workstation. The licence allows download, self-hosting and fine-tuning. The hardware rules out almost everyone.
+K3 is 2.8 trillion parameters. Even squeezed to 2 bits per weight, that is about 700 GB before the KV cache. When the weights did come out on 27 July, as promised, [the native MXFP4 checkpoint needed roughly 1.4 TB of memory](https://thenewstack.io/kimi-k3-open-weights/), which means a multi-node cluster, not a workstation. The licence allows download, self-hosting and fine-tuning. The hardware rules out almost everyone.
 
 What K3's open weights give in practice, then, is self-hosting for organisations that already run large GPU clusters: deployment on their own infrastructure, fine-tuning without depending on one vendor's API, and a frontier-class option that is neither American nor tied to a single provider. That is worth a lot to those organisations. It does nothing for an individual developer with a laptop.
 
@@ -50,8 +50,20 @@ Reading K3 as good news for the small-model story gets it the wrong way round. I
 
 ## What reaches everyone anyway
 
-Even if you never touch K3's weights, some of it spreads. The techniques are published (Kimi Delta Attention, Moonshot's Muon-based training recipe, the Agent Swarm orchestration pattern), and smaller open models tend to pick up ideas like these within months. A credible open model at $3/$15 also puts some pressure on closed-model pricing at every tier. For most people, though, K3 is a model they will use through an API, if at all.
+Even if you never touch K3's weights, some of it spreads. The techniques are published (Kimi Delta Attention, Moonshot's Muon-based training recipe, the Agent Swarm orchestration pattern), and smaller open models tend to pick up ideas like these within months. A credible open model at $3/$15 may also put some pressure on closed-model pricing at every tier. For most people, though, K3 is a model they will use through an API, if at all.
 
 ## Background: how Moonshot got here
 
-Moonshot moved quickly. In July 2025 it released Kimi K2 and committed to open weights after DeepSeek had taken most of the attention. K2.6 in April 2026 was the first open-weight model to lead SWE-bench Pro outright, at 58.6% against GPT-5.4's 57.7% and Claude Opus 4.6's 53.4%. K3 arrived in July, just before the World Artificial Intelligence Conference in Shanghai.
+Moonshot moved quickly. In July 2025 it released Kimi K2 and committed to open weights after DeepSeek had taken most of the attention. K2.6 in April 2026 was the first open-weight model to lead SWE-bench Pro outright, at 58.6% against GPT-5.4's 57.7% and Claude Opus 4.6's 53.4%, according to Moonshot's [K2.6 release post](https://www.kimi.com/blog/kimi-k2-6). Those are vendor-reported figures. K3 arrived in July, just before the World Artificial Intelligence Conference in Shanghai.
+
+## Sources
+
+Figures are as reported in July 2026 unless a date is given, and prices and rankings have moved since.
+
+- [Tom's Hardware: Moonshot releases the 2.8-trillion-parameter Kimi K3](https://tomshardware.com/tech-industry/artificial-intelligence/moonshot-releases-2-8-trillion-parameter-kimi-k3)
+- [Artificial Analysis: Kimi K3 on the Intelligence Index](https://artificialanalysis.ai/articles/kimi-k3-achieves-3-in-the-artificial-analysis-intelligence-index-comparable-to-opus-4-8-and-gpt-5-5) and [The Decoder's coverage](https://the-decoder.com/kimis-open-model-k3-nears-gpt-5-6-sol-and-fable-5-while-signaling-the-end-of-super-cheap-chinese-ai/)
+- [Simon Willison on K3 and the pelican test](https://simonwillison.net/2026/Jul/16/kimi-k3/)
+- [Moonshot pricing: K3](https://kimi.com/resources/kimi-k3-pricing) and [K2.6](https://kimi.com/resources/kimi-k2-6-pricing)
+- [The New Stack: K3 open weights](https://thenewstack.io/kimi-k3-open-weights/)
+- [OpenAI: Codex for (almost) everything](https://openai.com/index/codex-for-almost-everything/)
+- [Moonshot: Kimi K2.6 release post](https://www.kimi.com/blog/kimi-k2-6)
