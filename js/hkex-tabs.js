@@ -40,14 +40,23 @@
     return new Date(n.getTime() + (480 + n.getTimezoneOffset()) * 60000);
   }
 
+  // The status line shows one of three things: waiting, the data date, or a failure notice.
+  function setMeta(name) {
+    ["wait", "ok", "fail"].forEach(function (k) {
+      var el = document.getElementById("hkex-meta-" + k);
+      if (el) el.hidden = k !== name;
+    });
+  }
+
   function loadFreshness(bust) {
     return fetch("/data/shortselling-latest.json" + (bust ? "?t=" + Date.now() : ""))
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
-        document.querySelectorAll(".hkex-asof").forEach(function (el) { el.textContent = d.date || "—"; });
+        document.querySelectorAll(".hkex-asof").forEach(function (el) { el.textContent = d.date || "unknown"; });
         document.querySelectorAll(".hkex-generated").forEach(function (el) {
-          el.textContent = (d.generated || "—").replace(" UTC", "");
+          el.textContent = (d.generated || "unknown").replace(" UTC", "");
         });
+        setMeta("ok");
         var now = hktNow();
         var day = now.getDay(), hm = now.getHours() * 100 + now.getMinutes();
         var trading = day >= 1 && day <= 5 && hm >= 930 && hm <= 1610;
@@ -60,7 +69,7 @@
       });
   }
 
-  loadFreshness(false).catch(function () {});
+  loadFreshness(false).catch(function () { setMeta("fail"); });
 
   var rb = document.getElementById("hkex-refresh");
   if (rb) rb.addEventListener("click", function () {

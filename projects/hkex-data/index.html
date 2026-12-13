@@ -164,6 +164,7 @@
             border-radius: var(--radius); padding: 0.9rem 1.25rem; margin-bottom: 1.25rem;
             font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text-muted);
         }
+        .hkex-state[hidden] { display: none; }
         .hkex-state { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 500; color: var(--color-text); }
         .hkex-state::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
         .hkex-refresh-btn {
@@ -235,7 +236,9 @@
                     <span data-lang="en">Data may be stale (holiday or pipeline failure)</span>
                 </span>
                 <span>
-                    <span data-lang="en">Data for <span class="hkex-asof">—</span> · pipeline ran <span class="hkex-generated">—</span></span>
+                    <span id="hkex-meta-wait">Checking the latest data date…</span>
+                    <span id="hkex-meta-ok" hidden>Data for <span class="hkex-asof"></span> · pipeline ran <span class="hkex-generated"></span></span>
+                    <span id="hkex-meta-fail" hidden>Data date unavailable</span>
                 </span>
                 <button type="button" class="hkex-refresh-btn" id="hkex-refresh"><span data-lang="en">↻ Refresh all</span></button>
             </div>
