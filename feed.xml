@@ -1,0 +1,35 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>{{ site.url }}/feed.xml</id>
+  <title>{{ site.name | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <link href="{{ site.url }}/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="{{ site.url }}/" rel="alternate" type="text/html"/>
+  {%- assign newest = "" -%}
+  {%- for p in site.posts -%}
+    {%- assign d = p.updated | default: p.date | date_to_xmlschema -%}
+    {%- if d > newest -%}{%- assign newest = d -%}{%- endif -%}
+  {%- endfor %}
+  <updated>{{ newest }}</updated>
+  <author><name>{{ site.author.name | xml_escape }}</name></author>
+{%- for p in site.posts %}
+  {%- assign base = site.url | append: p.url -%}
+  {%- assign anchor = 'href="' | append: base | append: '#' -%}
+  <entry>
+    <id>{{ base }}</id>
+    <title>{{ p.title | xml_escape }}</title>
+    <link href="{{ base }}" rel="alternate" type="text/html"/>
+    <published>{{ p.date | date_to_xmlschema }}</published>
+    <updated>{{ p.updated | default: p.date | date_to_xmlschema }}</updated>
+    <summary type="text">{{ p.excerpt | strip_html | strip_newlines | strip | xml_escape }}</summary>
+    <content type="html" xml:base="{{ base }}">
+      {{- p.content | replace: 'src="/', 'src="/__ROOT__' | replace: 'href="/', 'href="/__ROOT__' | replace: '/__ROOT__', site.url | replace: 'href="#', anchor | xml_escape -}}
+    </content>
+  </entry>
+{%- endfor %}
+</feed>
