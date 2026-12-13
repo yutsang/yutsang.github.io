@@ -1,6 +1,6 @@
 ---
 layout: insight
-title: "Fail-Closed Equity Research: Teaching Claude Code Not to Do the Math"
+title: "Fail-Closed Equity Research: Teaching Claude Code Not to Do the Maths"
 date: 2026-08-26
 updated: 2026-12-13
 tags: [AI, Agents, Engineering]
@@ -37,7 +37,7 @@ word into the skill's own instructions:
 
 Forecasting, discounted cash flow, sensitivity tables, and event-to-valuation
 deltas are pure Python functions; none of them call a model. The LLM sits
-upstream of that math, researching filings and deciding on a reasonable
+upstream of that maths, researching filings and deciding on a reasonable
 WACC, and downstream of it, turning already-computed numbers into prose.
 It does nothing in between.
 
