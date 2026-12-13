@@ -129,7 +129,7 @@ html[data-lang=both] .manual-tabs .en{color:inherit}
 <p><span class="zh" lang="zh-Hant">操作順序為匯入來源、合併產品分類、建立模型、核對數字、建立報表，再加入分析指標與互動。</span><span class="en" lang="en">The order is: import the sources, merge the product categories, build the model, check the numbers, build the report, then add the analysis measures and interaction.</span></p>
 <p><span class="zh" lang="zh-Hant">使用現有CSV，展示名稱統一為 Sales Design Lab。由空白檔開始，逐批建立和驗收模型。已按Windows Desktop實跑結果修訂操作步驟；交付PBIX仍須在接收電腦完成開檔測試。</span><span class="en" lang="en">This uses the existing CSV files, with the display name Sales Design Lab throughout. Start from a blank file and build and check the model batch by batch. The steps were revised from a run on Windows Desktop; the handed-over PBIX must still be opened and tested on the receiving computer.</span></p>
 <h2 id="step-0"><span class="zh" lang="zh-Hant">文件使用方式</span><span class="en" lang="en">How to use this document</span></h2>
-<p><span class="zh" lang="zh-Hant">本文件是排練和slides整合的唯一工作稿，檔名為 <code>pbi-demo-manual.md</code>。Prompt、操作程式碼及驗收查詢均直接放在本文件；不需要切換其他本地文件。</span><span class="en" lang="en">This document is the only working draft for rehearsal and slide integration; its file name is <code>pbi-demo-manual.md</code>. The Prompts, the working code and the check queries are all in this document, so you do not need to switch to other local files.</span></p>
+<p><span class="zh" lang="zh-Hant">Prompt、操作程式碼及驗收查詢均直接放在本文件；不需要切換其他文件。</span><span class="en" lang="en">The Prompts, the working code and the check queries are all in this document, so you do not need to switch to other files.</span></p>
 <p><span class="zh" lang="zh-Hant">頁面分為「建模」與「Dashboard」。建模包含CSV匯入、Power Query、TMDL、Sales Overview及Dashboard資料準備；Dashboard包含Opening、Diagnosis、Portfolio、Territory，Implications的W9／W10標示Optional。現階段以講者示範及交付目前成果為主，完整hands-on另行安排。</span><span class="en" lang="en">The page has two tabs, "Modeling" and "Dashboard". Modeling covers CSV import, Power Query, TMDL, Sales Overview and the Dashboard data preparation; Dashboard covers Opening, Diagnosis, Portfolio and Territory, and W9 / W10 of Implications are marked Optional. For now the focus is the presenter demo and handing over the current finished work; the full hands-on is arranged separately.</span></p>
 <p><span class="zh" lang="zh-Hant">從第1步開始操作；已有完成的部分可直接跳到下一步。</span><span class="en" lang="en">Start from step 1; if a part is already done you can go straight to the next step.</span></p>
 <p><span class="zh" lang="zh-Hant"><strong>目前使用的文件與入口</strong></span><span class="en" lang="en"><strong>Documents and entry points in use</strong></span></p>
@@ -157,14 +157,9 @@ html[data-lang=both] .manual-tabs .en{color:inherit}
 <td><span class="zh" lang="zh-Hant">分享deck最後的「素材與做法」頁</span><span class="en" lang="en">The closing "Materials and how-tos" page of the slides</span></td>
 <td><span class="zh" lang="zh-Hant">案例參考及原始來源；內含於分享deck，沒有獨立網址</span><span class="en" lang="en">Case references and original sources; included in the slides, with no URL of its own</span></td>
 </tr>
-<tr>
-<td><span class="zh" lang="zh-Hant">舊guide、rehearsal、kit及研究資料</span><span class="en" lang="en">Old guides, rehearsal, kit and research material</span></td>
-<td><span class="zh" lang="zh-Hant">本地準備資料夾</span><span class="en" lang="en">Local preparation folders</span></td>
-<td><span class="zh" lang="zh-Hant">準備與參考用途，不另發多個操作manual給參加者</span><span class="en" lang="en">For preparation and reference; separate manuals are not sent to participants</span></td>
-</tr>
 </tbody>
 </table></div>
-<p><span class="zh" lang="zh-Hant">網址按內容由短到長排列：分享deck在 <code>/pbi-design/</code>，操作manual在 <code>/pbi-design/guide/</code>。舊的 <code>/pbi-demo-manual/</code> 保留為轉址頁，已發出的連結不會失效。語言在同一頁切換，不另設 <code>/zh/</code>、<code>/en/</code> 網址，網址也不放版本號或日期。</span><span class="en" lang="en">URLs run from short to long by content: the slides are at <code>/pbi-design/</code> and the manual is at <code>/pbi-design/guide/</code>. The old <code>/pbi-demo-manual/</code> stays as a redirect page, so links already sent out keep working. The language switches on the same page, with no separate <code>/zh/</code> or <code>/en/</code> URLs, and the URLs carry no version number or date.</span></p>
+<p><span class="zh" lang="zh-Hant">網址按內容由短到長排列：分享deck在 <code>/pbi-design/</code>，操作manual在 <code>/pbi-design/guide/</code>。語言在同一頁切換，不另設 <code>/zh/</code>、<code>/en/</code> 網址，網址也不放版本號或日期。</span><span class="en" lang="en">URLs run from short to long by content: the slides are at <code>/pbi-design/</code> and the manual is at <code>/pbi-design/guide/</code>. The language switches on the same page, with no separate <code>/zh/</code> or <code>/en/</code> URLs, and the URLs carry no version number or date.</span></p>
 <p><span class="zh" lang="zh-Hant"><strong>講解時保留的重點</strong></span><span class="en" lang="en"><strong>Points to keep in the talk</strong></span></p>
 <div class="table-scroll"><table>
 <thead>
