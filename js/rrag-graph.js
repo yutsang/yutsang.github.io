@@ -45,6 +45,7 @@
       stats.querySelector("[data-stat=pages]").textContent = data.nodes.length;
       stats.querySelector("[data-stat=links]").textContent = data.links.length;
       stats.querySelector("[data-stat=updated]").textContent = data.generated;
+      stats.style.display = "";
     }
 
     // Seed each group in its own angular sector so clusters read immediately
