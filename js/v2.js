@@ -92,21 +92,28 @@
     if (!D) return;
     var W = svg.clientWidth, H = svg.clientHeight;
     if (!W || !H) return;
-    var pad = { l: 4, r: 4, t: 34, b: 30 };
+    var pad = { l: 40, r: 4, t: 44, b: 30 };
     var rows = D.rows, lo = D.lo, hi = D.hi;
     var x = function (v) { return pad.l + (v - lo) / (hi - lo) * (W - pad.l - pad.r); };
     var max = Math.max.apply(null, rows.map(function (r) { return r[1] + r[2]; })) || 1;
     var y = function (v) { return (H - pad.b) - v / max * (H - pad.t - pad.b); };
     var bw = Math.max(2, x(lo + D.step) - x(lo) - 2);
-    el("line", { x1: pad.l, x2: W - pad.r, y1: H - pad.b, y2: H - pad.b, stroke: "var(--line)" });
+    // Vertical axis: gridlines and tick labels, so bar heights can be read as units.
+    var raw = max / 4, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), step = mag;
+    [1, 2, 2.5, 5, 10].some(function (m) { step = m * mag; return step >= raw; });
+    var kfmt = function (n) { return n ? (n / 1000) + "k" : "0"; };
+    for (var g = 0; g <= max; g += step) {
+      el("line", { x1: pad.l, x2: W - pad.r, y1: y(g), y2: y(g), stroke: "var(--line)" });
+      el("text", { x: pad.l - 6, y: y(g) + 4, "text-anchor": "end", "font-size": 12, fill: "var(--muted)" }, kfmt(g));
+    }
     rows.forEach(function (r) {
       var v = r[1] + r[2];
       if (!v) return;
       el("rect", { x: x(r[0]) + 1, y: y(v), width: bw, height: (H - pad.b) - y(v), fill: r[1] >= r[2] ? "var(--ink)" : "var(--bear)" });
     });
     var sx = x(D.spot);
-    el("line", { x1: sx, x2: sx, y1: pad.t - 12, y2: H - pad.b, stroke: "var(--ink)", "stroke-dasharray": "3 3" });
-    el("text", { x: sx, y: pad.t - 18, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "var(--ink)" }, "HSI " + fmt(D.spot));
+    el("line", { x1: sx, x2: sx, y1: pad.t - 22, y2: H - pad.b, stroke: "var(--ink)", "stroke-dasharray": "3 3" });
+    el("text", { x: sx, y: pad.t - 28, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "var(--ink)" }, "HSI " + fmt(D.spot));
     var below = rows.filter(function (r) { return r[0] < D.spot; });
     var above = rows.filter(function (r) { return r[0] > D.spot; });
     var lab = function (r, v, txt, anchor, dx) {
@@ -114,11 +121,11 @@
     };
     if (below.length) {
       var bp = below.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
-      if (bp[1]) lab(bp, bp[1] + bp[2], "Bull " + fmt(bp[1]), "end", -6);
+      if (bp[1]) lab(bp, bp[1] + bp[2], "Bull peak " + fmt(bp[1]), "end", -6);
     }
     if (above.length) {
       var ap = above.reduce(function (a, b) { return b[2] > a[2] ? b : a; });
-      if (ap[2]) lab(ap, ap[1] + ap[2], "Bear " + fmt(ap[2]), "start", 6);
+      if (ap[2]) lab(ap, ap[1] + ap[2], "Bear peak " + fmt(ap[2]), "start", 6);
     }
     var tick = W < 480 ? 2000 : 1000;
     for (var v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) {
