@@ -36,7 +36,7 @@ The limit is in the word digitally. For PDFs, MarkItDown extracts the existing t
 
 ## PaddleOCR
 
-[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) is at the other end: Baidu's industrial OCR toolkit, built on PaddlePaddle and licensed under Apache-2.0. It is probably the most widely deployed open-source OCR engine in production.
+[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) is at the other end: Baidu's industrial OCR toolkit, built on PaddlePaddle and licensed under Apache-2.0. It is one of the most widely used open-source OCR engines.
 
 The 3.0 release in May 2025 rebuilt both layers. PP-OCRv5 put Simplified Chinese, Traditional Chinese, English, Japanese and handwriting into one recognition model. PP-StructureV3 added a document-parsing pipeline on top, covering layout, tables, formulas, charts and seal text, with Markdown and JSON export, and PP-ChatOCRv4 pairs OCR output with an LLM for key-information extraction. The 3.x line has kept moving since. PaddleOCR-VL, a 0.9B vision-language model for whole-page parsing, arrived in October 2025, and PP-OCRv6 in June 2026 covers 50 languages with a single model in tiers small enough for edge devices.
 
@@ -62,7 +62,7 @@ for res in pipeline.predict("annual_report.pdf"):
 
 Its strengths are engineering ones. It runs on CPU when it must and GPU when it can, has serving, C++ and on-device deployment paths, has models small enough to embed in a product, and its licence lets you ship it inside commercial software without a conversation with lawyers. For Chinese documents, especially mixed Traditional and Simplified text or handwriting, it is the open-source recogniser I would try first.
 
-What you pay is assembly. PaddleOCR gives you excellent components and capable pipelines, but you own the system: choosing models, pinning versions (the 2.x to 3.x API change broke plenty of scripts), and the pre- and post-processing. If you want to drop a folder of PDFs somewhere and get good Markdown back without making decisions, look at the next two.
+What you pay is assembly. PaddleOCR gives you capable components and pipelines, but you own the system: choosing models, pinning versions (the 2.x to 3.x API change broke plenty of scripts), and the pre- and post-processing. If you want to drop a folder of PDFs somewhere and get good Markdown back without making decisions, look at the next two.
 
 ## MinerU
 
@@ -108,16 +108,16 @@ Where it gives ground is the hardest documents. On dense multi-column scans and 
 | What it really is | Format converter | OCR engine + toolkit | Parsing pipeline | Parsing pipeline |
 | Made by | Microsoft | Baidu | OpenDataLab (Shanghai AI Lab) | IBM Research |
 | Real OCR (scans) | ✗ (needs Azure DI plug-in) | ✓ core competency | ✓ (via PaddleOCR / VLM) | ✓ (own VLM: Granite-Docling-258M) |
-| Input formats | Office, PDF, HTML, images, audio, EPUB… | Images, PDF | PDF, images, DOCX, PPTX, XLSX | Broadest: PDF, Office, HTML, EPUB, email, audio, XBRL |
-| Tables | Good from Office; poor from PDF | ✓ PP-StructureV3 | ✓ HTML in Markdown, strongest fidelity | ✓ detected, structure less consistent on hard cases |
-| Formulas → LaTeX | ✗ | ✓ (formula module) | ✓ best of the four | ✓ |
-| Reading order on complex layouts | Weak for PDF | ✓ | ✓ strongest | ✓ good, not MinerU-best |
-| Chinese / CJK | Pass-through only | Excellent (incl. Traditional, handwriting) | Very good (inherits PaddleOCR) | Not CJK-specialised |
+| Input formats | Office, PDF, HTML, images, audio, EPUB… | Images, PDF | PDF, images, DOCX, PPTX, XLSX | Widest range listed: PDF, Office, HTML, EPUB, email, audio, XBRL |
+| Tables | Good from Office; poor from PDF | ✓ PP-StructureV3 | ✓ HTML in Markdown; reported to keep structure best | ✓ detected, structure less consistent on hard cases |
+| Formulas → LaTeX | ✗ | ✓ (formula module) | ✓ reported as the most accurate of the four | ✓ |
+| Reading order on complex layouts | Weak for PDF | ✓ | ✓ reported as strongest | ✓ good; reported as slightly behind MinerU |
+| Chinese / CJK | Pass-through only | Strong support (incl. Traditional, handwriting), per its documentation | Good (uses PaddleOCR's models) | Not CJK-specialised |
 | Hardware | Any laptop | CPU OK, GPU faster | CPU for pipeline, GPU for VLM / volume | CPU by default, GPU optional (VLM mode) |
 | Licence | MIT | Apache-2.0 | Apache-2.0 + extra terms (MinerU Open Source License) | MIT |
 | RAG framework integrations | ✗ | ✗ | Partial (JSON output) | ✓ LangChain, LlamaIndex, Haystack, CrewAI, MCP |
 
-Versions, licences and features are as of July 2026, when this post was written, and may have changed since. The quality notes come from the projects' own documentation and published comparisons; no controlled test on the same documents was run for this post.
+Versions, licences and features are as of July 2026, when this post was written, and may have changed since. "Reported" in the table means stated in the projects' own documentation or in published comparisons, not measured here. The quality notes come from the same sources; no controlled test on the same documents was run for this post.
 
 ## How to choose
 
