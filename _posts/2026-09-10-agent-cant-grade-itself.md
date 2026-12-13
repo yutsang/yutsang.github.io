@@ -5,8 +5,6 @@ date: 2026-09-10
 updated: 2026-12-13
 tags: [AI, Agents, Engineering]
 permalink: /insights/agent-cant-grade-itself/
-thumbnail: https://images.unsplash.com/photo-1564457461758-8ff96e439e83?w=1600&q=90&auto=format&fit=crop
-hero_image: https://images.unsplash.com/photo-1564457461758-8ff96e439e83?w=2000&q=90&auto=format&fit=crop
 excerpt: "The usual fix for agent reliability is to have one LLM grade another. A 2026 paper found the best LLM judge barely beat a coin flip on the harder benchmark, while a plain TF-IDF classifier beat it easily. What Anthropic, OpenAI, AWS and Replit do instead."
 ---
 

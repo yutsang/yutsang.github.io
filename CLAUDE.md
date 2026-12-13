@@ -27,7 +27,7 @@ Plain, specific prose. Avoid heavy bold, a heading every few paragraphs, quotabl
 
 - Insights posts live in `_posts/` and use `layout: insight`. The layout supports a `hero_image:` frontmatter field that renders a full-width image between the title and body.
 - Post thumbnails on the insights index can be either a keyword (`sparkles`, `terminal`, `database`) or an image URL — the template in `insights/index.html` handles both.
-- When using Unsplash images, prefer URLs with `?w=1600&q=90&auto=format&fit=crop` (or `2000w` for hero) so thumbnails render sharp on retina and hero scaling.
+- Do not hotlink images from other sites (stock libraries, shops, manufacturers). Put images under `images/` and use local paths. The default share image is `images/og-default.png`; `hero_image:` in front matter overrides it for one post.
 - `css/insights.css` owns the `.insight-thumb`, `.insight-card`, `.post-body`, and `.post-hero` styling. Global styles for older pages live in `css/site.css`.
 - `js/i18n.js` owns language state. `js/site-ui.js` handles nav, anchors, and forms and calls `SiteI18n.init()` as a safety net — don't duplicate language logic elsewhere.
 

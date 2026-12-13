@@ -5,8 +5,6 @@ date: 2026-08-26
 updated: 2026-12-13
 tags: [AI, Agents, Engineering]
 permalink: /insights/fail-closed-equity-research/
-thumbnail: https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=90&auto=format&fit=crop
-hero_image: https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=2000&q=90&auto=format&fit=crop
 excerpt: "An equity research pipeline where deterministic Python does every calculation, the LLM only writes prose around numbers it didn't compute, and the run refuses to publish when the data looks wrong. Packaged as a Claude Code skill and tried on SK hynix."
 ---
 

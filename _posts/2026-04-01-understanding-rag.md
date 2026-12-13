@@ -5,8 +5,6 @@ date: 2026-04-01
 updated: 2026-12-13
 tags: [Tutorial, AI]
 permalink: /insights/understanding-rag/
-thumbnail: https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=90&auto=format&fit=crop
-hero_image: https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=2000&q=90&auto=format&fit=crop
 excerpt: "How retrieval-augmented generation works, why it usually beats fine-tuning for questions about your own documents, and how to build and test a pipeline that holds up in real use."
 ---
 
