@@ -1,6 +1,6 @@
 ---
 layout: insight
-title: "An AI Found a New Attack on Next-Generation Encryption. What It Means for You"
+title: "Four AI-Found Lattice Papers and What They Mean for Encryption"
 date: 2026-12-04
 updated: 2026-12-13
 tags: [AI, Security]
@@ -27,7 +27,7 @@ The locks used online today, RSA and elliptic curves, share one weakness. A larg
 
 In August 2024 the US standards body NIST published its first standards meant to hold up against quantum computers. Two matter here. ML-KEM lets two parties agree on a shared secret key, and ML-DSA produces digital signatures. Both rest on hard lattice problems, and both belong to what is called post-quantum cryptography.
 
-The new locks are already in use. Cloudflare said that as of 1 December, 73% of human traffic to its network was protected with post-quantum encryption. Signal added a similar layer in 2023 and iMessage in 2024. Opening a website at the time of writing, your browser may well have used ML-KEM to set up the connection.
+The new locks are already in use. Cloudflare said that as of 1 December, 73% of human traffic to its network was protected with post-quantum encryption. Signal added a similar layer in 2023 and iMessage in 2024. Opening a website in early December 2026, your browser may well have used ML-KEM to set up the connection.
 
 ## What was published on 30 November
 

@@ -10,7 +10,7 @@ hero_image: https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=2000&
 excerpt: "Moonshot's Kimi K3 is a 2.8-trillion-parameter open-weight model that scores close to the best closed models. Open weights do not make it something you can run at home, and that gap matters more than the benchmark table."
 ---
 
-When Moonshot AI announced Kimi K3 in mid-July 2026, the headline was size: [2.8 trillion parameters](https://tomshardware.com/tech-industry/artificial-intelligence/moonshot-releases-2-8-trillion-parameter-kimi-k3), the largest open-weight model anyone had released. The second headline was the benchmarks, which put it close to Claude and GPT at the top of the table. Both are worth looking at. But the thing I keep coming back to is simpler. "Open-weight" and "runnable on your own machine" are two different properties, and K3 has only the first.
+When Moonshot AI announced Kimi K3 in mid-July 2026, the headline was size: [2.8 trillion parameters](https://tomshardware.com/tech-industry/artificial-intelligence/moonshot-releases-2-8-trillion-parameter-kimi-k3), the largest open-weight model anyone had released. The second headline was the benchmarks, which put it close to Claude and GPT at the top of the table. Both are worth looking at. But the point that matters more for most readers is simpler. "Open-weight" and "runnable on your own machine" are two different properties, and K3 has only the first.
 
 ## What K3 is
 
@@ -18,9 +18,9 @@ K3 is a sparse mixture-of-experts model with a 1M-token context window, native v
 
 On [Artificial Analysis's Intelligence Index](https://artificialanalysis.ai/articles/kimi-k3-achieves-3-in-the-artificial-analysis-intelligence-index-comparable-to-opus-4-8-and-gpt-5-5) it came third, behind Claude Fable 5 and GPT-5.6 Sol and just ahead of Claude Opus 4.8. On Artificial Analysis's long-horizon knowledge-work evaluation it was second only to Fable 5, and Moonshot's own figures have it leading several agentic coding and browsing benchmarks. Simon Willison's "SVG of a pelican riding a bicycle" test, informal but run against every major model for years, showed a visible improvement over K2.5.
 
-Two things temper that. Most of the numbers at the time of writing were Moonshot's own or came from a single evaluator, so treat them as directional. And Artificial Analysis measured K3's hallucination rate going up compared with K2.6, even as its accuracy on the same knowledge test improved.
+Two things temper that. Most of the numbers available in mid-July 2026 were Moonshot's own or came from a single evaluator, so treat them as directional. And Artificial Analysis measured K3's hallucination rate going up compared with K2.6, even as its accuracy on the same knowledge test improved.
 
-The price changed too. K3 costs $3 per million input tokens and $15 per million output, against $0.95 and $4 for K2.6. These are launch list prices; check the current rates before relying on them. That puts it in the same bracket as Claude's Sonnet line. Chinese open-weight labs have usually priced to undercut, so this is a change of posture: Moonshot is charging what a frontier model costs to serve, and no longer feels it has to win on price.
+The price changed too. K3 costs $3 per million input tokens and $15 per million output, against $0.95 and $4 for K2.6. These are launch list prices; check the current rates before relying on them. That puts it in the same bracket as Claude's Sonnet line. Chinese open-weight labs have usually priced below the closed labs, so a Sonnet-class price is a shift.
 
 ## What it means for Claude and Codex
 
@@ -28,13 +28,13 @@ For Claude, not much in the short run. Fable 5 is still ahead on the evaluations
 
 What has changed is the distance. A year earlier, "open-weight Chinese model" and "frontier lab model" were separate conversations. With K3 they are the same conversation, and a $3/$15 alternative that is mostly competitive makes premium pricing harder to defend, whatever the leaderboard says in a given week.
 
-OpenAI's direction with Codex during 2026 looks like a response to exactly this. Its April update added background computer use on the Mac, an in-app browser, more than 90 plugins and a memory preview. Once a credible open model gets close enough on raw coding, per-token intelligence stops being a moat, because anyone with the hardware can fine-tune and deploy open weights. An agent that can see your screen, drive your apps and remember how you work is much harder to copy, and that is where OpenAI seems to be putting its effort.
+OpenAI's April 2026 Codex update added background computer use on the Mac, an in-app browser, more than 90 plugins and a memory preview. One reading is that, once a credible open model gets close enough on raw coding, per-token intelligence stops being a moat, because anyone with the hardware can fine-tune and deploy open weights. An agent that can see your screen, drive your apps and remember how you work is much harder to copy. That is an interpretation, not something OpenAI has said.
 
 ## Open weights, but whose hardware?
 
 This is the part most of the K3 coverage skipped.
 
-Local inference is limited by memory. The model has to fit in VRAM (or unified memory), and once it fits, speed depends mostly on memory bandwidth, because generating each token means streaming the weights through the GPU again. Raw compute matters less. In practice that gives three rough tiers. A consumer GPU with 8 to 12 GB is comfortable with 3 to 8B models. A high-end card with 24 to 32 GB, an RTX 5090 for example, runs quantised 30B-class models well and is about the ceiling for one person's desk. Anything bigger, the 70B-plus dense models and large MoE models, needs data-centre cards with 80 GB or more each, usually several of them.
+Local inference is limited by memory. The model has to fit in VRAM (or unified memory), and once it fits, speed depends mostly on memory bandwidth, because generating each token means streaming the weights through the GPU again. Raw compute matters less. In practice that gives three rough tiers, as of mid-2026. A consumer GPU with 8 to 12 GB is comfortable with 3 to 8B models. A high-end card with 24 to 32 GB, an RTX 5090 for example, runs quantised 30B-class models well and is about the ceiling for one person's desk. Anything bigger, the 70B-plus dense models and large MoE models, needs data-centre cards with 80 GB or more each, usually several of them.
 
 K3 is 2.8 trillion parameters. Even squeezed to 2 bits per weight, that is about 700 GB before the KV cache. When the weights did come out on 27 July, as promised, the native MXFP4 checkpoint needed roughly 1.4 TB of memory, which means a multi-node cluster, not a workstation. The licence allows download, self-hosting and fine-tuning. The hardware rules out almost everyone.
 
@@ -56,4 +56,4 @@ Even if you never touch K3's weights, some of it spreads. The techniques are pub
 
 ## Background: how Moonshot got here
 
-Moonshot moved quickly. In July 2025 it released Kimi K2 and committed to open weights after DeepSeek had taken most of the attention. K2.5 followed in January 2026 with Agent Swarm, which coordinates up to 100 sub-agents in parallel. K2.6 in April was the first open-weight model to lead SWE-bench Pro outright, at 58.6% against GPT-5.4's 57.7% and Claude Opus 4.6's 53.4%, and scaled Agent Swarm to 300 sub-agents. A coding-specialised K2.7-Code came in June, though without independent SWE-bench numbers. K3 arrived in July, just before the World Artificial Intelligence Conference in Shanghai.
+Moonshot moved quickly. In July 2025 it released Kimi K2 and committed to open weights after DeepSeek had taken most of the attention. K2.6 in April 2026 was the first open-weight model to lead SWE-bench Pro outright, at 58.6% against GPT-5.4's 57.7% and Claude Opus 4.6's 53.4%. K3 arrived in July, just before the World Artificial Intelligence Conference in Shanghai.

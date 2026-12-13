@@ -14,12 +14,7 @@ excerpt: "In June 2026 the vocabulary for building AI agents moved from context 
 
 Every few months the AI engineering community renames the hard part of building agents. First it was prompt engineering. Then, as agents started calling tools and carrying state across turns, context engineering took over: managing everything the model sees, not only what you type. In June 2026 it moved again. Peter Steinberger put it as "You shouldn't be prompting coding agents anymore. You should be designing loops that prompt your agents", and Addy Osmani wrote it up as [loop engineering](https://addyosmani.com/blog/loop-engineering/), describing it as sitting one floor above the harness.
 
-None of the old terms became wrong. I find it useful to think of four layers, each wrapping the one before:
-
-1. Prompt engineering: the words you send.
-2. Context engineering: everything the model sees in a turn, including the system prompt, tool definitions, retrieved data and message history.
-3. Harness engineering: the environment the agent runs in, meaning which tools exist, what permissions they carry and what is sandboxed.
-4. Loop engineering: the repeating cycle that drives the agent toward a goal across many turns, restarts and context resets.
+None of the old terms became wrong. A useful way to lay it out is four layers, each wrapping the one before. Prompt engineering is the words you send. Context engineering is everything the model sees in a turn, including the system prompt, tool definitions, retrieved data and message history. Harness engineering is the environment the agent runs in: which tools exist, what permissions they carry and what is sandboxed. Loop engineering is the repeating cycle that drives the agent toward a goal across many turns, restarts and context resets.
 
 By the end of June Anthropic had published its own guide, [Getting started with loops](https://claude.com/blog/getting-started-with-loops), which defines loops as agents repeating cycles of work until a stop condition is met.
 
@@ -29,20 +24,19 @@ A long-running agent session degrades. The context window fills with old reasoni
 
 A bigger context window only delays this. What people have settled on instead is structured restarts. The pattern nicknamed "Ralph" is the plainest version: run a coding agent inside a while-loop, give it the same prompt against a written spec, let it do one unit of work and commit it, then throw the context away and start a fresh instance that reads the current state from disk. No single session needs to be clever. The work holds together because of a clear spec, an outcome you can check, and state that survives the reset, which is usually just the git history.
 
-Anthropic's guide sorts loops into four types by how much autonomy they have. Turn-based loops start from a prompt and end when Claude thinks the task is done. Goal-based loops (`/goal`) run until a defined condition is met or a turn limit is hit. Time-based loops (`/loop`, `/schedule`) rerun a prompt on an interval. Proactive loops are triggered by an event or a schedule with nobody watching. Most of what people call an agent is still turn-based or goal-based. The last two are where things are moving, and also where most of the failures happen.
+Anthropic's guide sorts loops into four types by how much autonomy they have. Turn-based loops start from a prompt and end when Claude thinks the task is done. Goal-based loops (`/goal`) run until a defined condition is met or a turn limit is hit. Time-based loops (`/loop`, `/schedule`) rerun a prompt on an interval. Proactive loops are triggered by an event or a schedule with nobody watching. The time-based and proactive types run with nobody watching, so they leave the least room to catch a mistake.
 
-A few points come up in most serious write-ups:
+Goals have to be checkable. "Make the tests pass" is a loop. "Make the code better" has no stopping condition, so the loop either runs forever or stops at an arbitrary point.
 
-- Goals have to be checkable. "Make the tests pass" is a loop. "Make the code better" has no stopping condition, so the loop either runs forever or stops at an arbitrary point.
-- Models tend to declare victory when they feel finished, whether or not the criteria are met. Something outside the model has to check. In Claude Code that can be a stop hook that intercepts the agent's attempt to exit, runs the tests and type checks, and hands the task back if they fail; the `/goal` evaluator does a similar job by checking the condition each time Claude tries to stop.
-- Start with ReAct (reason, then act). It is the best-documented loop shape and the base most frameworks build on. Tree search, debate and multi-agent voting are worth their complexity only once ReAct has clearly hit a wall on your task.
-- Most production failures come from a missing stop condition, an underspecified goal, a session that ran too long without a reset, or no cost controls. Very few come from the model not being capable enough.
+Models tend to declare victory when they feel finished, whether or not the criteria are met, so something outside the model has to check. In Claude Code that can be a stop hook that intercepts the agent's attempt to exit, runs the tests and type checks, and hands the task back if they fail; the `/goal` evaluator does a similar job by checking the condition each time Claude tries to stop.
+
+The usual advice is to start with ReAct (reason, then act), the best-documented loop shape and the base most frameworks build on. Tree search, debate and multi-agent voting are worth their complexity only once ReAct has clearly hit a wall on your task. Write-ups of production failures most often point to a missing stop condition, an underspecified goal, a session that ran too long without a reset, or no cost controls, and less often to the model not being capable enough.
 
 One finding goes against the instinct to write more documentation. An [ETH Zurich study](https://arxiv.org/abs/2602.11988) found that `AGENTS.md`-style context files generally did not raise coding agents' success rates and pushed inference cost up by more than 20%, and LLM-generated ones slightly lowered success. Separately, systems that build and prune their own context as they go, such as [ACE](https://arxiv.org/abs/2510.04618), reported double-digit gains on agent benchmarks. The two studies use different setups, so the numbers do not compare directly, but both suggest that auto-generated repo overviews and boilerplate style guides mostly add noise. Context has to keep earning its place, and context written once and left alone goes stale.
 
 ## Why the loop should outlast the model
 
-At the time of writing, the top of the leaderboard was changing hands every few weeks between Anthropic, OpenAI and Google, with open-weight models such as Kimi K3 close behind (more on that in [the Kimi K3 piece](/insights/kimi-k3-local-model-ecosystem/)). A harness tied closely to one model's quirks breaks each time that happens. One built around checkable goals, stop checks and clean resets keeps working when you swap the model underneath.
+In July 2026 the top of the leaderboard was changing hands every few weeks between Anthropic, OpenAI and Google, with open-weight models such as Kimi K3 close behind (more on that in [the Kimi K3 piece](/insights/kimi-k3-local-model-ecosystem/)). A harness tied closely to one model's quirks breaks each time that happens. One built around checkable goals, stop checks and clean resets keeps working when you swap the model underneath.
 
 ## Skills
 
@@ -67,3 +61,5 @@ Leaving out framework-specific names, the practices that come up again and again
 - Review the output yourself. Better orchestration does not remove the need for it. Even the best coding agents still fail on a real share of tasks, and the worrying failures are subtle bugs that pass type checks and tests, which automated verification cannot catch by definition.
 
 None of the four layers replaced the one below it. Prompts still matter, context still needs curating, and harnesses still need sensible tool boundaries. Loop engineering adds one thing: designing the agent's whole path across many turns and resets, with a goal it can check, something that stops it declaring victory early, and a reset before its context goes stale.
+
+What this post cannot say is how long a given loop can run unattended before it needs a person. That depends on the task and has to be measured on your own work.

@@ -18,15 +18,7 @@ When Nvidia agreed to buy Hugging Face in September, its [announcement](https://
 
 ## Names as devotion
 
-Apple named the Lisa, its first computer with a graphical interface, after Steve Jobs's daughter, born in 1978, the year the project started. Josh Wardle built a word-guessing game for his partner Palak Shah because she loved that kind of puzzle, then named it after his own surname: Wordle.
-
 Baidu takes its name from a Song-dynasty poem, Xin Qiji's *Green Jade Cup: Lantern Festival Night*, written about 850 years ago. Its closing lines run roughly: "I searched for her a thousand times in the crowd; suddenly, turning back, there she was, where the lantern light was fading." Robin Li picked the name because that is what a search engine does: it keeps looking for the thing you're after.
-
-## Names as an answer to doubt
-
-SpaceX named its capsule Dragon after "Puff the Magic Dragon", the 1963 folk song, because critics treated a private company reaching orbit as a fantasy.
-
-Tesla wanted Model S, Model E and Model X. Ford held the trademark on "Model E", so Tesla shipped the Model 3 instead, with a logo of three stacked bars that reads as a backwards E. Years later Ford gave its own EV division the name Tesla couldn't use: Model e.
 
 ## Jokes that got promoted
 

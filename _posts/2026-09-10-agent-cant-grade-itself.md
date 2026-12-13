@@ -30,7 +30,7 @@ The same paper also built lightweight detectors from TF-IDF word features and an
 
 A "37% gap between benchmark scores and real-world performance" figure has been circulating in agent-reliability writing all year. Traced back, it comes from a [Kili Technology blog post](https://kili-technology.com/blog/ai-agent-benchmarks), which attributes it to "aggregated enterprise deployment data" with no sample, method or source. Other sites quoting "roughly 37%" are re-citing the same post, not measuring it again.
 
-Numbers that get repeated often enough start to feel verified without ever being checked. I've caught myself doing exactly that, more than once.
+Numbers that get repeated often enough start to feel verified without ever being checked.
 
 ## What's converging instead
 
@@ -44,7 +44,9 @@ Replit, running agents in production, [moved away](https://langchain.com/breakou
 
 ## What this looks like in a small project
 
-The [equity-research pipeline](/insights/fail-closed-equity-research/) I wrote up last month already does a version of most of this, and I built it before reading any of these papers. Its validation module, which the model can't see or influence, works on the same idea as Dogwood's policy separation. Before the pipeline runs, a human sees the assumptions: the one deliberate pause in an otherwise automatic process. Every run also leaves a point-in-time snapshot that is never edited, which is what a durable checkpoint looks like without enterprise tooling around it.
+The [equity-research pipeline](/insights/fail-closed-equity-research/) described in an earlier post already does a version of most of this. Its validation module, which the model can't see or influence, works on the same idea as Dogwood's policy separation. Before the pipeline runs, a human sees the assumptions: the one deliberate pause in an otherwise automatic process. Every run also leaves a point-in-time snapshot that is never edited, which is what a durable checkpoint looks like without enterprise tooling around it.
+
+The division of labour in that project is simple: the model researches and writes the prose, Python produces every number, the validation module can stop the run, and a person approves the assumptions.
 
 ## The question to ask first
 

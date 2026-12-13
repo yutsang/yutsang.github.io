@@ -78,7 +78,7 @@ pip install "mineru[core]<4"
 mineru -p paper.pdf -o out/
 ```
 
-Out comes Markdown with LaTeX formulas, HTML tables and extracted images, plus structured JSON if you want to build on top of it. On the hardest inputs, say a two-column scanned paper with display equations, footnotes and floating figures, MinerU gives the best output of the four by a clear margin: the reading order is right, the formulas are real LaTeX and the tables survive.
+Out comes Markdown with LaTeX formulas, HTML tables and extracted images, plus structured JSON if you want to build on top of it. On the hardest inputs, say a two-column scanned paper with display equations, footnotes and floating figures, MinerU gives the best output of the four in the comparisons published so far: the reading order is right, the formulas are real LaTeX and the tables survive.
 
 Two things used to count against it, and both changed in 2026. Version 3.0 added native DOCX parsing and 3.1 added PPTX and XLSX, so it is no longer PDF-and-images only. And in April 2026 (version 3.1) MinerU moved from AGPL-3.0 to the [MinerU Open Source License](https://github.com/opendatalab/MinerU/blob/master/LICENSE.md), which is Apache 2.0 with extra terms: free commercial use below 100 million monthly active users or USD 20 million monthly revenue, and an obligation to say you use MinerU if you offer an online service built on it. That is far easier to live with than AGPL, but it is not a standard permissive licence, so read it before you embed MinerU in a product. What remains is weight. The first run downloads several models, and although the pipeline backend runs on CPU, you want a GPU for the VLM backend or for any volume.
 
@@ -117,14 +117,20 @@ Where it gives ground is the hardest documents. On dense multi-column scans and 
 | Licence | MIT | Apache-2.0 | Apache-2.0 + extra terms (MinerU Open Source License) | MIT |
 | RAG framework integrations | ✗ | ✗ | Partial (JSON output) | ✓ LangChain, LlamaIndex, Haystack, CrewAI, MCP |
 
-## How I'd choose
+Versions, licences and features are as of July 2026, when this post was written, and may have changed since. The quality notes come from the projects' own documentation and published comparisons; no controlled test on the same documents was run for this post.
+
+## How to choose
 
 These tools complement each other more than they compete.
 
-1. Mostly Office documents and clean digital PDFs, feeding an LLM: MarkItDown alone. One `pip install` and it is done. Send the occasional scan somewhere else.
-2. Technical PDFs, scans, papers, anything with tables and maths, where output quality matters most: MinerU for batch conversion. The GPU and the model downloads are worth it for the output, and since the licence change it is a realistic option for most commercial use too.
-3. The same hard documents, but you want a plain MIT licence, CPU-only deployment, inputs well beyond PDF, or ready-made RAG framework integrations: Docling, accepting a little less table and formula accuracy than MinerU.
-4. Building OCR into a product you ship to customers, or deploying to edge devices: PaddleOCR. Apache-2.0, deployable from server to device, and PP-StructureV3 gets surprisingly close to MinerU-grade parsing.
-5. A general-purpose ingestion service: MarkItDown as the front door for everything digital-native, with PDFs and scans routed to MinerU, Docling or PP-StructureV3 depending on the licence and accuracy trade-off you need. A cheap converter first and a heavy parser only when needed is where most production RAG pipelines end up anyway.
+For mostly Office documents and clean digital PDFs feeding an LLM, MarkItDown alone is enough: one `pip install`, and the occasional scan can go somewhere else.
+
+For technical PDFs, scans and papers with tables and maths, where output quality matters most, MinerU suits batch conversion. The GPU and the model downloads are the cost, and since the licence change it is a realistic option for most commercial use.
+
+For the same hard documents with a plain MIT licence, CPU-only deployment, inputs well beyond PDF or ready-made RAG framework integrations, Docling is the alternative, accepting a little less table and formula accuracy than MinerU.
+
+For OCR built into a product you ship to customers, or deployed to edge devices, PaddleOCR is the usual starting point: Apache-2.0, deployable from server to device, and PP-StructureV3 is Baidu's answer to MinerU-style parsing. How close it gets on your own documents is worth testing rather than assuming.
+
+A general-purpose ingestion service can put MarkItDown at the front for everything digital-native and route PDFs and scans to MinerU, Docling or PP-StructureV3, depending on the licence and accuracy trade-off. Putting a cheap converter first and a heavy parser only where needed is a common pattern.
 
 Whichever you pick, test it on your own documents. Benchmarks in this space are dominated by academic papers and clean reports, and your invoices, forms and fax-quality scans from the 1990s are a different distribution. Twenty representative files and an afternoon of reading the Markdown will tell you more than any leaderboard.

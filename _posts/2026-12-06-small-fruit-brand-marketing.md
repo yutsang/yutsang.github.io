@@ -10,7 +10,7 @@ hero_image: https://ytsang.com/images/insights/marketing-ideas/hero.png
 excerpt: "A small fruit brand with a good product usually stalls on being seen. Ideas sorted into three gates, worked from the cheapest: being remembered, being recognised, and being easy to buy."
 ---
 
-Picture a small fruit brand that has done the hard part. The fruit tastes good, the certificates are on the wall and the packaging is decent. Sales stay flat anyway, because not enough people have heard of it.
+The brand in this post is hypothetical, and the examples come from public sources listed at the end. Picture a small fruit brand that has done the hard part. The fruit tastes good, the certificates are on the wall and the packaging is decent. Sales stay flat anyway, because not enough people have heard of it.
 
 Being seen splits into three gates: people have to remember the brand, recognise it on a shelf or a payment screen, and be able to buy it. They differ in cost. Memory costs the least and is usually the weakest, so start there. Recognition is the base that stops traffic leaking away at checkout. Distribution costs the most and only pays off once the other two are in place. The sections below go in that order.
 
