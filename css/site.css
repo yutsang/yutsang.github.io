@@ -38,6 +38,11 @@
   padding: 0;
 }
 
+/* The hidden attribute must always win over a class that sets display. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }

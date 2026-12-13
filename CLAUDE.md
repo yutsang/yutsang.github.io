@@ -34,3 +34,11 @@ Plain, specific prose. Avoid heavy bold, a heading every few paragraphs, quotabl
 ## Sitemap
 
 `sitemap.xml` is a custom template, not the jekyll-sitemap output. Posts use `updated` (else `date`) for `lastmod`; Home and Writing use the newest post date. Other pages are listed in `_data/sitemap_pages.yml`: add a new page there, and bump its `lastmod` when you edit it. Leave out redirect stubs, 404 and `noindex` pages.
+
+## Hidden elements
+
+`css/v2.css` and `css/site.css` both carry `[hidden] { display: none !important; }`. Keep it. Without it, any class that sets `display` (flex, grid, inline-flex) beats the `hidden` attribute and the element stays visible. That happened twice: the Recommendations filters and the HKEX freshness bar both showed every item at once.
+
+- Show and hide with the `hidden` attribute (`el.hidden = true`), not `style.display`.
+- A page that loads neither stylesheet needs the same line in its own `<style>` (the PBI guide and slides have it).
+- After adding an element that a script hides, check it in the browser: `el.hidden = true; getComputedStyle(el).display` must be `"none"`.
