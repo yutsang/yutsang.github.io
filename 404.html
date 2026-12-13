@@ -9,18 +9,16 @@ sitemap: false
 <head>
 {% include v2-head.html %}
 </head>
-<body>
+<body class="nf">
 {% include v2-top.html nav="" %}
 <main id="main">
-<div class="band"><div class="in narrow">
+<div class="band"><div class="in">
   <h1>Page not found</h1>
-  <p>The page you were looking for has moved or never existed. Try one of these.</p>
-  <ul>
-    <li><a href="/">Home</a></li>
-    <li><a href="/insights/">Writing</a></li>
-    <li><a href="/projects/">Projects</a></li>
-    <li><a href="/about/">About</a></li>
-  </ul>
+  <p class="intro">That address has moved or never existed. Start from <a href="/">Home</a>, <a href="/insights/">Writing</a>, <a href="/projects/">Projects</a> or <a href="/about/">About</a>, or open one of the latest posts below.</p>
+  <div class="head"><h2>Latest writing</h2><a href="/insights/">All writing</a></div>
+  {% assign latest = site.posts | where: "layout", "insight" | slice: 0, 5 %}
+  {% for post in latest %}{% include v2-post-row.html post=post %}
+  {% endfor %}
 </div></div>
 </main>
 {% include v2-foot.html %}

@@ -208,3 +208,8 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 800; margin: 0 0 4px; }
 .pr .thumb { display: block; width: 160px; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 6px; margin: 0 0 10px; }
 .pr .meta { margin: 6px 0 0; }
 .pr .more { margin: 6px 0 0; font-size: 14px; }
+
+/* 404: keep the footer at the bottom of a short page */
+.nf { min-height: 100vh; display: flex; flex-direction: column; }
+.nf main { flex: 1; }
+.nf .intro { margin-bottom: 32px; }
