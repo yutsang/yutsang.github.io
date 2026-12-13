@@ -87,6 +87,8 @@ if net_margin > 1:
     })
 ```
 
+In the source pack, net income divided by revenue is 1.18 (93.9226 over 79.3187, both from `skh_ir_q2_26`, cross-checked against the 6-K), so the gate fires. Nothing was wrong with the extraction: the figures match the filing. The gate exists because a correct number can still be the wrong input to a valuation.
+
 This quarter's run came back `status: review_required`,
 `publication_allowed: false`, and five warnings in total, two of them
 flagging that FY2025 and 1Q2026 data are still preliminary. The report still

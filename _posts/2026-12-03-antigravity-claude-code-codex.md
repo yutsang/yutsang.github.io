@@ -92,14 +92,7 @@ The running cost in the chart is the price at pay-as-you-go rates. Subscribers d
 
 ## What it costs
 
-The main personal plan is US$20 a month at all three, about HK$156. Heavy users have plans from US$100 (about HK$780). Prices below are in US dollars, before tax and card exchange fees.
-
-| Plan | Antigravity | Claude Code | Codex |
-|---|---|---|---|
-| Free | Yes | No | Limited |
-| Main | $20 | $20 | $20 |
-| Heavy use | From $100 | From $100 | From $100 |
-{: .compare}
+The main personal plan is US$20 a month at all three, about HK$156. Heavy users have plans from US$100 (about HK$780). Antigravity has a free plan, Codex a limited free one, and Claude Code has none. Prices are in US dollars, before tax and card exchange fees, and are as they stood in early December 2026 when this post was written; check each pricing page before paying, because they change often.
 
 All three cap how much you can use. When the allowance runs out you wait for it to reset or pay more. None of them promises a number of jobs per month, because what a job consumes depends on how long it runs and how much it reads.
 
