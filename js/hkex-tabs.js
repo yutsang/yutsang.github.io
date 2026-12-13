@@ -35,10 +35,16 @@
 
   /* ---------- shared freshness bar ---------- */
 
-  // Hong Kong market holidays that fall on weekdays (YYYY-MM-DD). Add each year's dates from
-  // HKEX's securities market holiday circular. 2026 is confirmed through 25 December only;
-  // a weekday holiday missing from this list shows as "stale", and the wording says so.
-  var HOLIDAYS = ["2026-12-25"];
+  // Hong Kong market holidays that fall on weekdays (YYYY-MM-DD): full-day closures only.
+  // Half-day sessions (2027-02-05, 2027-12-24, 2027-12-31) trade and publish data as usual, so
+  // they are not listed. Add each year's dates from HKEX's securities market holiday circular.
+  // A weekday holiday missing from this list shows as "stale", and the wording says so.
+  var HOLIDAYS = [
+    "2026-12-25",
+    "2027-01-01", "2027-02-08", "2027-02-09", "2027-03-26", "2027-03-29", "2027-04-05",
+    "2027-05-13", "2027-06-09", "2027-07-01", "2027-09-16", "2027-10-01", "2027-10-08",
+    "2027-12-27"
+  ];
 
   function ms(s) { var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
   function shift(s, n) { return new Date(ms(s) + n * 864e5).toISOString().slice(0, 10); }
