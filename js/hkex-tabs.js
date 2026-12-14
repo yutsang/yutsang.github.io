@@ -57,7 +57,9 @@
     var today = now.toISOString().slice(0, 10);
     var hm = now.getUTCHours() * 100 + now.getUTCMinutes();
     var tradingToday = !isClosed(today);
-    if (tradingToday && hm >= 930 && hm <= 1610) return "live";
+    // During the session the figures are still the previous finished day's. Say "market hours" only
+    // when the data really is that recent; otherwise fall through to the stale checks below.
+    if (tradingToday && hm >= 930 && hm <= 1610 && dataDate && dataDate >= prevTradingDay(today)) return "live";
     // The newest session that has finished by now.
     var expected = tradingToday && hm > 1610 ? today : prevTradingDay(today);
     if (dataDate && dataDate >= expected) {

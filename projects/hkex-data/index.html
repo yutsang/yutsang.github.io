@@ -226,9 +226,9 @@
 
             <!-- Shared freshness panel (one for all three dashboards) -->
             <div class="hkex-fresh">
-                <span class="hkex-state" id="hkex-state-live" style="--c:#b8881f" hidden>Market open: showing the last completed update</span>
-                <span class="hkex-state" id="hkex-state-fresh" style="--c:#2e7d51" hidden>Latest trading day published</span>
-                <span class="hkex-state" id="hkex-state-pending" style="--c:#b8881f" hidden>Latest session not published yet</span>
+                <span class="hkex-state" id="hkex-state-live" style="--c:#b8881f" hidden>Market hours: figures are end-of-day, latest for <span class="hkex-asof"></span></span>
+                <span class="hkex-state" id="hkex-state-fresh" style="--c:#2e7d51" hidden>Latest trading day published: data for <span class="hkex-asof"></span></span>
+                <span class="hkex-state" id="hkex-state-pending" style="--c:#b8881f" hidden>Latest session not published yet: latest data is for <span class="hkex-asof"></span></span>
                 <span class="hkex-state" id="hkex-state-weekend" style="--c:#6b7580" hidden>Weekend: latest data is for <span class="hkex-asof"></span></span>
                 <span class="hkex-state" id="hkex-state-holiday" style="--c:#6b7580" hidden>Market holiday: latest data is for <span class="hkex-asof"></span></span>
                 <span class="hkex-state" id="hkex-state-stale" style="--c:#c14a2b" hidden>Data may be stale: a trading day is missing, or this page does not know about a holiday</span>
@@ -255,7 +255,7 @@
                     <div class="cbbc-tile"><b id="tile-total">—</b><span data-lang="en">total street (units)</span></div>
                     <div class="cbbc-tile"><b id="tile-bullzone">—</b><span data-lang="en">heaviest bull zone</span></div>
                     <div class="cbbc-tile"><b id="tile-bearzone">—</b><span data-lang="en">heaviest bear zone</span></div>
-                    <div class="cbbc-tile"><b id="tile-mce">—</b><span data-lang="en">MCEs today (all ULs)</span></div>
+                    <div class="cbbc-tile"><b id="tile-mce">—</b><span data-lang="en">MCEs on the latest day (all ULs)</span></div>
                 </div>
 
                 <div class="graph-panel" id="cbbc-chart">
@@ -304,7 +304,7 @@
 
                 <div class="graph-panel" style="margin-top:1.25rem">
                     <div class="cbbc-panel-title">
-                        <span data-lang="en">Mandatory call events today · list updated <span id="cbbc-mce-asof">—</span></span>
+                        <span data-lang="en">Mandatory call events on the latest day · list as of <span id="cbbc-mce-asof">—</span></span>
                     </div>
                     <table class="cbbc-mce-table">
                         <thead><tr>
@@ -447,7 +447,7 @@
 
                 <div class="graph-panel" id="ss-top" style="margin-top:1.25rem">
                     <div class="cbbc-panel-title"><span data-lang="en">Highest short-selling ratio (liquidity floor applied)</span></div>
-                    <canvas aria-label="Stocks with the highest short-selling ratio today"></canvas>
+                    <canvas aria-label="Stocks with the highest short-selling ratio on the latest day"></canvas>
                     <div class="graph-tooltip" hidden><div class="graph-tooltip__title"></div><div class="graph-tooltip__meta"></div></div>
                     <div class="graph-hint">
                         <span data-lang="en">Hover for turnover split and last price/change · excludes stocks under HKD 5M total turnover · many top names are index or leveraged ETFs, where ratios near 100% come from market-maker hedging rather than bearish bets</span>
@@ -597,6 +597,6 @@
     <script src="/js/stockconnect-chart.js?v=2"></script>
     <script src="/js/shortselling-chart.js?v=2"></script>
     <script src="/js/marketpulse-chart.js?v=1"></script>
-    <script src="/js/hkex-tabs.js?v=4"></script>
+    <script src="/js/hkex-tabs.js?v=5"></script>
 </body>
 </html>
