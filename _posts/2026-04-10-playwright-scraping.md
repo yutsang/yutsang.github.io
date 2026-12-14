@@ -2,7 +2,7 @@
 layout: insight
 title: "When to Use Playwright for Web Data"
 date: 2026-04-10
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [Tutorial, Engineering]
 permalink: /insights/playwright-scraping/
 thumbnail: terminal
@@ -49,8 +49,15 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
     page = browser.new_page()
-    page.goto("https://example.com/listings", wait_until="networkidle")
-    page.get_by_role("button", name="Accept cookies").click()
+    page.goto("https://example.com/listings")
+
+    # The banner does not appear on every visit, so check that it exists before clicking.
+    accept = page.get_by_role("button", name="Accept cookies")
+    if accept.count() > 0:
+        accept.first.click()
+
+    # Wait for the thing you need, not for the network to go quiet.
+    page.locator(".listing-card").first.wait_for()
 
     for _ in range(5):
         page.keyboard.press("End")
@@ -58,22 +65,28 @@ with sync_playwright() as p:
 
     cards = page.locator(".listing-card")
     for i in range(cards.count()):
-        title = cards.nth(i).locator(".title").inner_text()
-        price = cards.nth(i).locator(".price").inner_text()
+        card = cards.nth(i)
+        title = card.locator(".title").first.inner_text()
+        price = card.locator(".price").first.inner_text()
         print(title, price)
 
     browser.close()
 ```
 
-The JavaScript runs, cookies are handled, and loading more results is a real scroll. Content that appears after hydration is there because the page really hydrated.
+The JavaScript runs, and loading more results is a real scroll. Content that appears after hydration is there because the page really hydrated. Two details in that code matter. Playwright's documentation discourages `wait_until="networkidle"`, because a page with analytics pings or long polling may never go quiet, so the example waits for the first `.listing-card` instead. And a locator that matches several elements raises an error when you call `click()` or `inner_text()` on it, which Playwright calls strict mode, so the example narrows with `.first` or `.nth(i)` first. A cookie banner is the usual case where an unconditional click fails: on a second visit it may simply not be there.
 
 Selenium could do most of this, and people used it for years. Playwright won on practical details. Its locators wait on their own: `page.locator(".price").inner_text()` blocks until the element is attached, visible and stable, which removes the `time.sleep(3)` hacks behind most flaky Selenium runs. Its [user-facing locators](https://playwright.dev/python/docs/locators) (`get_by_role`, `get_by_label`, `get_by_text`) find elements by accessible text and role instead of CSS classes, so a redesign that turns `div.price-v2-new` into `span.listing__price` doesn't break the scraper. For a scraper that runs for months, that saves a lot of maintenance.
 
 Request interception is often a big gain. You can see every network request the page makes, read API responses as JSON, and block images and trackers to save bandwidth:
 
 ```python
-page.route("**/api/listings*", lambda route: route.continue_())
-page.on("response", lambda r: print(r.url) if "api/listings" in r.url else None)
+# Skip images and fonts, which a parser never reads.
+page.route("**/*.{png,jpg,jpeg,gif,webp,woff2}", lambda route: route.abort())
+
+# Read the JSON the page itself fetches, instead of parsing the rendered HTML.
+with page.expect_response("**/api/listings*") as response_info:
+    page.goto("https://example.com/listings")
+data = response_info.value.json()
 ```
 
 Many modern sites are a single-page app calling a REST or GraphQL backend, so instead of parsing rendered HTML you can read the same JSON the page reads.

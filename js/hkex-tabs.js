@@ -14,7 +14,10 @@
   function activate(name) {
     if (TABS.indexOf(name) === -1) name = TABS[0];
     document.querySelectorAll(".hkex-tab").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-tab") === name);
+      var on = btn.getAttribute("data-tab") === name;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
     });
     document.querySelectorAll(".hkex-panel").forEach(function (panel) {
       panel.hidden = panel.getAttribute("data-tab") !== name;
@@ -23,11 +26,27 @@
     window.dispatchEvent(new Event("resize"));
   }
 
-  document.querySelectorAll(".hkex-tab").forEach(function (btn) {
-    btn.addEventListener("click", function () {
+  var tabLinks = Array.prototype.slice.call(document.querySelectorAll(".hkex-tab"));
+  tabLinks.forEach(function (btn, i) {
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
       var name = btn.getAttribute("data-tab");
       activate(name);
       history.replaceState(null, "", "#" + name);
+    });
+    // Arrow keys, Home and End move between tabs, as in the WAI-ARIA tabs pattern.
+    btn.addEventListener("keydown", function (ev) {
+      var to = null;
+      if (ev.key === "ArrowRight") to = (i + 1) % tabLinks.length;
+      else if (ev.key === "ArrowLeft") to = (i + tabLinks.length - 1) % tabLinks.length;
+      else if (ev.key === "Home") to = 0;
+      else if (ev.key === "End") to = tabLinks.length - 1;
+      if (to === null) return;
+      ev.preventDefault();
+      var next = tabLinks[to];
+      activate(next.getAttribute("data-tab"));
+      history.replaceState(null, "", "#" + next.getAttribute("data-tab"));
+      next.focus();
     });
   });
 
@@ -98,6 +117,47 @@
   }
 
   loadFreshness(false).catch(function () { setMeta("fail"); });
+
+  /* ---------- text summaries and load-failure notice ----------
+     The charts are canvas drawings, so each dashboard also gets a plain-text line built from its
+     headline tiles. If the tiles never fill in, they say "n/a" and a notice explains why. */
+  function summarise() {
+    var filled = 0, empty = 0;
+    document.querySelectorAll(".hkex-panel").forEach(function (panel) {
+      var parts = [];
+      panel.querySelectorAll(".cbbc-tile").forEach(function (tile) {
+        var v = tile.querySelector("b"), l = tile.querySelector("span");
+        if (!v || !l) return;
+        var val = v.textContent.trim();
+        if (!val || val === "\u2014" || val === "n/a") { empty++; return; }
+        filled++;
+        parts.push(l.textContent.trim() + ": " + val);
+      });
+      var sum = panel.querySelector(".hkex-summary");
+      if (sum && parts.length) {
+        var d = document.querySelector(".hkex-asof");
+        sum.textContent = "Text version" + (d && d.textContent ? ", data for " + d.textContent : "") + ". " + parts.join("; ") + ".";
+      }
+    });
+    return { filled: filled, empty: empty };
+  }
+  var tries = 0;
+  var poll = setInterval(function () {
+    tries++;
+    var r = summarise();
+    if (r.empty === 0 && r.filled > 0) { clearInterval(poll); return; }
+    if (tries >= 12) {
+      clearInterval(poll);
+      if (r.empty > 0) {
+        document.querySelectorAll(".cbbc-tile b").forEach(function (b) {
+          if (b.textContent.trim() === "\u2014") b.textContent = "n/a";
+        });
+        var err = document.getElementById("hkex-load-error");
+        if (err) err.hidden = false;
+      }
+    }
+  }, 1000);
+  window.addEventListener("hkex:refresh-all", function () { setTimeout(summarise, 2500); });
 
   var rb = document.getElementById("hkex-refresh");
   if (rb) rb.addEventListener("click", function () {

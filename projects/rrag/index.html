@@ -139,6 +139,7 @@ description: "The link graph of rrag, an Obsidian wiki that a Claude agent compi
 <div class="band"><div class="in">
   <h1>rrag</h1>
   <p class="intro">A wiki that a Claude agent writes and maintains from my notes, with its link graph below</p>
+  <p class="meta">Page last edited 14 December 2026.</p>
 <div class="sec">
         <div class="graph-wrap">
             <header class="section-head">
@@ -195,6 +196,12 @@ description: "The link graph of rrag, an Obsidian wiki that a Claude agent compi
                 </p>
             </noscript>
 
+            <div class="about-prose" id="rrag-hubs">
+                <h3>Most linked pages</h3>
+                <p id="rrag-hubs-text">At the 2026-12-07 rebuild the wiki had 107 pages and 494 cross-references. The pages with the most links were financial-ratios (28), linear-regression (25), behavioral-economics (23), newsvendor-problem (23), npv (22), optimization (20), revenue-management (19) and balanced-scorecard (18).</p>
+                <p id="rrag-example-text">For example, financial-ratios is linked to 28 other pages, including Data Envelopment Analysis (DEA), balanced-scorecard, behavioral-economics and benfords-law. The agent added those links as it wrote each page.</p>
+            </div>
+
             <div class="graph-stats" id="rrag-stats" style="display:none">
                 <div class="graph-stat"><b data-stat="pages"></b><span data-lang="en">wiki pages</span></div>
                 <div class="graph-stat"><b data-stat="links"></b><span data-lang="en">cross-references</span></div>
@@ -205,6 +212,6 @@ description: "The link graph of rrag, an Obsidian wiki that a Claude agent compi
 </div></div>
 </main>
 {% include v2-foot.html %}
-    <script src="/js/rrag-graph.js?v=2"></script>
+    <script src="/js/rrag-graph.js?v=3"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 layout: insight
 title: "Antigravity, Claude Code and Codex: Three AIs That Write Programs for You"
 date: 2026-12-03
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [AI, Agents, Engineering]
 permalink: /insights/antigravity-claude-code-codex/
 thumbnail: https://ytsang.com/images/insights/coding-agents/thumb.png
@@ -30,7 +30,7 @@ A coding agent takes over that legwork. You point it at a folder. It reads what 
 
 <figure>
   <img decoding="async" src="/images/insights/coding-agents/flow-en.svg" width="520" height="544" alt="Five steps: you ask, it reads your files, it builds, it tests and fixes errors, you check">
-  <figcaption>Roughly how one request travels from you and back</figcaption>
+  <figcaption>A simplified path. The three tools differ in how much they ask you to approve along the way.</figcaption>
 </figure>
 
 All three understand pictures and PDFs, so a hand-drawn sketch or a photo of an old menu can serve as a reference. They run on Mac, Windows and Linux, and you can check progress from your phone. Paying users can also hand work to the cloud, where it carries on with your own computer switched off.
@@ -65,13 +65,40 @@ On paid plans it can draw, which is handy when a web page needs a banner, and yo
 
 Side by side, the differences you would notice are these. Video means watching a clip you give it, control apps means operating other programs, and "not found" means the official documents do not mention it.
 
-| | Antigravity | Claude Code | Codex |
-|---|---|---|---|
-| Video | Yes | Not found | Not found |
-| Pictures | Yes | Not built in | Paid |
-| Voice | Two-way talk | Speak to type | Two-way, paid |
-| Control apps | Not found | Yes | Some regions |
-{: .compare}
+<table class="compare">
+<caption>Features of Antigravity, Claude Code and Codex, from their official documents</caption>
+<thead><tr>
+<th scope="col">Feature</th>
+<th scope="col">Antigravity</th>
+<th scope="col">Claude Code</th>
+<th scope="col">Codex</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">Video</th>
+<td>Yes</td>
+<td>Not found</td>
+<td>Not found</td>
+</tr>
+<tr>
+<th scope="row">Pictures</th>
+<td>Yes</td>
+<td>Not built in</td>
+<td>Paid</td>
+</tr>
+<tr>
+<th scope="row">Voice</th>
+<td>Two-way talk</td>
+<td>Speak to type</td>
+<td>Two-way, paid</td>
+</tr>
+<tr>
+<th scope="row">Control apps</th>
+<td>Not found</td>
+<td>Yes</td>
+<td>Some regions</td>
+</tr>
+</tbody></table>
 
 ## Test scores
 
@@ -79,10 +106,10 @@ Each company's own figures use different questions and scoring, so they are hard
 
 <figure>
   <img decoding="async" src="/images/insights/coding-agents/scores-en.svg" width="520" height="489" alt="Antigravity 58.6, 30 minutes, US$6.86. Claude Code 58.5, 53 minutes, US$15.47. Codex 53.5, 25 minutes, US$5.12.">
-  <figcaption>Each tool at its highest-scoring setting</figcaption>
+  <figcaption>Each tool at its highest-scoring setting. This post did not record which model version or setting sat behind each score, so the linked results page is the place to check.</figcaption>
 </figure>
 
-Antigravity scores 58.6 and Claude Code 58.5, as good as level. Codex has 53.5, about five points behind, and is both the quickest and the cheapest to run. Claude Code pays for its score here, with 53 minutes a task on average and more than twice the computing cost of Antigravity. On changing existing programs alone, Claude Code gets 49, against 43 for Antigravity and 42 for Codex.
+These are the scores shown at the time of writing, in early December 2026, and the results page has moved on since. Antigravity scores 58.6 and Claude Code 58.5, as good as level. Codex has 53.5, about five points behind, and is both the quickest and the cheapest to run. Claude Code pays for its score here, with 53 minutes a task on average and more than twice the computing cost of Antigravity. On changing existing programs alone, Claude Code gets 49, against 43 for Antigravity and 42 for Codex.
 
 Those are the top-scoring settings. One notch down in reasoning effort, scores slip only a little while time and cost fall a lot. Claude Code then gets 58.2 in 31 minutes for US$7.51, and Codex 53.1 in 17 minutes for US$3.20. The data has just one setting for Antigravity's best model.
 
@@ -92,7 +119,7 @@ The running cost in the chart is the price at pay-as-you-go rates. Subscribers d
 
 ## What it costs
 
-The main personal plan is US$20 a month at all three, about HK$156. Heavy users have plans from US$100 (about HK$780). Antigravity has a free plan, Codex a limited free one, and Claude Code has none. Prices are in US dollars, before tax and card exchange fees, and are as they stood in early December 2026 when this post was written; check each pricing page before paying, because they change often.
+Prices and plan details in this section are as they stood on 3 December 2026, and vendors change them often. The main personal plan is US$20 a month at all three, about HK$156. Heavy users have plans from US$100 (about HK$780). Antigravity has a free plan, Codex a limited free one, and Claude Code has none. Prices are in US dollars, before tax and card exchange fees, and are as they stood in early December 2026 when this post was written; check each pricing page before paying, because they change often.
 
 All three cap how much you can use. When the allowance runs out you wait for it to reset or pay more. None of them promises a number of jobs per month, because what a job consumes depends on how long it runs and how much it reads.
 
@@ -105,6 +132,8 @@ Codex and Antigravity's desktop app keep commands inside a restricted area calle
 No protection is complete. On a first try, give it a new, empty folder to work in, keep a separate copy of anything important, and read permission prompts before approving them.
 
 ## Privacy, and using them in Hong Kong
+
+The region lists and privacy terms below are as they stood on 3 December 2026. Check the vendor pages in Sources before relying on them.
 
 Region first. Google's list for Antigravity includes Hong Kong and Macau, for users aged 18 or over. Neither place is on the official lists of Anthropic or OpenAI, and OpenAI states that use from an unlisted place may get an account blocked or suspended. Readers in Hong Kong should weigh this before paying.
 

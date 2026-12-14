@@ -2,7 +2,7 @@
 layout: insight
 title: "Common AI Agent Patterns"
 date: 2026-04-08
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [AI, Agents, Tutorial]
 permalink: /insights/ai-agents-overview/
 thumbnail: sparkles
@@ -30,14 +30,25 @@ These are the patterns from Anthropic's post.
 One model, a handful of tools, and a loop that runs until the model stops calling tools. This covers most useful agent behaviour.
 
 ```
-while True:
+MAX_STEPS = 20          # hard cap on model calls
+MAX_SECONDS = 120       # wall-clock limit for the whole run
+MAX_COST_USD = 1.00     # stop when the running cost passes this
+
+start, cost = time.monotonic(), 0.0
+for step in range(MAX_STEPS):
     response = llm.call(messages, tools=tools)
+    cost += response.cost_usd
     if not response.tool_calls:
         return response.text
+    if time.monotonic() - start > MAX_SECONDS or cost > MAX_COST_USD:
+        break
     for call in response.tool_calls:
-        result = run_tool(call)
+        result = run_tool(call, timeout=30)
         messages.append({"role": "tool", "content": result})
+raise RuntimeError("agent stopped at a limit before finishing")
 ```
+
+The loop is pseudocode. `llm.call` and `run_tool` stand in for your model client and tool runner, and `cost_usd` for however you compute cost from the token counts the API returns. The caps matter more than they look: an agent that keeps calling tools without converging is the usual way a loop becomes expensive, and without a step limit, a time limit and a cost limit nothing else stops it.
 
 Coding agents such as Claude Code and Cursor's Agent mode follow the same shape, with a carefully chosen set of tools.
 
@@ -65,15 +76,64 @@ Anthropic's own advice is to use the simplest pattern that works and add complex
 
 There are a lot of agent frameworks. These were the main ones when this post was first written, in April 2026, and the list changes quickly:
 
-| Framework | Maintainer | Strengths | When to use |
-| --- | --- | --- | --- |
-| [LangGraph](https://www.langchain.com/langgraph) | LangChain | Explicit state graphs, good observability | Production agents where you need to debug every transition |
-| [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) | Anthropic | Same harness as Claude Code, built-in file, shell and web tools | Coding agents, dev workflows, anything Claude-first |
-| [OpenAI Agents SDK](https://platform.openai.com/docs/guides/agents) | OpenAI | Handoffs, guardrails, built-in tracing, small footprint | OpenAI-based systems, production with compliance needs |
-| [CrewAI](https://www.crewai.com/) | CrewAI | Role-based multi-agent, fast prototyping | Content pipelines and research, when multiple agents genuinely help |
-| [Microsoft Agent Framework](https://devblogs.microsoft.com/foundry/introducing-microsoft-agent-framework-the-open-source-engine-for-agentic-ai-apps/) | Microsoft | Successor to AutoGen and Semantic Kernel, Python and .NET | Microsoft and Azure shops; AutoGen users should migrate here |
-| [Pydantic AI](https://ai.pydantic.dev/) | Pydantic | Type-safe agents built on Pydantic models | Python teams that already use Pydantic |
-| [smolagents](https://huggingface.co/docs/smolagents/index) | Hugging Face | Tiny and minimal, code as action | When you want to be able to read your agent's whole source |
+<table>
+<caption>Agent frameworks as listed in April 2026</caption>
+<thead><tr>
+<th scope="col">Framework</th>
+<th scope="col">Maintainer</th>
+<th scope="col">Strengths</th>
+<th scope="col">When to use</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row"><a href="https://www.langchain.com/langgraph">LangGraph</a></th>
+<td>LangChain</td>
+<td>Explicit state graphs, good observability</td>
+<td>Production agents where you need to debug every transition</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a></th>
+<td>Anthropic</td>
+<td>Same harness as Claude Code, built-in file, shell and web tools</td>
+<td>Coding agents, dev workflows, anything Claude-first</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://platform.openai.com/docs/guides/agents">OpenAI Agents SDK</a></th>
+<td>OpenAI</td>
+<td>Handoffs, guardrails, built-in tracing, small footprint</td>
+<td>OpenAI-based systems, production with compliance needs</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://www.crewai.com/">CrewAI</a></th>
+<td>CrewAI</td>
+<td>Role-based multi-agent, fast prototyping</td>
+<td>Content pipelines and research, when multiple agents genuinely help</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://devblogs.microsoft.com/foundry/introducing-microsoft-agent-framework-the-open-source-engine-for-agentic-ai-apps/">Microsoft Agent Framework</a></th>
+<td>Microsoft</td>
+<td>Successor to AutoGen and Semantic Kernel, Python and .NET</td>
+<td>Microsoft and Azure shops; AutoGen users should migrate here</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://ai.pydantic.dev/">Pydantic AI</a></th>
+<td>Pydantic</td>
+<td>Type-safe agents built on Pydantic models</td>
+<td>Python teams that already use Pydantic</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://huggingface.co/docs/smolagents/index">smolagents</a></th>
+<td>Hugging Face</td>
+<td>Tiny and minimal, code as action</td>
+<td>When you want to be able to read your agent's whole source</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://google.github.io/adk-docs/">Agent Development Kit (ADK)</a></th>
+<td>Google</td>
+<td>Open-source, code-first toolkit for building, evaluating and deploying agents, with versions in several programming languages</td>
+<td>Teams already building on Google's models or cloud</td>
+</tr>
+</tbody></table>
 
 The model vendors' own SDKs are strong. OpenAI, Anthropic and Google all ship one, so if you use one vendor, starting with its SDK is reasonable. And using no framework is still a reasonable answer: the loop above is short enough to write by hand, and for simple cases a framework only adds overhead.
 
@@ -89,7 +149,7 @@ Sub-agents are built in. The `Task` tool starts a separate Claude instance with 
 
 Later versions added file-based memory, where Claude writes Markdown notes that persist across sessions, and skills, folders of instructions the model loads when a task calls for them. Both replace glue code that teams used to write themselves. If you build on Claude, reading the SDK is the quickest way to see what a good agent loop looks like, including what it leaves out.
 
-On the open-source side, [OpenHands](https://github.com/All-Hands-AI/OpenHands) is the most complete general software-engineering agent to study. It runs every action inside a Docker sandbox, works with any model that supports tool use, and has regularly been among the top open-source entries on [SWE-bench Verified](https://www.swebench.com/). It also has far more moving parts than a loop you write yourself. [Aider](https://aider.chat/) and [Cline](https://github.com/cline/cline) are simpler options for pair programming in the terminal and in VS Code.
+On the open-source side, [OpenHands](https://github.com/All-Hands-AI/OpenHands) is the most complete general software-engineering agent to study. It runs every action inside a Docker sandbox, works with any model that supports tool use, and has appeared among the open-source entries on the [SWE-bench Verified](https://www.swebench.com/) leaderboard. I have not checked the current standings, which change often. It also has far more moving parts than a loop you write yourself. [Aider](https://aider.chat/) and [Cline](https://github.com/cline/cline) are simpler options for pair programming in the terminal and in VS Code.
 
 ## What "agent chaining" can mean
 
@@ -105,7 +165,7 @@ If you want to run agents on open-weight models for cost or privacy reasons, too
 
 ## Where agents are doing real work
 
-Coding is by far the most mature area. [Claude Code](https://code.claude.com/docs/en/overview), [Cursor](https://www.cursor.com/), [Aider](https://aider.chat/), [Devin](https://devin.ai/), OpenHands and others close real tickets end to end: they read the repository, edit files, run tests and open pull requests. The best score on [SWE-bench](https://www.swebench.com/) was about 2% in late 2023 on the full test set. By early 2026 the top agents passed more than 70% of the smaller, human-checked Verified set. The two sets differ, so the comparison is rough, but the jump is real.
+Coding is by far the most mature area. [Claude Code](https://code.claude.com/docs/en/overview), [Cursor](https://www.cursor.com/), [Aider](https://aider.chat/), [Devin](https://devin.ai/), OpenHands and others close real tickets end to end: they read the repository, edit files, run tests and open pull requests. The best score on [SWE-bench](https://www.swebench.com/) was about 2% in late 2023 on the full test set. By early 2026 the top agents passed more than 70% of the smaller, human-checked Verified set, going by the leaderboard when this post was written in April 2026; check the SWE-bench site for current scores. The two sets differ, so the comparison is rough, but the jump is real.
 
 Deep research is the second. Agents that browse, read and write a long report over tens of minutes, such as OpenAI's Deep Research and Google's Gemini Deep Research, are useful for market scans, literature reviews and early due diligence. The report is rarely final, but it can turn an afternoon of searching into twenty minutes of checking.
 
@@ -128,6 +188,8 @@ Multi-agent orchestration is often premature. If one well-prompted agent with go
 What is still unresolved is how to tell, before building anything, whether a task needs an agent at all. The practical test is whether a fixed workflow fails on a sample of real tasks, and no benchmark answers that for you.
 
 Since most LLM interfaces now come with tools, the more useful design question is usually which tools a system should have, not whether it should be called an agent.
+
+Related posts: [the loop engineering notes](/insights/loop-engineering-agent-stack/), [the prompt engineering guide](/insights/prompt-engineering-guide/), [the RAG guide](/insights/understanding-rag/) and [why an agent cannot grade itself](/insights/agent-cant-grade-itself/).
 
 ## Further reading
 

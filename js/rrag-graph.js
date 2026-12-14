@@ -47,6 +47,25 @@
       stats.querySelector("[data-stat=updated]").textContent = data.generated;
       stats.style.display = "";
     }
+    // Text version of the same data, for readers who cannot use the canvas. It replaces the
+    // snapshot written into the page, so the two cannot disagree after a rebuild.
+    var order = data.nodes.map(function (n, i) { return i; }).sort(function (a, b) { return data.nodes[b].deg - data.nodes[a].deg; });
+    var ht = document.getElementById("rrag-hubs-text");
+    if (ht) {
+      var list = order.slice(0, 8).map(function (i) { return data.nodes[i].id + " (" + data.nodes[i].deg + ")"; });
+      ht.textContent = "At the " + data.generated + " rebuild the wiki had " + data.nodes.length + " pages and " + data.links.length +
+        " cross-references. The pages with the most links were " + list.slice(0, -1).join(", ") + " and " + list[list.length - 1] + ".";
+    }
+    var et = document.getElementById("rrag-example-text");
+    if (et && order.length) {
+      var hub = order[0], names = [];
+      data.links.forEach(function (l) {
+        var o = l[0] === hub ? l[1] : (l[1] === hub ? l[0] : -1);
+        if (o >= 0 && names.length < 4) names.push(data.nodes[o].id);
+      });
+      et.textContent = "For example, " + data.nodes[hub].id + " is linked to " + data.nodes[hub].deg + " other pages, including " +
+        names.slice(0, -1).join(", ") + " and " + names[names.length - 1] + ". The agent added those links as it wrote each page.";
+    }
 
     // Seed each group in its own angular sector so clusters read immediately
     var groups = {};

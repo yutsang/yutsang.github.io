@@ -176,6 +176,9 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
             padding: 0.7rem 0.25rem; margin-bottom: -1px;
             border-bottom: 2px solid transparent; cursor: pointer;
         }
+        .hkex-tab { text-decoration: none; display: inline-block; }
+        .hkex-tab:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+        .hkex-summary { font-size: 0.875rem; color: var(--color-text-muted); margin: 0.75rem 0; max-width: 62rem; }
         .hkex-tab + .hkex-tab { margin-left: 1.25rem; }
         .hkex-tab:hover { color: var(--color-text); }
         .hkex-tab.is-active { color: var(--color-text); border-bottom-color: var(--color-accent); }
@@ -192,9 +195,13 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
 <main id="main">
 <div class="band"><div class="in">
   <h1>HKEX Market Data</h1>
-  <p class="intro">CBBC street distribution, southbound Stock Connect flow, short-selling ratio and market breadth, rebuilt each trading day from files HKEX publishes</p>
+  <p class="intro">CBBC (callable bull/bear contract) street distribution, southbound Stock Connect flow, short-selling ratio and market breadth, rebuilt each trading day from files HKEX publishes</p>
+  <p class="meta">Page last edited 14 December 2026.</p>
 <div class="sec">
         <div class="graph-wrap">
+
+            <noscript><p class="hkex-summary">These dashboards draw their charts with JavaScript. The numbers behind them are public daily files: <a href="/data/cbbc-latest.json">CBBC</a>, <a href="/data/shortselling-latest.json">short selling</a>, <a href="/data/marketpulse-latest.json">market pulse</a>, and the <a href="https://github.com/yutsang/yutsang.github.io/tree/main/data">full data folder on GitHub</a>.</p></noscript>
+            <p class="hkex-summary" id="hkex-load-error" hidden>Some figures did not load, so the tiles below may show &ldquo;n/a&rdquo;. Try Refresh all, or read the raw files in the <a href="https://github.com/yutsang/yutsang.github.io/tree/main/data">data folder on GitHub</a>.</p>
 
             <!-- Shared freshness panel (one for all three dashboards) -->
             <div class="hkex-fresh">
@@ -206,28 +213,29 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
                 <span class="hkex-state" id="hkex-state-stale" style="--c:#c14a2b" hidden>Data may be stale: a trading day is missing, or this page does not know about a holiday</span>
                 <span>
                     <span id="hkex-meta-wait">Checking the latest data date…</span>
-                    <span id="hkex-meta-ok" hidden>Data for <span class="hkex-asof"></span> · pipeline ran <span class="hkex-generated"></span></span>
+                    <span id="hkex-meta-ok" hidden>Data for <span class="hkex-asof"></span> (a Hong Kong date, see the <a href="#cbbc-timing">data timing</a> table) · pipeline ran <span class="hkex-generated"></span> UTC</span>
                     <span id="hkex-meta-fail" hidden>Data date unavailable</span>
                 </span>
                 <button type="button" class="hkex-refresh-btn" id="hkex-refresh"><span data-lang="en">↻ Refresh all</span></button>
             </div>
 
             <!-- Tab bar -->
-            <div class="hkex-tabbar" role="tablist">
-                <button type="button" class="hkex-tab is-active" data-tab="cbbc" role="tab"><span data-lang="en">CBBC Street Map</span></button>
-                <button type="button" class="hkex-tab" data-tab="stock-connect" role="tab"><span data-lang="en">Stock Connect</span></button>
-                <button type="button" class="hkex-tab" data-tab="short-selling" role="tab"><span data-lang="en">Short-Selling Ratio</span></button>
-                <button type="button" class="hkex-tab" data-tab="market-pulse" role="tab"><span data-lang="en">Market Pulse</span></button>
+            <div class="hkex-tabbar" role="tablist" aria-label="Dashboards">
+                <a href="#cbbc" class="hkex-tab is-active" data-tab="cbbc" role="tab" id="tab-btn-cbbc" aria-controls="tab-cbbc" aria-selected="true" tabindex="0"><span data-lang="en">CBBC Street Map</span></a>
+                <a href="#stock-connect" class="hkex-tab" data-tab="stock-connect" role="tab" id="tab-btn-stock-connect" aria-controls="tab-stock-connect" aria-selected="false" tabindex="-1"><span data-lang="en">Stock Connect</span></a>
+                <a href="#short-selling" class="hkex-tab" data-tab="short-selling" role="tab" id="tab-btn-short-selling" aria-controls="tab-short-selling" aria-selected="false" tabindex="-1"><span data-lang="en">Short-Selling Ratio</span></a>
+                <a href="#market-pulse" class="hkex-tab" data-tab="market-pulse" role="tab" id="tab-btn-market-pulse" aria-controls="tab-market-pulse" aria-selected="false" tabindex="-1"><span data-lang="en">Market Pulse</span></a>
             </div>
 
             <!-- ============================= CBBC TAB ============================= -->
-            <div class="hkex-panel" id="tab-cbbc" data-tab="cbbc">
+            <div class="hkex-panel" id="tab-cbbc" data-tab="cbbc" role="tabpanel" aria-labelledby="tab-btn-cbbc">
+                <p class="hkex-summary" id="sum-cbbc" aria-live="polite"></p>
                 <div class="cbbc-tiles">
                     <div class="cbbc-tile"><b id="tile-bullpct">—</b><span data-lang="en">bull share of street</span><div class="gauge" id="tile-gauge"></div></div>
                     <div class="cbbc-tile"><b id="tile-total">—</b><span data-lang="en">total street (units)</span></div>
                     <div class="cbbc-tile"><b id="tile-bullzone">—</b><span data-lang="en">heaviest bull zone</span></div>
                     <div class="cbbc-tile"><b id="tile-bearzone">—</b><span data-lang="en">heaviest bear zone</span></div>
-                    <div class="cbbc-tile"><b id="tile-mce">—</b><span data-lang="en">MCEs on the latest day (all ULs)</span></div>
+                    <div class="cbbc-tile"><b id="tile-mce">—</b><span data-lang="en">mandatory call events (MCEs) on the latest day, all underlyings</span></div>
                 </div>
 
                 <div class="graph-panel" id="cbbc-chart">
@@ -293,7 +301,7 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
                 </div>
 
                 <div class="graph-panel" style="margin-top:1.25rem">
-                    <div class="cbbc-panel-title"><span data-lang="en">CBBC data timing</span></div>
+                    <div class="cbbc-panel-title" id="cbbc-timing"><span data-lang="en">CBBC data timing</span></div>
                     <table class="cbbc-schedule">
                         <thead><tr>
                             <th><span data-lang="en">Dataset</span></th>
@@ -303,12 +311,12 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
                         <tbody>
                             <tr>
                                 <td><span data-lang="en">Outstanding (street)</span></td>
-                                <td><span data-lang="en">Once daily, ~06:15 HKT</span></td>
+                                <td><span data-lang="en">Once daily, about 06:15 Hong Kong time (HKT)</span></td>
                                 <td><span data-lang="en">Always reflects the previous trading day, so it is most out of date late in the session.</span></td>
                             </tr>
                             <tr>
                                 <td><span data-lang="en">MCE (call) list</span></td>
-                                <td><span data-lang="en">Intraday; 30–60 min lag</span></td>
+                                <td><span data-lang="en">Intraday; 30 to 60 minutes behind</span></td>
                                 <td><span data-lang="en">Official times are the issuer announcements on HKEXnews.</span></td>
                             </tr>
                         </tbody>
@@ -323,7 +331,8 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
             </div>
 
             <!-- ======================= STOCK CONNECT TAB ======================== -->
-            <div class="hkex-panel" id="tab-stock-connect" data-tab="stock-connect" hidden>
+            <div class="hkex-panel" id="tab-stock-connect" data-tab="stock-connect" role="tabpanel" aria-labelledby="tab-btn-stock-connect" hidden>
+                <p class="hkex-summary" id="sum-stock-connect" aria-live="polite"></p>
                 <div class="cbbc-tiles">
                     <div class="cbbc-tile"><b id="tile-scnet">—</b><span data-lang="en">southbound net (latest day)</span></div>
                     <div class="cbbc-tile"><b id="tile-scbuy">—</b><span data-lang="en">buy turnover</span></div>
@@ -346,7 +355,7 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
 
                 <div class="cbbc-grid2" style="margin-top:1.25rem">
                     <div class="graph-panel" id="sc-exchange">
-                        <div class="cbbc-panel-title"><span data-lang="en">Latest day by exchange (SSE vs SZSE)</span></div>
+                        <div class="cbbc-panel-title"><span data-lang="en">Latest day by exchange (Shanghai SSE vs Shenzhen SZSE)</span></div>
                         <canvas aria-label="Southbound buy/sell by exchange, latest day"></canvas>
                         <div class="graph-tooltip" hidden><div class="graph-tooltip__title"></div><div class="graph-tooltip__meta"></div></div>
                     </div>
@@ -397,7 +406,8 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
             </div>
 
             <!-- ======================= SHORT-SELLING TAB ========================= -->
-            <div class="hkex-panel" id="tab-short-selling" data-tab="short-selling" hidden>
+            <div class="hkex-panel" id="tab-short-selling" data-tab="short-selling" role="tabpanel" aria-labelledby="tab-btn-short-selling" hidden>
+                <p class="hkex-summary" id="sum-short-selling" aria-live="polite"></p>
                 <div class="cbbc-tiles">
                     <div class="cbbc-tile">
                         <b id="tile-ssratio">—</b><span data-lang="en">market short-selling ratio</span>
@@ -452,7 +462,8 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
             </div>
 
             <!-- ========================= MARKET PULSE TAB ========================= -->
-            <div class="hkex-panel" id="tab-market-pulse" data-tab="market-pulse" hidden>
+            <div class="hkex-panel" id="tab-market-pulse" data-tab="market-pulse" role="tabpanel" aria-labelledby="tab-btn-market-pulse" hidden>
+                <p class="hkex-summary" id="sum-market-pulse" aria-live="polite"></p>
                 <div class="cbbc-tiles">
                     <div class="cbbc-tile">
                         <b id="tile-mpratio">—</b><span data-lang="en">advance/decline ratio</span>
@@ -533,10 +544,10 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
 </div></div>
 </main>
 {% include v2-foot.html %}
-    <script src="/js/cbbc-chart.js?v=4"></script>
+    <script src="/js/cbbc-chart.js?v=5"></script>
     <script src="/js/stockconnect-chart.js?v=3"></script>
     <script src="/js/shortselling-chart.js?v=3"></script>
     <script src="/js/marketpulse-chart.js?v=2"></script>
-    <script src="/js/hkex-tabs.js?v=5"></script>
+    <script src="/js/hkex-tabs.js?v=6"></script>
 </body>
 </html>

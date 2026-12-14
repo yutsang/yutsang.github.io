@@ -487,6 +487,9 @@
     var body = $("cbbc-mce-body");
     if (!body) return;
     body.innerHTML = "";
+    if (!DATA.mce.items.length) {
+      body.innerHTML = '<tr><td colspan="4">No mandatory call events were listed for the latest day.</td></tr>';
+    }
     DATA.mce.items.slice(0, 14).forEach(function (it) {
       var tr = document.createElement("tr");
       var side = it[4] === "Bull";

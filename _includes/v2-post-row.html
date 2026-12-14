@@ -1,5 +1,6 @@
 {%- assign p = include.post -%}
-{%- assign ex_en = p.excerpt | strip_html | strip_newlines | strip | split: ". " | first | strip -%}{%- assign ex_last = ex_en | slice: -1 -%}{%- if ex_last != "." and ex_last != "?" and ex_last != "!" -%}{%- assign ex_en = ex_en | append: "." -%}{%- endif -%}
+{%- assign ex_en = p.excerpt | strip_html | strip_newlines | replace: "**", "" | strip -%}{%- assign ex_last = ex_en | slice: -1 -%}{%- if ex_last != "." and ex_last != "?" and ex_last != "!" -%}{%- assign ex_en = ex_en | append: "." -%}{%- endif -%}
 {%- assign topics = "AI,Agents,Engineering,Tutorial,Marketing,Security,Culture" | split: "," -%}
 {%- assign shown = "" | split: "" -%}{%- for t in p.tags -%}{%- if topics contains t -%}{%- assign shown = shown | push: t -%}{%- endif -%}{%- endfor -%}
-<a class="post" data-tags="{% for t in p.tags %}{{ t | downcase }} {% endfor %}" href="{{ p.url }}"><span class="d">{{ p.date | date: "%-d %b" }}</span><span class="t">{{ p.title | escape }}{% if include.summary != false and p.excerpt %}<span class="sum">{{ ex_en | escape }}</span>{% endif %}</span><span class="tag">{{ shown | join: " · " }}</span></a>
+{%- assign words = p.content | strip_html | number_of_words -%}
+<div class="post" data-tags="{% for t in p.tags %}{{ t | downcase }} {% endfor %}"><span class="d">{{ p.date | date: "%-d %b" }}</span><span class="t"><a href="{{ p.url }}">{{ p.title | escape }}</a>{% if include.summary != false and p.excerpt %}<span class="sum">{{ ex_en | escape }}</span>{% endif %}<span class="rt">{{ words | divided_by: 220 | plus: 1 }} min read</span></span><span class="tag">{{ shown | join: " · " }}</span></div>

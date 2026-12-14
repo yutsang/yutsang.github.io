@@ -7,11 +7,13 @@
 {% include v2-top.html nav="writing" %}
 <main id="main">
 <div class="band art"><article class="narrow">
-  <p class="meta"><a href="/insights/">Writing</a> · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time>{% if page.updated %} · Updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: "%-d %b %Y" }}</time>{% endif %}{% if page.tags.size > 0 %} · {{ page.tags | first }}{% endif %}</p>
+  <p class="meta"><a href="/insights/">Writing</a>{% if page.tags.size > 0 %} · {{ page.tags | first }}{% endif %}</p>
   <h1>{{ page.title }}</h1>
+  {%- assign words = page.content | strip_html | number_of_words -%}
+  <p class="meta dates">Published <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.updated %} · Updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: "%-d %B %Y" }}</time>{% endif %} · {{ words | divided_by: 220 | plus: 1 }} min read</p>
   {% if page.excerpt %}<p class="dek">{{ page.excerpt | strip_html }}</p>{% endif %}
   <div class="post-body">
-{{ content }}
+{{ content | replace: '<table', '<div class="tw" role="region" tabindex="0" aria-label="Table, scrolls sideways on narrow screens"><table' | replace: '</table>', '</table></div>' }}
   </div>
   {% assign insight_posts = site.posts | where: "layout", "insight" %}
   {% assign later = nil %}{% assign earlier = nil %}

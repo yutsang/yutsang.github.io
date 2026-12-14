@@ -85,6 +85,17 @@
     if (t) t.textContent = "Hang Seng bull contracts are stacked about " + fmt(gap) + " points below the index";
     var s = document.getElementById("cbbc-date");
     if (s && D.date) s.textContent = D.date.d + " " + MON[D.date.m - 1] + " " + D.date.y;
+    var tx = document.getElementById("cbbc-text");
+    if (tx) {
+      var above = D.rows.filter(function (r) { return r[0] >= D.spot; });
+      var span = function (r) { return fmt(r[0]) + " to " + fmt(r[0] + D.step); };
+      var msg = "Text version" + (D.date ? ", " + D.date.d + " " + MON[D.date.m - 1] + " " + D.date.y : "") + ": the Hang Seng Index was at " + fmt(D.spot) + ". The largest stack of bull contracts, " + fmt(pk[1]) + " units, had call levels from " + span(pk) + ".";
+      if (above.length) {
+        var ap = above.reduce(function (a, b) { return b[2] > a[2] ? b : a; });
+        if (ap[2]) msg += " The largest stack of bear contracts, " + fmt(ap[2]) + " units, had call levels from " + span(ap) + ".";
+      }
+      tx.textContent = msg;
+    }
   }
 
   function draw() {

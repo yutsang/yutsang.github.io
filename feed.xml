@@ -26,7 +26,7 @@ sitemap: false
     <link href="{{ base }}" rel="alternate" type="text/html"/>
     <published>{{ p.date | date_to_xmlschema }}</published>
     <updated>{{ p.updated | default: p.date | date_to_xmlschema }}</updated>
-    <summary type="text">{{ p.excerpt | strip_html | strip_newlines | strip | xml_escape }}</summary>
+    <summary type="text">{{ p.excerpt | strip_html | strip_newlines | replace: '**', '' | strip | xml_escape }}</summary>
     <content type="html" xml:base="{{ base }}">
       {{- p.content | replace: 'src="/', 'src="__ROOT__/' | replace: 'href="/', 'href="__ROOT__/' | replace: '__ROOT__', site.url | replace: 'href="#', anchor | xml_escape -}}
     </content>

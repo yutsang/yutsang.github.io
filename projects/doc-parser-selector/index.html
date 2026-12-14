@@ -50,6 +50,7 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
 <div class="band"><div class="in">
   <h1>Document Parser Selector</h1>
   <p class="intro">Tell it what your documents look like and what you care about, and it scores four open-source parsers. The scoring follows my written comparison of the same tools.</p>
+  <p class="intro" id="asof">Scores last checked against the comparison on 14 December 2026. The comparison itself describes versions, licences and features as of July 2026 (MinerU 3.1, Docling and PaddleOCR as listed in its Sources section), so check the project pages before relying on a result.</p>
 <div class="sec">
         <div class="container selector-wrap">
             <div class="section-head">
@@ -73,7 +74,7 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
                 <fieldset class="option-grid" id="priority" style="border:none; padding:0; margin-top:1.25rem;">
                     <label class="opt"><input type="radio" name="priority" value="simplicity" checked><span><span class="t"><span data-lang="en">Least setup</span></span><span class="d"><span data-lang="en">One pip install and no configuration</span></span></span></label>
                     <label class="opt"><input type="radio" name="priority" value="accuracy"><span><span class="t"><span data-lang="en">Peak table/formula accuracy</span></span><span class="d"><span data-lang="en">Best results on hard documents</span></span></span></label>
-                    <label class="opt"><input type="radio" name="priority" value="license"><span><span class="t"><span data-lang="en">Permissive licence</span></span><span class="d"><span data-lang="en">Shipping to customers without AGPL concerns</span></span></span></label>
+                    <label class="opt"><input type="radio" name="priority" value="license"><span><span class="t"><span data-lang="en">Permissive licence</span></span><span class="d"><span data-lang="en">Shipping to customers without custom licence terms</span></span></span></label>
                     <label class="opt"><input type="radio" name="priority" value="rag"><span><span class="t"><span data-lang="en">RAG framework integration</span></span><span class="d"><span data-lang="en">LangChain, LlamaIndex, Haystack, MCP</span></span></span></label>
                 </fieldset>
             </div>
@@ -82,7 +83,7 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
                 <div class="section-kicker">§ 03 / <span data-lang="en">Constraints</span></div>
                 <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">Anything else to rule out?</span></h2>
                 <fieldset class="option-grid" id="constraints" style="border:none; padding:0; margin-top:1.25rem;">
-                    <label class="opt"><input type="checkbox" id="commercial" value="commercial"><span><span class="t"><span data-lang="en">Shipping as a commercial product</span></span><span class="d"><span data-lang="en">MinerU's AGPL-3.0 licence then needs a legal review</span></span></span></label>
+                    <label class="opt"><input type="checkbox" id="commercial" value="commercial"><span><span class="t"><span data-lang="en">Shipping as a commercial product</span></span><span class="d"><span data-lang="en">MinerU's licence has extra terms (free commercial use only below set user or revenue limits), so read it first</span></span></span></label>
                     <label class="opt"><input type="checkbox" id="cpuOnly" value="cpuOnly"><span><span class="t"><span data-lang="en">CPU only, no GPU available</span></span><span class="d"><span data-lang="en">Penalises tools that need a GPU for reasonable speed</span></span></span></label>
                 </fieldset>
             </div>
@@ -90,6 +91,11 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
             <div class="selector-step">
                 <div class="section-kicker">§ 04 / <span data-lang="en">Result</span></div>
                 <h2 class="section-title" style="text-align:left; margin-bottom:0;"><span data-lang="en">Recommendation</span></h2>
+                <div class="row" style="margin:1rem 0">
+                    <button type="button" class="btn btn-secondary" id="resetSel">Reset to defaults</button>
+                    <button type="button" class="btn btn-secondary" id="copyLink">Copy link to this result</button>
+                    <span id="copyStatus" role="status" aria-live="polite" style="font-size:0.875rem"></span>
+                </div>
                 <div class="results" id="results"></div>
             </div>
 
@@ -120,12 +126,12 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
             cjk_dl_weak: { en: "not CJK-specialized", zh: "未有 CJK 專項優化" },
             simple_md: { en: "whole API is one convert() call", zh: "整個 API 就是一句 convert()" },
             simple_pd_cost: { en: "you own model selection and assembly", zh: "選模型與組裝系統的責任在你" },
-            license_dl: { en: "MIT, no AGPL question ever", zh: "MIT 授權，永遠沒有 AGPL 的問題" },
-            license_mu_cost: { en: "AGPL-3.0 is a real constraint under this priority", zh: "在這個優先次序下，AGPL-3.0 是一個實在的限制" },
+            license_dl: { en: "plain MIT licence, no extra terms", zh: "MIT 授權，沒有額外條款" },
+            license_mu_cost: { en: "its licence is Apache 2.0 with extra terms, not a plain permissive one", zh: "授權是 Apache 2.0 加額外條款，不是單純的寬鬆授權" },
             accuracy_mu: { en: "output quality on hard documents is the point of the tool", zh: "在難文件上的輸出品質正正是這個工具的重點" },
             rag_dl: { en: "native LangChain, LlamaIndex, Haystack, CrewAI, MCP integrations", zh: "原生支援 LangChain、LlamaIndex、Haystack、CrewAI、MCP" },
             rag_mu_partial: { en: "partial integration via JSON output", zh: "透過 JSON 輸出做到部分整合" },
-            commercial_mu_cost: { en: "shipping to customers makes AGPL-3.0 a conversation with legal", zh: "出貨給客戶會令 AGPL-3.0 變成要與法務部門溝通的問題" },
+            commercial_mu_cost: { en: "shipping to customers means reading its extra licence terms (free below 100 million monthly users or US$20 million monthly revenue)", zh: "出貨給客戶前要先讀它的額外授權條款（每月活躍用戶低於一億或每月收入低於 2,000 萬美元才免費）" },
             cpu_mu_cost: { en: "GPU is strongly recommended for volume", zh: "大量處理強烈建議用 GPU" },
             cpu_dl_ok: { en: "CPU by default, GPU only optional", zh: "預設用 CPU，GPU 只是選項" },
         };
@@ -153,7 +159,7 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
                 whatIs: { en: "PDF-parsing pipeline", zh: "PDF 解析管線" },
                 useWhen: { en: "Quality of PDF → Markdown is the point — RAG over technical documents, building corpora, digitizing papers and reports.", zh: "PDF 轉 Markdown 的品質就是重點——技術文件 RAG、建語料、論文與報告數位化。" },
                 dontUse: { en: "As a lightweight library inside a proprietary product, or for Office-format documents it was never designed for.", zh: "當成專有產品裡面的輕量函式庫，或者處理它本來不是為此設計的 Office 格式。" },
-                tags: [{ en: "AGPL-3.0", zh: "AGPL-3.0" }, { en: "GPU recommended", zh: "建議用 GPU" }, { en: "Best table/formula accuracy", zh: "表格／公式準確度最強" }],
+                tags: [{ en: "MinerU Open Source License", zh: "MinerU Open Source License" }, { en: "GPU recommended", zh: "建議用 GPU" }, { en: "Best table/formula accuracy", zh: "表格／公式準確度最強" }],
             },
             docling: {
                 name: "Docling", maker: "IBM Research",
@@ -237,7 +243,7 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
                     '<p class="why"><strong>' + whatIsLabel + ':</strong> ' + tool.whatIs[lang] + '</p>' +
                     '<p class="why">' + (reasons.length ? reasons.map(function (r) { return "— " + r; }).join("<br>") : noSignal) + '</p>' +
                     '<p class="why"><strong>' + useLabel + ':</strong> ' + tool.useWhen[lang] + '<br><strong>' + dontLabel + ':</strong> ' + tool.dontUse[lang] + '</p>' +
-                    '<div class="result-tags">' + tool.tags.map(function (t) { return '<span class="tag' + (t.en.indexOf("AGPL") !== -1 && commercial ? " warn" : "") + '">' + t[lang] + '</span>'; }).join("") + '</div>' +
+                    '<div class="result-tags">' + tool.tags.map(function (t) { return '<span class="tag' + (t.en.indexOf("MinerU Open Source License") !== -1 && commercial ? " warn" : "") + '">' + t[lang] + '</span>'; }).join("") + '</div>' +
                     '<p class="why" style="margin-top:0.6rem;"><a href="' + tool.repo + '" target="_blank" rel="noopener">' + repoLabel + '</a></p>';
                 results.appendChild(card);
             });
@@ -248,9 +254,43 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
             });
         }
 
+        // The selection lives in the address (#in=scans,cjk&p=accuracy&c=commercial), so a result can be shared.
+        function writeHash() {
+            const ins = Array.prototype.map.call(document.querySelectorAll('#inputTypes input:checked'), function (e) { return e.value; });
+            const cons = Array.prototype.map.call(document.querySelectorAll('#constraints input:checked'), function (e) { return e.value; });
+            const pr = document.querySelector('input[name="priority"]:checked').value;
+            try { history.replaceState(null, "", "#in=" + ins.join(",") + "&p=" + pr + "&c=" + cons.join(",")); } catch (e) {}
+        }
+        function readHash() {
+            const m = {};
+            location.hash.replace(/^#/, "").split("&").forEach(function (kv) { const a = kv.split("="); if (a[0]) m[a[0]] = a[1] || ""; });
+            if (!("in" in m) && !("p" in m)) return;
+            const ins = (m.in || "").split(",");
+            document.querySelectorAll('#inputTypes input').forEach(function (e) { e.checked = ins.indexOf(e.value) !== -1; });
+            const pr = document.querySelector('input[name="priority"][value="' + (m.p || "").replace(/[^a-z]/g, "") + '"]');
+            if (pr) pr.checked = true;
+            const cons = (m.c || "").split(",");
+            document.querySelectorAll('#constraints input').forEach(function (e) { e.checked = cons.indexOf(e.value) !== -1; });
+        }
         document.querySelectorAll('#inputTypes input, #priority input, #constraints input').forEach(function (el) {
-            el.addEventListener("change", render);
+            el.addEventListener("change", function () { writeHash(); render(); });
         });
+        document.getElementById("resetSel").addEventListener("click", function () {
+            document.querySelectorAll('#inputTypes input').forEach(function (e) { e.checked = e.value === "office"; });
+            document.querySelector('input[name="priority"][value="simplicity"]').checked = true;
+            document.querySelectorAll('#constraints input').forEach(function (e) { e.checked = false; });
+            try { history.replaceState(null, "", location.pathname); } catch (e) {}
+            document.getElementById("copyStatus").textContent = "Reset.";
+            render();
+        });
+        document.getElementById("copyLink").addEventListener("click", function () {
+            writeHash();
+            const st = document.getElementById("copyStatus");
+            const done = function () { st.textContent = "Link copied."; };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, function () { st.textContent = "Copy failed. The address bar has the link."; });
+            else st.textContent = "The address bar now has the link to copy.";
+        });
+        readHash();
         document.addEventListener("langchange", render);
         render();
     })();

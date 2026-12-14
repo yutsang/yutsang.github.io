@@ -1,41 +1,35 @@
-# https://www.robotstxt.org/ — polite crawlers may honor these rules; not a security boundary.
+# Two parts feed the live robots.txt:
+#   1. Cloudflare Managed content, added by the platform above this block. It carries the
+#      Content-Signal line (search=yes, ai-train=no, use=reference) and its own crawler list.
+#      It is edited in the Cloudflare dashboard, not in this repository.
+#   2. This file, which is edited by hand in the repository.
+#
+# Policy: ordinary search indexing is welcome. Training crawlers and the AI retrieval bots
+# listed below are asked to stay out of the whole site. Blocking the retrieval bots is stricter
+# than the Content-Signal "use=reference", which does not forbid AI answers that cite the site.
+# To match the signal, remove ChatGPT-User and PerplexityBot from the group below; to match the
+# group, ask Cloudflare for ai-input=no. Decide which one you want, then make the two agree.
+#
+# Link previews: Meta builds previews with facebookexternalhit, which is not listed here, so
+# FacebookBot and Meta-ExternalAgent can be blocked without affecting shared links. Meta says
+# facebookexternalhit may ignore robots.txt for security checks in any case.
+#
+# robots.txt is a request to polite crawlers, not a security boundary.
+#
+# Several agents below also appear in the Cloudflare block. They are repeated on purpose, so the
+# rules still hold if the platform block is switched off.
 
-# AI / LLM training & retrieval crawlers (request: do not scrape or train on this site)
 User-agent: GPTBot
-Disallow: /
-
 User-agent: ChatGPT-User
-Disallow: /
-
 User-agent: Google-Extended
-Disallow: /
-
 User-agent: CCBot
-Disallow: /
-
 User-agent: anthropic-ai
-Disallow: /
-
 User-agent: Claude-Web
-Disallow: /
-
 User-agent: ClaudeBot
-Disallow: /
-
 User-agent: PerplexityBot
-Disallow: /
-
 User-agent: Bytespider
-Disallow: /
-
 User-agent: FacebookBot
-Disallow: /
-
 User-agent: Meta-ExternalAgent
 Disallow: /
-
-# Everyone else (e.g. normal search indexing)
-User-agent: *
-Allow: /
 
 Sitemap: https://ytsang.com/sitemap.xml
