@@ -228,7 +228,7 @@ sitemap: false
       <div class="section-head"><h2><span class="section-num">03</span> Business drivers</h2></div>
       <div class="prose"><p>These are statements from the company's 3Q26 release, kept as management claims with a confidence level and not treated as facts.</p>
       <ul>%(claims)s</ul></div>
-      <p class="table-note">Public sources give no product-level shipments or prices, so the August report's HBM, DRAM and NAND split is dropped rather than carried forward without a basis. Forecast lines are analyst estimates. Most product revenue is linked to the US dollar, but the valuation uses nominal KRW cash flows and a KRW discount rate.</p>
+      <p class="table-note">Public sources give no product-level shipments or prices, so the August report's HBM, DRAM and NAND split is dropped rather than carried forward without a basis. Forecast lines are analyst estimates. Most product revenue is linked to the US dollar, but the valuation uses nominal won cash flows and a won discount rate.</p>
     </section>
 
     <section class="block" id="forecast">

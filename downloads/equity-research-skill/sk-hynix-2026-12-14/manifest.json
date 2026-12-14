@@ -6,7 +6,7 @@
     "assumptions.json": "84e6e93b4048835c0ea5462b2fbad8a2ce78fdb301ef32eba16fd550bc0dea17",
     "engine.py": "97c875da2b61def75eedf15bf492caad6b0f3d361ce9ddfb33ad71b24704098b",
     "results.json": "364d0dad9887cbc1a8e355a7d0e36954fec45a955a743ac39047b0c9b093fb80",
-    "render.py": "a85c8860b3675055cb436c1fc595d654f1501ed1992b3e7e1d86269887af8c19",
-    "../sk-hynix-report-2026-12-14.html": "245d171dd678346a6ad04609b7a42040543f5393004b8c56b3b21ba77c3a2d0f"
+    "render.py": "a9a3945df98c84ec17680783d871c954c58eb52dcb5312aaea7bcdcf07f61a66",
+    "../sk-hynix-report-2026-12-14.html": "cb02093de3a0b87b64562a3a3e031e5ea383bd8ad3c932a1cadd03eabfc0aba7"
   }
 }
