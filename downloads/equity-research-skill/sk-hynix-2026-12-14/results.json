@@ -1,0 +1,505 @@
+{
+  "as_of": "2026-12-14",
+  "price_date": "2026-12-14",
+  "price": 1191000,
+  "data_date": "2026-09-30",
+  "filing_date": "2026-11-16",
+  "shares": 705173324,
+  "net_cash": 73.39394600000001,
+  "net_cash_parts": {
+    "cash": 114.459602,
+    "debt": 15.79959,
+    "net_cash_30sep": 98.66001200000001,
+    "dividend": 14.103466,
+    "buyback_cash": 11.162600000000001,
+    "buyback_shares": 5943272
+  },
+  "market_cap": 839.861428884,
+  "market_ev": 766.467482884,
+  "latest_period": {
+    "period": "3Q2026",
+    "revenue": 104.615483,
+    "operating_profit": 83.333818,
+    "net_income": 39.775593,
+    "margin_pct": 79.65725111645281
+  },
+  "august_2027": {
+    "quarterly_fcff_sum": 87.1,
+    "annual_fcff": 105.0
+  },
+  "qoq": {
+    "revenue": 0.3189250747862302,
+    "operating_profit": 0.37644909515625735,
+    "net_income": -0.5765066558586176
+  },
+  "vs_august": {
+    "revenue_actual": 104.615483,
+    "revenue_august": 85.0,
+    "revenue_diff_pct": 0.23077038823529405,
+    "margin_actual": 79.65725111645281,
+    "margin_august": 73.0,
+    "margin_diff_pp": 6.657251116452812
+  },
+  "cash_conversion": {
+    "operating_cash_flow": 145.634314,
+    "capex": 31.959566,
+    "free_cash_flow_9m": 113.674748,
+    "operating_profit_9m": 181.486709,
+    "fcf_to_operating_profit": 0.6263530185012061,
+    "dividends_received": 14.017349,
+    "base_assumed_conversion_min": 0.4431372549019608,
+    "base_assumed_conversion_max": 0.47115384615384615
+  },
+  "price_change_since_august": -0.30675203725261935,
+  "august_price": 1718000,
+  "forecast": {
+    "bear": {
+      "quarters": [
+        "4Q2026",
+        "1Q2027",
+        "2Q2027",
+        "3Q2027",
+        "4Q2027"
+      ],
+      "revenue": [
+        89.72316130235295,
+        83.56930936117648,
+        86.52315829294116,
+        84.5539256717647,
+        81.47699970117645
+      ],
+      "margin_pct": [
+        61.65725111645281,
+        55.65725111645281,
+        51.65725111645281,
+        46.65725111645281,
+        43.65725111645281
+      ],
+      "operating_profit": [
+        55.320834873811776,
+        46.5123803674353,
+        44.69548515327058,
+        39.45053742949412,
+        35.57061836169411
+      ],
+      "fcff_conversion": [
+        0.3242299538595834,
+        0.3095789125664994,
+        0.29397818871503084,
+        0.309315866084425,
+        0.3021148036253777
+      ],
+      "fcff": [
+        17.936671738609625,
+        14.399252135030014,
+        13.139497769098039,
+        12.2026771525,
+        10.746410381176469
+      ]
+    },
+    "base": {
+      "quarters": [
+        "4Q2026",
+        "1Q2027",
+        "2Q2027",
+        "3Q2027",
+        "4Q2027"
+      ],
+      "revenue": [
+        108.30779416470588,
+        100.92317183529411,
+        104.61548299999998,
+        102.1539422235294,
+        98.46163105882351
+      ],
+      "margin_pct": [
+        76.65725111645281,
+        70.65725111645281,
+        66.65725111645281,
+        61.65725111645281,
+        58.65725111645281
+      ],
+      "operating_profit": [
+        83.02577775152942,
+        71.30953895835295,
+        69.73380520999999,
+        62.98531268211764,
+        57.75488618352941
+      ],
+      "fcff_conversion": [
+        0.4464285714285714,
+        0.4477896341463415,
+        0.4431372549019608,
+        0.4687842278203724,
+        0.47115384615384615
+      ],
+      "fcff": [
+        37.06507935336135,
+        31.93167236130515,
+        30.901647014627446,
+        29.526521169711224,
+        27.21143675954751
+      ]
+    },
+    "bull": {
+      "quarters": [
+        "4Q2026",
+        "1Q2027",
+        "2Q2027",
+        "3Q2027",
+        "4Q2027"
+      ],
+      "revenue": [
+        123.81550105647058,
+        115.44626241647057,
+        119.75395877529411,
+        117.04626392117645,
+        112.86164460117645
+      ],
+      "margin_pct": [
+        81.65725111645281,
+        75.65725111645281,
+        71.65725111645281,
+        66.65725111645281,
+        63.65725111645281
+      ],
+      "operating_profit": [
+        101.10433461877646,
+        87.34346866098822,
+        85.81239496150587,
+        78.01982206436469,
+        71.8446205179294
+      ],
+      "fcff_conversion": [
+        0.4532803180914513,
+        0.45579555637959274,
+        0.45220966084275444,
+        0.4766912022432527,
+        0.48020815397271804
+      ],
+      "fcff": [
+        45.828604956423526,
+        39.81076489445865,
+        38.80519402164706,
+        37.19136277866666,
+        34.500372591785336
+      ]
+    }
+  },
+  "base_rev_anchor": 104.615483,
+  "scenarios": {
+    "bear": {
+      "probability": 0.25,
+      "wacc": 0.105,
+      "terminal_growth": 0.02,
+      "annual_fcff": [
+        50.48783743780452,
+        48.08365470267097,
+        43.27528923240388,
+        40.871106497270326,
+        40.871106497270326
+      ],
+      "dcf": {
+        "pv_explicit": 169.3665318977165,
+        "terminal_value": 490.45327796724393,
+        "pv_terminal": 297.70508407730864,
+        "enterprise_value": 467.0716159750251,
+        "equity_value": 540.4655619750251,
+        "per_share": 766429.3920100487
+      },
+      "per_share": 766429.3920100487,
+      "vs_price": -0.35648245842984994,
+      "near_term": {
+        "fcff_next_4q": 57.67809879523768,
+        "yield": 0.11,
+        "per_share": 847650.185196142,
+        "vs_price": -0.2882869981560521
+      }
+    },
+    "base": {
+      "probability": 0.5,
+      "wacc": 0.09,
+      "terminal_growth": 0.03,
+      "annual_fcff": [
+        119.57127730519133,
+        113.87740695732506,
+        102.48966626159256,
+        96.79579591372631,
+        96.79579591372631
+      ],
+      "dcf": {
+        "pv_explicit": 416.1707898077404,
+        "terminal_value": 1661.6611631856351,
+        "pv_terminal": 1079.9657433473608,
+        "enterprise_value": 1496.1365331551012,
+        "equity_value": 1569.5304791551011,
+        "per_share": 2225737.1709016906
+      },
+      "per_share": 2225737.1709016906,
+      "vs_price": 0.868796952898145,
+      "near_term": {
+        "fcff_next_4q": 129.42491989900518,
+        "yield": 0.085,
+        "per_share": 2263330.1744960565,
+        "vs_price": 0.9003611876541198
+      }
+    },
+    "bull": {
+      "probability": 0.25,
+      "wacc": 0.08,
+      "terminal_growth": 0.04,
+      "annual_fcff": [
+        150.3076942865577,
+        143.15018503481687,
+        128.83516653133518,
+        121.67765727959434,
+        121.67765727959434
+      ],
+      "dcf": {
+        "pv_explicit": 536.4239902573415,
+        "terminal_value": 3163.6190892694526,
+        "pv_terminal": 2153.105993972014,
+        "enterprise_value": 2689.5299842293553,
+        "equity_value": 2762.9239302293554,
+        "per_share": 3918077.7777540484
+      },
+      "per_share": 3918077.7777540484,
+      "vs_price": 2.2897378486599904,
+      "near_term": {
+        "fcff_next_4q": 161.6359266511959,
+        "yield": 0.07,
+        "per_share": 3378571.6665108213,
+        "vs_price": 1.8367520289763402
+      }
+    }
+  },
+  "prob_weighted": 2283995.3778918697,
+  "prob_weighted_vs_price": 0.9177123240066076,
+  "near_term_weighted": 2188220.550174769,
+  "near_term_weighted_vs_price": 0.8372968515321317,
+  "implied_fcff_yield": 0.15600306598171457,
+  "sensitivity": {
+    "wacc": [
+      0.08,
+      0.09,
+      0.1
+    ],
+    "terminal_growth": [
+      0.02,
+      0.03,
+      0.04
+    ],
+    "cells": {
+      "8-2": 2297369,
+      "8-3": 2633683,
+      "8-4": 3138153,
+      "9-2": 1994208,
+      "9-3": 2225737,
+      "9-4": 2549878,
+      "10-2": 1766564,
+      "10-3": 1933982,
+      "10-4": 2157206
+    },
+    "old_cells": {
+      "8-2": 2003040,
+      "8-3": 2295250,
+      "8-4": 2733564,
+      "9-2": 1739635,
+      "9-3": 1940801,
+      "9-4": 2222434,
+      "10-2": 1541844,
+      "10-3": 1687307,
+      "10-4": 1881257
+    },
+    "changed_cells": [
+      "8-2",
+      "8-3",
+      "8-4",
+      "9-2",
+      "9-3",
+      "9-4",
+      "10-2",
+      "10-3",
+      "10-4"
+    ]
+  },
+  "bridge": [
+    {
+      "step": "August base DCF",
+      "value": 1940801.438136318
+    },
+    {
+      "step": "FCFF path rebased on 3Q26 actuals",
+      "value": 2196621.104170075,
+      "delta": 255819.66603375715
+    },
+    {
+      "step": "Net cash 69.4T to the unrounded 30 Sep figure less post-quarter dividend and buyback",
+      "value": 2202225.0526482593,
+      "delta": 5603.948478184175
+    },
+    {
+      "step": "Shares 712,702,127 to the current count",
+      "value": 2225737.1709016906,
+      "delta": 23512.118253431283
+    }
+  ],
+  "events": [
+    {
+      "event_id": "e1",
+      "name": "3Q26 result against the August base forecast",
+      "type": "fact_plus_inference",
+      "probability": 1.0,
+      "lag_quarters": 0,
+      "delta_per_share": 576166.305342831,
+      "vs_price": 0.4837668390787833,
+      "weighted_delta_per_share": 576166.305342831,
+      "note": "Base DCF on the rebased path minus base DCF on the August quarterly path, same net cash and shares."
+    },
+    {
+      "event_id": "e2",
+      "name": "HBM4 ramp and long-term agreement volume support",
+      "type": "management_claim",
+      "probability": 0.7,
+      "lag_quarters": 2,
+      "delta_per_share": 60166.43382509917,
+      "vs_price": 0.050517576679344395,
+      "weighted_delta_per_share": 42116.50367756942,
+      "note": "Magnitude carried over from August as a share of base DCF (+2.70%). No new evidence changes it."
+    },
+    {
+      "event_id": "e3",
+      "name": "Conventional-memory supply catches demand",
+      "type": "scenario",
+      "probability": 0.35,
+      "lag_quarters": 3,
+      "delta_per_share": -321717.9401841781,
+      "vs_price": -0.27012421510006557,
+      "weighted_delta_per_share": -112601.27906446233,
+      "note": "Magnitude carried over from August as a share of base DCF (-14.45%)."
+    }
+  ],
+  "validation": {
+    "status": "review_required",
+    "warnings": [
+      {
+        "code": "NOT_ANNUAL_AUDITED",
+        "periods": [
+          "3Q2025",
+          "2Q2026",
+          "3Q2026"
+        ],
+        "text": "3Q2025, 2Q2026, 3Q2026 come from statutory quarterly or half-year filings, not annual audited accounts. The company's own 3Q26 release also calls its figures preliminary."
+      },
+      {
+        "code": "NET_INCOME_GT_REVENUE",
+        "period": "2Q2026",
+        "ratio": 1.1841159591706103,
+        "text": "2Q2026 net income (KRW 93.9226T) is above revenue (KRW 79.3187T), a ratio of 1.18. The filing carries it; the figure is not treated as recurring earnings."
+      },
+      {
+        "code": "DISCOVERY_TIER_PRICE",
+        "text": "The share price (KRW 1,191,000, 2026-12-14 close) comes from a discovery-tier source (Yahoo Finance). It sets the price snapshot only and is not an audited fact."
+      },
+      {
+        "code": "POST_PERIOD_ADJUSTMENTS",
+        "text": "Net cash and share count are 30 September figures adjusted for a declared dividend and the October part of a buyback. The buyback remainders are subtractions, not printed figures, and a 14.92 million share buyback still running to 28 January 2027 is not reflected."
+      }
+    ],
+    "checks": [
+      {
+        "code": "PRELIMINARY_DATA",
+        "flagged": false,
+        "detail": "Periods from preliminary documents: none"
+      },
+      {
+        "code": "NOT_ANNUAL_AUDITED",
+        "flagged": true,
+        "detail": "3Q2025, 2Q2026, 3Q2026"
+      },
+      {
+        "code": "NET_INCOME_GT_REVENUE",
+        "flagged": true,
+        "detail": "2Q2026"
+      },
+      {
+        "code": "QOQ_GT_100_PERCENT",
+        "flagged": false,
+        "detail": "2Q2026 to 3Q2026: revenue +31.9%, operating profit +37.6%, net income -57.7%"
+      },
+      {
+        "code": "DISCOVERY_TIER_PRICE",
+        "flagged": true,
+        "detail": "tier 3, discovery_only"
+      },
+      {
+        "code": "POST_PERIOD_ADJUSTMENTS",
+        "flagged": true,
+        "detail": "2 applied"
+      },
+      {
+        "code": "SHARE_COUNT_CROSS_CHECK",
+        "flagged": false,
+        "detail": "Reported 30 Sep outstanding less October buyback = 705,173,324; issued after cancellation less remaining treasury = 705,173,324; equal."
+      },
+      {
+        "code": "AUGUST_REPRODUCTION",
+        "flagged": false,
+        "detail": "The engine reproduces the August base DCF KRW 1,940,801 from the August inputs."
+      }
+    ]
+  },
+  "rubric": {
+    "items": [
+      {
+        "item": "Business and competitive evidence",
+        "max": 15,
+        "score": 11,
+        "why": "Company release and filing read; no product-level shipment or price data."
+      },
+      {
+        "item": "Falsifiable thesis",
+        "max": 15,
+        "score": 13,
+        "why": "Three testable claims, each with a failure condition."
+      },
+      {
+        "item": "Financial model and earnings quality",
+        "max": 20,
+        "score": 13,
+        "why": "Forecast is a rebased August model, not rebuilt; segment split dropped; 4Q26 cash flow not counted in the DCF."
+      },
+      {
+        "item": "Valuation and internal consistency",
+        "max": 20,
+        "score": 15,
+        "why": "Annual path now ties to the quarterly table and net cash is unrounded; no consensus to test against."
+      },
+      {
+        "item": "Catalysts and risks",
+        "max": 15,
+        "score": 11,
+        "why": "Dated items come from the filing; no estimate-revision data."
+      },
+      {
+        "item": "Source traceability",
+        "max": 10,
+        "score": 9,
+        "why": "Every figure traces to a filing page or a stated subtraction; the price is a discovery-tier source."
+      },
+      {
+        "item": "Readability and disclosures",
+        "max": 5,
+        "score": 3,
+        "why": "Long, and several items depend on judgement the reader cannot test."
+      }
+    ],
+    "total": 75,
+    "missing_inputs": [
+      "Point-in-time broker consensus and estimate revisions",
+      "HBM shipment volumes and contract prices (licensed data)",
+      "Forecast vintages old enough to test accuracy",
+      "A price source above discovery tier"
+    ]
+  }
+}

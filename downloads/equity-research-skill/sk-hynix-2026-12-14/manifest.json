@@ -1,0 +1,12 @@
+{
+  "run_date": "2026-12-14",
+  "note": "sha256 of every input and output of this run. render.py is hashed before this file is written, so its hash is of the script as run.",
+  "files": {
+    "source_pack.json": "2b60647d8519023f89ee942dd97336e6569f26ca9ee504f5b96103b3fd39dfc5",
+    "assumptions.json": "84e6e93b4048835c0ea5462b2fbad8a2ce78fdb301ef32eba16fd550bc0dea17",
+    "engine.py": "5447826cf526e49d5e5f444b302b18575c3ef9f69c6a2723aa8d07fc71ec91c8",
+    "results.json": "152a4cbfe5511b4ad0f7d90f7a4010dafb9170620de6dc8697f217cccd5568a6",
+    "render.py": "d0b0b61afe759d20482d9a92bde68a4035e019288d42dc666c52c477fe63de9f",
+    "../sk-hynix-report-2026-12-14.html": "a19d5bf4e95aeb76d369a14f1cb5112a5f969a19e974fd7e83366f7790bc92a6"
+  }
+}

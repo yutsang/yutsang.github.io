@@ -2,7 +2,7 @@
 layout: insight
 title: "Fail-Closed Equity Research: Teaching Claude Code Not to Do the Maths"
 date: 2026-08-26
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [AI, Agents, Engineering]
 permalink: /insights/fail-closed-equity-research/
 excerpt: "An equity research pipeline where deterministic Python does every calculation, the LLM only writes prose around numbers it didn't compute, and the run refuses to publish when the data looks wrong. Packaged as a Claude Code skill and tried on SK hynix."
@@ -57,23 +57,27 @@ actually says. Anything without a source doesn't reach the model.
 ```json
 {
   "period": "2Q2026",
-  "revenue": 79.3187,
-  "operating_profit": 60.5426,
-  "net_income": 93.9226,
-  "source_id": "skh_ir_q2_26",
-  "cross_check_source_id": "sec_6k_q2_26",
-  "evidence": "2Q26 release table; SEC 6-K investment-asset note and cross-check"
+  "revenue": 79.318746,
+  "operating_profit": 60.542608,
+  "net_income": 93.922593,
+  "document_status": "half_year_report_not_annual_audited",
+  "source_id": "dart_1h26",
+  "evidence": "1H26 half-year report, consolidated statement of comprehensive income, 3-month column (2-2)"
 }
 ```
 
+## August run, December rerun
+
+The first run was in August, on preliminary 2Q26 figures. In December the pipeline was rerun on the 3Q26 quarterly filing, filed on 16 November 2026, and a share price of ₩1,191,000 from 14 December. The rerun used a single-file rewrite of the same steps, `engine.py`, instead of the five modules above, and it reproduces the August base DCF of ₩1,940,801 to the won from the August inputs. The skill's pause to show the assumptions was skipped for this rerun: the assumptions are the August ones re-anchored on the new quarter, and they are listed in the report and in `assumptions.json`. The August report stays online as an archive, and every number below is from the December run unless it says August.
+
 ## A real anomaly, caught closed
 
-<figure class="post-figure"><img decoding="async" width="1100" height="730" src="/images/posts/sk-hynix-report.png" alt="Top of the SK hynix worked example report: a yellow review-required banner, the report title, and the start of the quality self-review section." loading="lazy"><figcaption>The top of the worked example report. The review-required badge is part of the output, not a footnote added afterwards.</figcaption></figure>
+<figure class="post-figure"><img decoding="async" width="1100" height="730" src="/images/posts/sk-hynix-report-dec.png" alt="Top of the December SK hynix worked example report: a yellow review-required banner, the report title, the probability-weighted value per share and the quality self-review score." loading="lazy"><figcaption>The top of the December worked example report. The review-required badge is part of the output, not a footnote added afterwards.</figcaption></figure>
 
-SK hynix's 2Q26 release makes a good stress test. Net income (₩93.92T) came
-in higher than revenue (₩79.32T), driven by a large one-time
-investment-asset gain. Taken at face value, recurring earnings power looks
-badly overstated. `validate_normalized` catches it without knowing anything
+SK hynix's 2Q26 results make a good stress test. Net income (₩93.92T) came
+in higher than revenue (₩79.32T), with finance income of ₩65.86T in the quarter.
+The half-year filing's note 24 breaks that down, and this run did not read it.
+Taken at face value, recurring earnings power looks badly overstated. `validate_normalized` catches it without knowing anything
 about SK hynix specifically:
 
 ```python
@@ -85,13 +89,18 @@ if net_margin > 1:
     })
 ```
 
-In the source pack, net income divided by revenue is 1.18 (93.9226 over 79.3187, both from `skh_ir_q2_26`, cross-checked against the 6-K), so the gate fires. Nothing was wrong with the extraction: the figures match the filing. The gate exists because a correct number can still be the wrong input to a valuation.
+In the source pack, net income divided by revenue is 1.18 (93.922593 over 79.318746, both from the half-year report filed on DART as `dart_1h26`), so the gate fires. Nothing was wrong with the extraction: the figures match the filing. The gate exists because a correct number can still be the wrong input to a valuation.
 
-This quarter's run came back `status: review_required`,
-`publication_allowed: false`, and five warnings in total, two of them
-flagging that FY2025 and 1Q2026 data are still preliminary. The report still
-gets written. Every warning is printed into it verbatim, and nothing
-downstream is allowed to treat a flagged figure as clean.
+The December run came back `status: review_required` with four warnings, and the report prints the same four:
+
+- `NOT_ANNUAL_AUDITED`: 3Q2025, 2Q2026 and 3Q2026 come from statutory quarterly or half-year filings, not annual audited accounts.
+- `NET_INCOME_GT_REVENUE`: 2Q2026 net income is above revenue, a ratio of 1.18.
+- `DISCOVERY_TIER_PRICE`: the share price comes from Yahoo Finance, a discovery-tier source.
+- `POST_PERIOD_ADJUSTMENTS`: net cash and share count are 30 September figures adjusted for the declared dividend and the October part of a buyback.
+
+Two checks came back clear: `PRELIMINARY_DATA`, because no period comes from a preliminary document, and `QOQ_GT_100_PERCENT`, because 3Q26 against 2Q26 was +31.9% on revenue, +37.6% on operating profit and −57.7% on net income. The August article said five warnings. The August report listed four, and the original run log is not in the repository, so the difference was never reconciled. This time the article and the report take the list from the same `results.json`.
+
+The report still gets written. Every warning is printed into it verbatim, and nothing downstream is allowed to treat a flagged figure as clean.
 
 ## Point-in-time
 
@@ -105,36 +114,23 @@ produced it, months later.
 
 ## What the DCF actually returns
 
-Feed the base-case inputs in: free cash flow tapering from ₩105T to ₩85T
-across 2027 to 2031, 9% WACC, 3% terminal growth. The function discounts each
-year, computes a terminal value, and returns ₩1,940,801 per share. Swap in
-the bear or bull inputs and the same function returns ₩847,792 or
-₩4,765,361. The spread is wide on purpose: at this point in the cycle, peak
-margin and HBM share carry almost all the weight, and the arithmetic
-underneath them barely matters.
+Feed the base-case inputs in: free cash flow of ₩119.6T in 2027 (the sum of four forecast quarters) tapering to ₩96.8T by 2031, 9% WACC, 3% terminal growth, net cash of ₩73.39T and 705,173,324 shares. The function discounts each year, computes a terminal value, and returns ₩2,225,737 per share, +86.9% against the ₩1,191,000 close. Swap in the bear or bull inputs and the same function returns ₩766,429 or ₩3,918,078. The bear case uses a 10.5% WACC and 2% terminal growth, and the bull case 8% and 4%. They change the cash-flow forecast as well, which is why they land outside the grid below.
 
-The bear case uses a 10.5% WACC and 2% terminal growth, and the bull case 8% and 4%.
+A gap that size is a reason to doubt the inputs, not a finding. The forecast is the August model re-anchored on the 3Q26 actuals, and it has the operating margin fading from 79.7% to 58.7% by 4Q27. If the market expects a steeper fade, the bear case is the closer one.
 
-The bear and bull cases change the cash-flow forecast as well, which is why
-they land outside the grid below.
-
-The full sensitivity grid, holding the cash-flow forecast fixed and varying
-only WACC and terminal growth:
+The full sensitivity grid, holding the cash-flow forecast fixed and varying only WACC and terminal growth:
 
 | WACC \ g | 2% | 3% | 4% |
 |---|---:|---:|---:|
-| 8% | ₩2,003,039 | ₩2,295,249 | ₩2,733,563 |
-| 9% | ₩1,739,634 | ₩1,940,801 | ₩2,222,434 |
-| 10% | ₩1,541,843 | ₩1,687,306 | ₩1,881,257 |
+| 8% | ₩2,297,369 | ₩2,633,683 | ₩3,138,153 |
+| 9% | ₩1,994,208 | ₩2,225,737 | ₩2,549,878 |
+| 10% | ₩1,766,564 | ₩1,933,982 | ₩2,157,206 |
 
-I didn't take the code on trust. I rebuilt the same DCF as live formulas in a
-separate spreadsheet tool, ran a formula-evaluation library against it
-independent of the Python, and checked all nine cells above against the
-pipeline's own output. They matched to the rounding digit.
+Every input is unrounded, including net cash of 73.393946 trillion rather than 73.4, so there is one set of inputs and one table. The August article printed ₩1 lower than the August report's own script in six cells, because the script used net cash rounded to 69.4. That is not carried forward. I checked the grid against a second implementation: the report page's own JavaScript recomputes all nine cells in the browser from the same inputs, and all nine match to the whole won.
 
-The full report this run produced is live, with the DCF explorer,
-six-quarter forecast tabs, event replay and complete source list: [the rendered SK hynix
-report](/downloads/equity-research-skill/sk-hynix-report.html).
+Against August, the base DCF moved from ₩1,940,801 to ₩2,225,737. The rebased cash-flow path accounts for +₩255,820 of that, the net cash change for +₩5,604 and the lower share count for +₩23,512. Part of the first step is a method change: August's 2027 figure (₩105.0T) was not tied to its quarterly table (₩87.1T). 3Q26 itself came in above the August base forecast, with revenue of ₩104.6T against ₩85.0T (+23.1%) and an operating margin of 79.7% against 73.0%. The share price went from ₩1,718,000 to ₩1,191,000 over the same months (−30.7%).
+
+The full report this run produced is live, with the DCF explorer, five-quarter forecast tabs, event replay and complete source list: [the December SK hynix report](/downloads/equity-research-skill/sk-hynix-report-2026-12-14.html). The August report is kept as [an archive](/downloads/equity-research-skill/sk-hynix-report.html), and the inputs, assumptions, engine and results of the December run are in [this folder](/downloads/equity-research-skill/sk-hynix-2026-12-14/results.json).
 
 ## Packaging it as a skill
 
@@ -146,7 +142,7 @@ off to the code. The skill encodes that as a sequence.
 
 Research comes first: official IR releases, the matching regulatory filing, a share-count disclosure and a market-price snapshot, all free and public. The skill's instructions rule out assuming access to Bloomberg, FactSet or any paid feed. Next is the source pack, where every fact gets a citation, a timestamp and a status tag.
 
-Then the assumptions are written, and the skill stops to show them to the user before running anything. It is the one deliberate pause in an otherwise automatic flow, so a plausible catalyst that turned up during research cannot reshape the base case unseen. After that comes the narrative (thesis, drivers, catalysts, risks), grounded in what the research actually turned up.
+Then the assumptions are written, and the skill stops to show them to the user before running anything. It is the one deliberate pause in an otherwise automatic flow, so a plausible catalyst that turned up during research cannot reshape the base case unseen. The December rerun skipped that pause, which is why its assumptions are spelled out in the report. After that comes the narrative (thesis, drivers, catalysts, risks), grounded in what the research actually turned up.
 
 The deterministic pipeline runs next, and it is the only step that produces a number. Validation is reported as it came out, so a `review_required` run is reported as `review_required`. The last step is a self-score against a fixed 100-point rubric, with a note on what a paid data source or another quarter of history would add.
 
@@ -161,19 +157,17 @@ described above.
 Broker consensus, licensed shipment data, contract pricing. None of it
 shows up for free, and no amount of clever prompting produces it. Paying for
 it is a decision someone has to make on purpose, and the skill says so
-instead of padding the report to look complete. The SK hynix run
-scored itself 76 out of 100 and put the gap down to four missing inputs:
-reviewed first-half cash flow, point-in-time broker consensus, licensed HBM
-shipment and contract-price data, and enough historical vintages to test
-the forecasts against. A polished-looking report
+instead of padding the report to look complete. The December SK hynix run
+scored itself 75 out of 100 (August: 76) and put the gap down to four missing inputs: point-in-time broker consensus and estimate revisions, HBM shipment volumes and contract prices (licensed data), forecast vintages old enough to test accuracy, and a price source above discovery tier. Reviewed nine-month cash flow, which August listed as missing, is now in the pack. A polished-looking report
 doesn't prove forecasting skill. Beating a seasonal-naive baseline over
-enough quarters would, and that comparison doesn't exist yet with only one
-vintage on file.
+enough quarters would, and two vintages are not enough: the December forecast starts from the quarter the August one tried to predict. That quarter came in +23.1% above the August revenue forecast and 6.7 points above its margin. It is one data point on forecast error.
 
 ## Disclosure
 
-Every number above comes from SK hynix's own public releases and its SEC
-6-K filing, retrieved and cited the way the pipeline requires. This
+Every company figure above comes from SK hynix's own releases and its DART
+quarterly and half-year filings, retrieved and cited the way the pipeline
+requires. The share price comes from Yahoo Finance and is the one
+discovery-tier input. This
 describes a research methodology. It isn't a recommendation to buy, hold,
 or sell anything, and neither is the pipeline's own report. Both carry the
 same line: educational, not investment advice.

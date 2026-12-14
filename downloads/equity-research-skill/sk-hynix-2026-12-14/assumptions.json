@@ -1,0 +1,45 @@
+{
+  "label": "Rebased from the August 2026 report. Every number here is an analyst assumption, not a company figure.",
+  "anchor_period": "3Q2026",
+  "forecast_quarters": ["4Q2026", "1Q2027", "2Q2027", "3Q2027", "4Q2027"],
+  "august_forecast": {
+    "quarters": ["3Q2026", "4Q2026", "1Q2027", "2Q2027", "3Q2027", "4Q2027"],
+    "bear": {"revenue": [70.5, 72.9, 67.9, 70.3, 68.7, 66.2], "margin_pct": [58.0, 55.0, 49.0, 45.0, 40.0, 37.0], "fcff": [14.2, 13.0, 10.3, 9.3, 8.5, 7.4]},
+    "base": {"revenue": [85.0, 88.0, 82.0, 85.0, 83.0, 80.0], "margin_pct": [73.0, 70.0, 64.0, 60.0, 55.0, 52.0], "fcff": [28.5, 27.5, 23.5, 22.6, 21.4, 19.6]},
+    "bull": {"revenue": [97.0, 100.6, 93.8, 97.3, 95.1, 91.7], "margin_pct": [78.0, 75.0, 69.0, 65.0, 60.0, 57.0], "fcff": [35.2, 34.2, 29.5, 28.6, 27.2, 25.1]}
+  },
+  "rebase_rule": "Base: 3Q26 actual revenue and margin, then the August base case's quarter-on-quarter revenue factors and percentage-point margin steps. Bear and bull: the August scenario's revenue ratio and margin gap to base, quarter by quarter. FCFF = revenue x margin x the August FCFF conversion for that scenario and quarter. The August segment split (HBM, DRAM, NAND) had no sourced basis and is dropped.",
+  "august_annual_fcff": {"years": [2027, 2028, 2029, 2030, 2031], "values": [105.0, 100.0, 90.0, 85.0, 85.0]},
+  "annual_rule": "FY2027 FCFF is the sum of the four 2027 quarters of the scenario. FY2028 to FY2031 keep the August year-on-year shape (each year as a share of 2027: 100/105, 90/105, 85/105, 85/105).",
+  "scenarios": {
+    "bear": {"probability": 0.25, "wacc": 0.105, "terminal_growth": 0.02, "forward_fcff_yield": 0.110},
+    "base": {"probability": 0.50, "wacc": 0.090, "terminal_growth": 0.03, "forward_fcff_yield": 0.085},
+    "bull": {"probability": 0.25, "wacc": 0.080, "terminal_growth": 0.04, "forward_fcff_yield": 0.070}
+  },
+  "near_term_window": {"quarters": ["4Q2026", "1Q2027", "2Q2027", "3Q2027"], "note": "Next four quarters from the valuation date."},
+  "sensitivity": {"wacc": [0.08, 0.09, 0.10], "terminal_growth": [0.02, 0.03, 0.04]},
+  "events": [
+    {"event_id": "e1", "name": "3Q26 result against the August base forecast", "type": "fact_plus_inference", "probability": 1.0, "lag_quarters": 0,
+     "method": "fact", "note": "Base DCF on the rebased path minus base DCF on the August quarterly path, same net cash and shares."},
+    {"event_id": "e2", "name": "HBM4 ramp and long-term agreement volume support", "type": "management_claim", "probability": 0.70, "lag_quarters": 2,
+     "method": "carry_over_pct", "august_delta": 52464, "note": "Magnitude carried over from August as a share of base DCF (+2.70%). No new evidence changes it."},
+    {"event_id": "e3", "name": "Conventional-memory supply catches demand", "type": "scenario", "probability": 0.35, "lag_quarters": 3,
+     "method": "carry_over_pct", "august_delta": -280532, "note": "Magnitude carried over from August as a share of base DCF (-14.45%)."}
+  ],
+  "august_base_dcf_for_event_scaling": 1940801,
+  "rubric": [
+    {"item": "Business and competitive evidence", "max": 15, "score": 11, "why": "Company release and filing read; no product-level shipment or price data."},
+    {"item": "Falsifiable thesis", "max": 15, "score": 13, "why": "Three testable claims, each with a failure condition."},
+    {"item": "Financial model and earnings quality", "max": 20, "score": 13, "why": "Forecast is a rebased August model, not rebuilt; segment split dropped; 4Q26 cash flow not counted in the DCF."},
+    {"item": "Valuation and internal consistency", "max": 20, "score": 15, "why": "Annual path now ties to the quarterly table and net cash is unrounded; no consensus to test against."},
+    {"item": "Catalysts and risks", "max": 15, "score": 11, "why": "Dated items come from the filing; no estimate-revision data."},
+    {"item": "Source traceability", "max": 10, "score": 9, "why": "Every figure traces to a filing page or a stated subtraction; the price is a discovery-tier source."},
+    {"item": "Readability and disclosures", "max": 5, "score": 3, "why": "Long, and several items depend on judgement the reader cannot test."}
+  ],
+  "missing_inputs": [
+    "Point-in-time broker consensus and estimate revisions",
+    "HBM shipment volumes and contract prices (licensed data)",
+    "Forecast vintages old enough to test accuracy",
+    "A price source above discovery tier"
+  ]
+}

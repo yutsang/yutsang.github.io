@@ -1,0 +1,243 @@
+{
+  "as_of": "2026-12-14T23:59:59+09:00",
+  "issuer": {
+    "name": "SK hynix Inc.",
+    "ticker": "000660",
+    "exchange": "KRX",
+    "currency": "KRW"
+  },
+  "unit_note": "Financial amounts are KRW trillion (filing figures in million KRW divided by 1,000,000, no rounding). Share counts are shares. Share price is KRW per share.",
+  "sources": [
+    {
+      "source_id": "dart_3q26",
+      "tier": 0,
+      "title": "SK hynix quarterly report, period ended 2026-09-30 (DART)",
+      "published_at": "2026-11-16",
+      "retrieved_at": "2026-12-14",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715",
+      "document_status": "quarterly_report_not_annual_audited",
+      "language": "ko",
+      "license_class": "public_regulatory_filing"
+    },
+    {
+      "source_id": "dart_1h26",
+      "tier": 0,
+      "title": "SK hynix half-year report, period ended 2026-06-30 (DART)",
+      "published_at": "2026-08-14",
+      "retrieved_at": "2026-12-14",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003509",
+      "document_status": "half_year_report_not_annual_audited",
+      "language": "ko",
+      "license_class": "public_regulatory_filing"
+    },
+    {
+      "source_id": "release_3q26",
+      "tier": 0,
+      "title": "SK hynix Announces 3Q26 Financial Results (newsroom)",
+      "published_at": "2026-10-28",
+      "retrieved_at": "2026-12-14",
+      "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+      "document_status": "company_release_says_preliminary",
+      "language": "en",
+      "license_class": "public_company_release"
+    },
+    {
+      "source_id": "yahoo_price",
+      "tier": 3,
+      "title": "Yahoo Finance daily chart data, 000660.KS",
+      "published_at": "2026-12-14",
+      "retrieved_at": "2026-12-14",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/000660.KS",
+      "document_status": "market_data_snapshot",
+      "language": "en",
+      "license_class": "discovery_only"
+    }
+  ],
+  "reported_periods": [
+    {
+      "period": "3Q2025",
+      "period_end": "2025-09-30",
+      "period_type": "quarter",
+      "currency": "KRW",
+      "unit": "trillion",
+      "consolidated": true,
+      "document_status": "quarterly_report_not_annual_audited",
+      "revenue": 24.448929,
+      "operating_profit": 11.38339,
+      "net_income": 12.597538,
+      "cash": null,
+      "debt": null,
+      "source_id": "dart_3q26",
+      "evidence": "3Q26 quarterly report, consolidated statement of comprehensive income, prior-year 3-month column",
+      "finance_income": null
+    },
+    {
+      "period": "2Q2026",
+      "period_end": "2026-06-30",
+      "period_type": "quarter",
+      "currency": "KRW",
+      "unit": "trillion",
+      "consolidated": true,
+      "document_status": "half_year_report_not_annual_audited",
+      "revenue": 79.318746,
+      "operating_profit": 60.542608,
+      "net_income": 93.922593,
+      "cash": null,
+      "debt": null,
+      "source_id": "dart_1h26",
+      "evidence": "1H26 half-year report, consolidated statement of comprehensive income, 3-month column (2-2)",
+      "finance_income": 65.858814
+    },
+    {
+      "period": "3Q2026",
+      "period_end": "2026-09-30",
+      "period_type": "quarter",
+      "currency": "KRW",
+      "unit": "trillion",
+      "consolidated": true,
+      "document_status": "quarterly_report_not_annual_audited",
+      "revenue": 104.615483,
+      "operating_profit": 83.333818,
+      "net_income": 39.775593,
+      "cash": 114.459602,
+      "debt": 15.79959,
+      "source_id": "dart_3q26",
+      "evidence": "3Q26 quarterly report: income statement 3-month column (2-2); balance sheet (2-1) cash and cash equivalents 38,324,414 + short-term financial instruments 37,925,282 + short-term investments 38,209,906 million KRW; borrowings 15,799,590 million KRW (note)",
+      "finance_income": -20.429273,
+      "debt_current": 4.555314,
+      "debt_noncurrent": 11.244276
+    }
+  ],
+  "market_snapshot": {
+    "date": "2026-12-14",
+    "close": 1191000,
+    "currency": "KRW",
+    "shares_outstanding_reported": 711116596,
+    "shares_as_of": "2026-09-30",
+    "market_price_source_id": "yahoo_price",
+    "share_count_source_id": "dart_3q26",
+    "price_check": "Yahoo daily series 2026-06-15 to 2026-12-14 (125 sessions) read in full; 2026-12-14 close 1,191,000 is inside the series range (low 1,030,000 on 2026-11-25, high 2,919,000 on 2026-06-22), no gaps or zero prints.",
+    "issued_shares_after_cancellation": 706799093,
+    "treasury_shares_30sep": 19375769,
+    "price_range_6m": {
+      "high": 2919000,
+      "high_date": "2026-06-22",
+      "low": 1030000,
+      "low_date": "2026-11-25"
+    }
+  },
+  "post_period_items": [
+    {
+      "item_id": "dividend_3q26",
+      "kind": "cash_out",
+      "applied": true,
+      "cash_trillion": 14.103466,
+      "text": "3Q26 cash dividend, KRW 20,000 per share, KRW 14,103,466 million in total on the resolution-date share count. Record date 2026-11-30, so the 2026-12-14 price is ex-dividend. The total can change with the record-date share count.",
+      "source_id": "dart_3q26",
+      "evidence": "3Q26 quarterly report, section 6 (dividends), footnote under the dividend table"
+    },
+    {
+      "item_id": "buyback_oct",
+      "kind": "cash_out_and_shares",
+      "applied": true,
+      "shares_total_acquired": 23693272,
+      "shares_acquired_to_sep30": 17750000,
+      "cost_total_trillion": 40.004339,
+      "cash_paid_to_sep30_trillion": 28.841739,
+      "text": "KRW 40.004 trillion buyback (2026-08-20 to 2026-10-21, 23,693,272 shares), all cancelled on 2026-11-05. 17,750,000 shares and KRW 28.842 trillion cash were already out by 30 Sep, so the remaining 5,943,272 shares and KRW 11.163 trillion are post-quarter. Both remainders are subtractions, not figures printed in the filing.",
+      "source_id": "dart_3q26",
+      "evidence": "3Q26 quarterly report: shares table (acquired 17,750,000 in the period), section 4 (post-period events: 23,693,272 shares, KRW 40,004,339,063,500), cash-flow statement (treasury share purchases 28,841,739 million KRW)"
+    },
+    {
+      "item_id": "buyback_new",
+      "kind": "info_only",
+      "applied": false,
+      "text": "New buyback resolved 2026-10-28: up to 14,920,000 shares for KRW 20.0077 trillion, 2026-10-29 to 2027-01-28, for cancellation and employee compensation. The filing gives no executed amount, so it is not reflected in shares or cash.",
+      "source_id": "dart_3q26",
+      "evidence": "3Q26 quarterly report, section 4 (post-period events)"
+    },
+    {
+      "item_id": "penguin",
+      "kind": "info_only",
+      "applied": false,
+      "text": "A subsidiary bought all 200,000 Penguin Solutions convertible preferred shares for USD 377,162,666 in cash on 2026-10-29. It swaps cash for an investment asset and is not reflected in net cash.",
+      "source_id": "dart_3q26",
+      "evidence": "3Q26 quarterly report, note 32 (events after the reporting period)"
+    }
+  ],
+  "management_claims": [
+    {
+      "claim_id": "c1",
+      "claim_type": "management_claim",
+      "confidence": "medium",
+      "source_id": "release_3q26",
+      "text": "Long-term agreements with 14 major customers cover more than half of 2027-28 capacity.",
+      "evidence": "3Q26 results release"
+    },
+    {
+      "claim_id": "c2",
+      "claim_type": "management_claim",
+      "confidence": "medium",
+      "source_id": "release_3q26",
+      "text": "HBM4 is expected to overtake HBM3E in the fourth quarter of 2026.",
+      "evidence": "3Q26 results release"
+    },
+    {
+      "claim_id": "c3",
+      "claim_type": "management_claim",
+      "confidence": "medium",
+      "source_id": "release_3q26",
+      "text": "Capital expenditure will rise significantly in 2027; the M15X ramp is expected to reach its maximum by the end of 2026.",
+      "evidence": "3Q26 results release"
+    },
+    {
+      "claim_id": "c4",
+      "claim_type": "management_claim",
+      "confidence": "low",
+      "source_id": "release_3q26",
+      "text": "Memory shortage is expected to last through 2030.",
+      "evidence": "3Q26 results release; a forward view, not a measurable commitment"
+    },
+    {
+      "claim_id": "c5",
+      "claim_type": "management_claim",
+      "confidence": "medium",
+      "source_id": "release_3q26",
+      "text": "321-layer NAND is expected to exceed half of domestic NAND capacity in the fourth quarter.",
+      "evidence": "3Q26 results release"
+    }
+  ],
+  "old_report": {
+    "file": "sk-hynix-report.html",
+    "dated": "2026-08-02",
+    "price": 1718000,
+    "shares": 712702127,
+    "net_cash_trillion": 69.4,
+    "base_dcf": 1940801,
+    "bear_dcf": 847792,
+    "bull_dcf": 4765361,
+    "prob_weighted": 2373689,
+    "sensitivity": {
+      "8-2": 2003040,
+      "8-3": 2295250,
+      "8-4": 2733564,
+      "9-2": 1739635,
+      "9-3": 1940801,
+      "9-4": 2222434,
+      "10-2": 1541844,
+      "10-3": 1687307,
+      "10-4": 1881257
+    },
+    "note": "Sensitivity values are what the August report's own page script computes (net cash 69.4 rounded). The August article printed ₩1 lower in six cells."
+  },
+  "cash_flow_9m_2026": {
+    "revenue": 236.510516,
+    "operating_profit": 181.486709,
+    "operating_cash_flow": 145.634314,
+    "dividends_received_in_cfo": 14.017349,
+    "capex_ppe": 30.998642,
+    "capex_intangibles": 0.960924,
+    "source_id": "dart_3q26",
+    "evidence": "3Q26 quarterly report, consolidated cash-flow statement (2-4) and income statement cumulative column (2-2), nine months to 2026-09-30"
+  }
+}
