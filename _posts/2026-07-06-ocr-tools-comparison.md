@@ -220,6 +220,6 @@ Project pages, repositories and licences cited above. None of them is an indepen
 - [MarkItDown repository on GitHub](https://github.com/microsoft/markitdown)
 - [PaddleOCR repository on GitHub](https://github.com/PaddlePaddle/PaddleOCR)
 - [MinerU repository on GitHub](https://github.com/opendatalab/MinerU)
-- [github.com/opendatalab/MinerU/blob/master/LICENSE.md](https://github.com/opendatalab/MinerU/blob/master/LICENSE.md)
+- [MinerU Open Source License (LICENSE.md in the repository)](https://github.com/opendatalab/MinerU/blob/master/LICENSE.md)
 - [Docling repository on GitHub](https://github.com/docling-project/docling)
-- [huggingface.co/ibm-granite/granite-docling-258M](https://huggingface.co/ibm-granite/granite-docling-258M)
+- [Granite-Docling-258M model page on Hugging Face](https://huggingface.co/ibm-granite/granite-docling-258M)
