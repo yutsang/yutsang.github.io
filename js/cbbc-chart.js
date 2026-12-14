@@ -10,11 +10,11 @@
 
   var BULL = "#2e7d51";
   var BEAR = "#c14a2b";
-  var INK = "#1a1815";
-  var MUTED = "#706a5e";
-  var GRID = "rgba(26, 24, 21, 0.07)";
-  var GHOST = "rgba(26, 24, 21, 0.35)";
-  var SURFACE = "#f5f1e8";
+  var INK = "#101418";
+  var MUTED = "#56606a";
+  var GRID = "rgba(16,20,24, 0.07)";
+  var GHOST = "rgba(16,20,24, 0.35)";
+  var SURFACE = "#ffffff";
   var MONO = "11px 'IBM Plex Mono', monospace";
 
   var DATA = null;

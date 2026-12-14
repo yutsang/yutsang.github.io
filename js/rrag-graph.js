@@ -10,12 +10,12 @@
     sources: "#c14a2b",
     concepts: "#2e7d51",
     mocs: "#8f6a12",
-    index: "#5158b8",
-    entities: "#5158b8"
+    index: "#4a5bb5",
+    entities: "#4a5bb5"
   };
-  var INK = "#1a1815";
-  var EDGE = "rgba(26, 24, 21, 0.10)";
-  var EDGE_DIM = "rgba(26, 24, 21, 0.04)";
+  var INK = "#101418";
+  var EDGE = "rgba(16,20,24, 0.10)";
+  var EDGE_DIM = "rgba(16,20,24, 0.04)";
   var REPO_BLOB = "https://github.com/yutsang/rrag/blob/main/wiki/";
   var LABEL_MIN_DEG = 18;
 
@@ -185,7 +185,7 @@
       ctx.fillStyle = GROUP_COLORS[n.group] || GROUP_COLORS.index;
       ctx.fill();
       ctx.lineWidth = 2 / scale;
-      ctx.strokeStyle = "#f5f1e8";           // 2px surface ring separates overlapping marks
+      ctx.strokeStyle = "#ffffff";           // 2px surface ring separates overlapping marks
       ctx.stroke();
     }
     ctx.globalAlpha = 1;

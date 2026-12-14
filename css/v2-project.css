@@ -1,0 +1,55 @@
+/*
+ * Project and workshop pages on the v2 look.
+ *
+ * These pages were built on the older design system and keep their own
+ * page-specific styles. This file loads after css/v2.css, points the old
+ * token names (--color-*, --font-*, --radius) at the v2 palette and fonts,
+ * and restyles the shared pieces they use (section headings, buttons, tags),
+ * so there is one set of colours, one typeface and one nav and footer.
+ */
+:root {
+  --color-bg: var(--bg);
+  --color-surface: #ffffff;
+  --color-text: var(--ink);
+  --color-text-muted: var(--muted);
+  --color-border: var(--line);
+  --color-accent: var(--ink);
+  --color-accent-bright: var(--ink);
+  --color-accent-soft: #fff4c2;
+  --color-achievement: var(--hi);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --radius: 6px;
+  --radius-pill: 999px;
+  --font-serif: Manrope, "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-serif);
+  --font-mono: var(--font-serif);
+}
+
+/* One band holds the title and every section, so the content lines up with the heading */
+.pp .band .in { max-width: 1180px; }
+.pp .sec { margin-top: 30px; }
+.pp .band .proj-wrap,
+.pp .band .graph-wrap,
+.pp .band .pbi-wrap,
+.pp .band .selector-wrap,
+.pp .band .container { max-width: none; margin: 0; padding: 0; width: auto; }
+.pp table { font-variant-numeric: tabular-nums; }
+.pp code { background: var(--line); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+.pp a { text-underline-offset: 3px; }
+
+/* Section headings */
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 14px; margin: 0 0 12px; }
+.section-head__lead { min-width: 0; }
+.section-kicker { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .02em; text-transform: none; margin-bottom: 2px; }
+.section-title { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; font-weight: 800; letter-spacing: -.01em; margin: 0; text-align: left; }
+.section-head__action { font-size: 14px; font-weight: 600; color: var(--soft); }
+.about-prose p { color: var(--soft); max-width: 68ch; margin: 0 0 14px; }
+
+/* Buttons and tags */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1px solid var(--ink); cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-secondary { background: none; color: var(--ink); }
+.btn:hover { background: var(--hi); color: var(--hi-ink); border-color: var(--ink); }
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+.project-tags .tag { font-size: 13px; font-weight: 600; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; white-space: normal; background: none; }

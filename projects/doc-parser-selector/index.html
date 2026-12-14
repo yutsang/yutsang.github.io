@@ -1,19 +1,15 @@
+---
+layout: null
+permalink: /projects/doc-parser-selector/
+title: "Document Parser Selector"
+description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your documents and constraints, using the reasoning from my written comparison of the four."
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="/images/favicon.ico">
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <title data-title-en="Document Parser Selector - Yuu">Document Parser Selector - Yuu</title>
-    <meta name="description" content="Score MarkItDown, PaddleOCR, MinerU and Docling against your documents and constraints, using the reasoning from my written comparison of the four.">
-    <link rel="canonical" href="https://ytsang.com/projects/doc-parser-selector/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css?v=11">
-    <script src="/js/i18n.js?v=2"></script>
-    <style>
+{% include v2-head.html %}
+<link rel="stylesheet" href="/css/v2-project.css?v=2">
+<style>
         /* Page-specific: reuses site.css tokens (--color-*, --font-*), no new palette */
         .selector-wrap { max-width: 46rem; }
         .option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; margin-top: 1.25rem; }
@@ -48,30 +44,13 @@
         .selector-note a { color: var(--color-accent); }
     </style>
 </head>
-<body>
-    <nav class="nav" aria-label="Primary">
-        <div class="nav-container">
-            <a class="nav-brand" href="/index.html">Yuu</a>
-            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="nav-links" id="primary-nav">
-                <a href="/index.html"><span data-lang="en">Home</span></a>
-                <a href="/projects/" class="active"><span data-lang="en">Projects</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span></a>
-                <a href="/about/"><span data-lang="en">About</span></a>
-            </div>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <h1 class="hero-title"><span data-lang="en">Document Parser Selector</span></h1>
-        <p class="hero-subtitle">
-            <span data-lang="en">Tell it what your documents look like and what you care about, and it scores four open-source parsers. The scoring follows my written comparison of the same tools.</span>
-        </p>
-    </section>
-
-    <section class="section">
+<body class="pp">
+{% include v2-top.html nav="projects" %}
+<main id="main">
+<div class="band"><div class="in">
+  <h1>Document Parser Selector</h1>
+  <p class="intro">Tell it what your documents look like and what you care about, and it scores four open-source parsers. The scoring follows my written comparison of the same tools.</p>
+<div class="sec">
         <div class="container selector-wrap">
             <div class="section-head">
                 <div class="section-head__lead">
@@ -118,43 +97,10 @@
                 <span data-lang="en">The scores and reasons come from the closing section of <a href="/insights/ocr-tools-comparison/">my comparison of MarkItDown, MinerU, PaddleOCR and Docling</a>, turned into something you can click through. The weights are rough, so test the top pick on a sample of your own documents before committing to it.</span>
             </p>
         </div>
-    </section>
-
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-about">
-                <div class="footer-brand">Yuu</div>
-                <p class="footer-tagline">
-                    <span data-lang="en">Projects and notes on data analysis, software, and decision modelling.</span>
-                </p>
-            </div>
-            <div class="footer-col">
-                <h2><span data-lang="en">Pages</span></h2>
-                <a href="/index.html"><span data-lang="en">Home</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span></a>
-                <a href="/projects/"><span data-lang="en">Projects</span></a>
-                <a href="/recommendations/"><span data-lang="en">Recommendations</span></a>
-                <a href="/about/"><span data-lang="en">About</span></a>
-            </div>
-            <div class="footer-col">
-                <h2><span data-lang="en">Elsewhere</span></h2>
-                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span></a>
-                <a href="https://github.com/yutsang" rel="noopener noreferrer">GitHub →</a>
-            </div>
-            <div class="footer-col footer-colophon">
-                <h2><span data-lang="en">Colophon</span></h2>
-                <p>
-                    <span data-lang="en">Written in Hong Kong.</span>
-                </p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© 2026 Yuu</span>
-        </div>
-    </footer>
-
-    <script src="/js/site-config.js"></script>
-    <script src="/js/site-ui.js?v=2"></script>
+    </div>
+</div></div>
+</main>
+{% include v2-foot.html %}
     <script>
     (function () {
         const REASON_TEXT = {

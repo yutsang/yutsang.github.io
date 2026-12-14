@@ -8,9 +8,9 @@
   "use strict";
 
   var ACCENT = "#c14a2b";
-  var INK = "#1a1815";
-  var MUTED = "#706a5e";
-  var GRID = "rgba(26, 24, 21, 0.07)";
+  var INK = "#101418";
+  var MUTED = "#56606a";
+  var GRID = "rgba(16,20,24, 0.07)";
   var MONO = "11px 'IBM Plex Mono', monospace";
 
   var DATA = null;

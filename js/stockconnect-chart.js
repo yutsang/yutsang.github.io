@@ -9,9 +9,9 @@
 
   var BUY = "#2e7d51";
   var SELL = "#c14a2b";
-  var INK = "#1a1815";
-  var MUTED = "#706a5e";
-  var GRID = "rgba(26, 24, 21, 0.07)";
+  var INK = "#101418";
+  var MUTED = "#56606a";
+  var GRID = "rgba(16,20,24, 0.07)";
   var MONO = "11px 'IBM Plex Mono', monospace";
 
   var DATA = null;
@@ -309,7 +309,7 @@
       ctx.fillText(t[i][0], x(i), dim.h - padB + 8);
     });
 
-    ctx.strokeStyle = "#5158b8"; ctx.lineWidth = 2;
+    ctx.strokeStyle = "#4a5bb5"; ctx.lineWidth = 2;
     ctx.beginPath();
     t.forEach(function (r, i) { i ? ctx.lineTo(x(i), y(r[1])) : ctx.moveTo(x(i), y(r[1])); });
     ctx.stroke();

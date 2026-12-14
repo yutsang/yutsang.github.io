@@ -11,8 +11,8 @@
 
   var UP = "#2e7d51";
   var DOWN = "#c14a2b";
-  var MUTED = "#706a5e";
-  var GRID = "rgba(26, 24, 21, 0.07)";
+  var MUTED = "#56606a";
+  var GRID = "rgba(16,20,24, 0.07)";
   var MONO = "11px 'IBM Plex Mono', monospace";
 
   var DATA = null;

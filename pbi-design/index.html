@@ -1,27 +1,15 @@
+---
+layout: null
+permalink: /pbi-design/
+title: "Power BI Design"
+description: "Slides from a Power BI design session on colour, layout and visuals, plus using AI and TMDL to build the model, with a manual that builds the same dashboard step by step."
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="/images/favicon.ico">
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <title data-title-en="Power BI Design - Yuu">Power BI Design - Yuu</title>
-    <meta name="description" content="Slides from a Power BI design session on colour, layout and visuals, plus using AI and TMDL to build the model, with a manual that builds the same dashboard step by step.">
-    <link rel="canonical" href="https://ytsang.com/pbi-design/">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ytsang.com/pbi-design/">
-    <meta property="og:site_name" content="Yuu">
-    <meta property="og:title" content="Power BI Design">
-    <meta property="og:description" content="Colour, layout, visuals and AI + TMDL: slides and a follow-along manual for a Power BI design session.">
-    <meta property="og:image" content="https://ytsang.com/images/pbi-design-card.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="alternate" type="application/rss+xml" title="Yuu" href="https://ytsang.com/feed.xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css?v=11">
-    <script src="/js/i18n.js?v=2"></script>
-    <style>
+{% include v2-head.html %}
+<link rel="stylesheet" href="/css/v2-project.css?v=3">
+<style>
         .pbi-wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
         .deck-panel { background: #0C233C; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
         .deck-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #0C233C; }
@@ -39,6 +27,7 @@
         .pbi-card h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; margin-bottom: 0.5rem; }
         .pbi-card p { color: var(--color-text-muted); line-height: 1.6; margin-bottom: 1rem; }
         .pbi-card .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .pbi-card .row span { color: inherit; }
         .pbi-card .btn { padding: 0.6rem 1.05rem; font-size: 0.72rem; }
         .pbi-parts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; }
         .pbi-parts li { border-top: 2px solid var(--color-text); padding-top: 0.7rem; }
@@ -57,30 +46,13 @@
         @media (max-width: 480px) { .pbi-parts { grid-template-columns: 1fr; } }
     </style>
 </head>
-<body>
-    <nav class="nav" aria-label="Primary">
-        <div class="nav-container">
-            <a class="nav-brand" href="/index.html">Yuu</a>
-            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="nav-links" id="primary-nav">
-                <a href="/index.html"><span data-lang="en">Home</span></a>
-                <a href="/projects/" class="active"><span data-lang="en">Projects</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span></a>
-                <a href="/about/"><span data-lang="en">About</span></a>
-            </div>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <h1 class="hero-title">Power BI Design</h1>
-        <p class="hero-subtitle">
-            <span data-lang="en">A session on colour, layout and choosing visuals in Power BI, then building a report with help from AI and TMDL. The slides are below, with a manual that builds the same dashboard from a blank file.</span>
-        </p>
-    </section>
-
-    <section class="section about-section">
+<body class="pp">
+{% include v2-top.html nav="projects" %}
+<main id="main">
+<div class="band"><div class="in">
+  <h1>Power BI Design</h1>
+  <p class="intro">A session on colour, layout and choosing visuals in Power BI, then building a report with help from AI and TMDL. The slides are below, with a manual that builds the same dashboard from a blank file.</p>
+<div class="sec">
         <div class="pbi-wrap">
             <header class="section-head">
                 <div class="section-head__lead">
@@ -100,9 +72,9 @@
                 <span class="deck-hint"><span data-lang="en">Click the slide once, then use ← → or Space.</span></span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="section about-section">
+    <div class="sec">
         <div class="pbi-wrap">
             <header class="section-head">
                 <div class="section-head__lead">
@@ -134,9 +106,9 @@
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="section about-section">
+    <div class="sec">
         <div class="pbi-wrap">
             <header class="section-head">
                 <div class="section-head__lead">
@@ -153,42 +125,10 @@
                 <li><b>06</b><span data-lang="en">Recap</span><em><span data-lang="en">The same report in four colourways, and what to change first.</span></em></li>
             </ol>
         </div>
-    </section>
-
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-about">
-                <div class="footer-brand">Yuu</div>
-                <p class="footer-tagline">
-                    <span data-lang="en">Projects and notes on data analysis, software, and decision modelling.</span>
-                </p>
-            </div>
-            <div class="footer-col">
-                <h2><span data-lang="en">Pages</span></h2>
-                <a href="/index.html"><span data-lang="en">Home</span></a>
-                <a href="/insights/"><span data-lang="en">Insights</span></a>
-                <a href="/projects/"><span data-lang="en">Projects</span></a>
-                <a href="/about/"><span data-lang="en">About</span></a>
-            </div>
-            <div class="footer-col">
-                <h2><span data-lang="en">Elsewhere</span></h2>
-                <a href="mailto:contact@ytsang.com"><span data-lang="en">Email →</span></a>
-                <a href="https://github.com/yutsang" rel="noopener noreferrer">GitHub →</a>
-            </div>
-            <div class="footer-col footer-colophon">
-                <h2><span data-lang="en">Colophon</span></h2>
-                <p>
-                    <span data-lang="en">Written in Hong Kong.</span>
-                </p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© 2026 Yuu</span>
-        </div>
-    </footer>
-
-    <script src="/js/site-config.js"></script>
-    <script src="/js/site-ui.js?v=2"></script>
+    </div>
+</div></div>
+</main>
+{% include v2-foot.html %}
     <script>
     (function () {
         var frame = document.getElementById('deckFrame');
