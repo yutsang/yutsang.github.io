@@ -2,7 +2,7 @@
 layout: insight
 title: "The Romance Hidden in the Code"
 date: 2026-09-14
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [Culture, Engineering]
 permalink: /insights/engineering-romance/
 excerpt: "Engineers and founders keep hiding things in official numbers, names, specs and hardware, from Google's IPO filing and Nvidia's Hugging Face price to a Mars parachute and the Voyager golden record."
@@ -12,7 +12,7 @@ excerpt: "Engineers and founders keep hiding things in official numbers, names, 
 
 In 2004, Google's IPO filing with the SEC didn't ask for a round number. It asked to raise $2,718,281,828: $1 billion times e, the base of the natural logarithm, to nine decimal places. Enough journalists missed it that papers had to explain the joke. Google did it again in October 2015, weeks after reorganising under a new parent called Alphabet. Its first buyback under the new name was $5,099,019,513.59, the square root of 26 times a billion. There are 26 letters in the alphabet.
 
-When Nvidia agreed to buy Hugging Face in September, its [announcement](https://blogs.nvidia.com/blog/2026/09/03/nvidia-to-acquire-hugging-face/) gave the price as $12,930,300,000. Drop the zeros and punctuation and 129303 is the decimal value of the Unicode code point for 🤗, the emoji officially named "hugging face". As [The New Stack reported](https://thenewstack.io/nvidia-acquires-hugging-face/), co-founder Thomas Wolf alluded to it on LinkedIn soon after. Read as a hex colour, #129303 is also a bright green, not far from Nvidia's own.
+When Nvidia agreed to buy Hugging Face in September 2026, its [announcement on Nvidia’s blog](https://blogs.nvidia.com/blog/2026/09/03/nvidia-to-acquire-hugging-face/) gave the price as $12,930,300,000. Drop the zeros and punctuation and 129303 is the decimal value of the Unicode code point for 🤗, the emoji officially named "hugging face". As [The New Stack reported](https://thenewstack.io/nvidia-acquires-hugging-face/), co-founder Thomas Wolf alluded to it on LinkedIn soon after. Read as a hex colour, #129303 is also a bright green, not far from Nvidia's own.
 
 ## Names as devotion
 

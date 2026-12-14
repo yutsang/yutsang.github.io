@@ -2,7 +2,7 @@
 layout: insight
 title: "Kimi K3 and the Two Kinds of Open Model"
 date: 2026-07-19
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [AI, LLM, Open Source]
 permalink: /insights/kimi-k3-local-model-ecosystem/
 excerpt: "Moonshot's Kimi K3 is a 2.8-trillion-parameter open-weight model that scores close to the best closed models. Open weights do not make it something you can run at home, and that gap matters more than the benchmark table."
@@ -18,7 +18,7 @@ On [Artificial Analysis's Intelligence Index](https://artificialanalysis.ai/arti
 
 Two things temper that. Most of the numbers available in mid-July 2026 were Moonshot's own or came from a single evaluator, so treat them as directional. And [Artificial Analysis](https://artificialanalysis.ai/articles/kimi-k3-achieves-3-in-the-artificial-analysis-intelligence-index-comparable-to-opus-4-8-and-gpt-5-5) measured K3's hallucination rate on its knowledge test going up from 39% to 51% compared with K2.6, even as its accuracy rose from 33% to 46%; [The Decoder](https://the-decoder.com/kimis-open-model-k3-nears-gpt-5-6-sol-and-fable-5-while-signaling-the-end-of-super-cheap-chinese-ai/) reported the same trade-off.
 
-The price changed too. K3 was listed at $3 per million input tokens and $15 per million output, against $0.95 and $4 for K2.6, on Moonshot's [K3](https://kimi.com/resources/kimi-k3-pricing) and [K2.6](https://kimi.com/resources/kimi-k2-6-pricing) pricing pages as checked in December 2026. Moonshot has released newer variants since, such as [K3.1 Pro in October 2026](https://simonwillison.net/2026/Oct/23/), so check the current rates before relying on these. That puts it in the same bracket as Claude's Sonnet line. Chinese open-weight labs have usually priced below the closed labs, so a Sonnet-class price is a shift.
+The price changed too. K3 was listed at $3 per million input tokens and $15 per million output, against $0.95 and $4 for K2.6, on Moonshot's [K3 pricing page](https://kimi.com/resources/kimi-k3-pricing) and [K2.6 pricing page](https://kimi.com/resources/kimi-k2-6-pricing) as checked in December 2026. Moonshot has released newer variants since, such as [K3.1 Pro in October 2026](https://simonwillison.net/2026/Oct/23/), so check the current rates before relying on these. Chinese open-weight labs have usually priced below the closed labs, so a move from $0.95 and $4 to $3 and $15 is a shift. This post did not compare it with a closed model's price on a given date.
 
 ## What it means for Claude and Codex
 
@@ -32,9 +32,9 @@ OpenAI's [April 2026 Codex update](https://openai.com/index/codex-for-almost-eve
 
 This is the part most of the K3 coverage skipped.
 
-Local inference is limited by memory. The model has to fit in VRAM (or unified memory), and once it fits, speed depends mostly on memory bandwidth, because generating each token means streaming the weights through the GPU again. Raw compute matters less. In practice that gives three rough tiers, as of mid-2026. A consumer GPU with 8 to 12 GB is comfortable with 3 to 8B models. A high-end card with 24 to 32 GB, an RTX 5090 for example, runs quantised 30B-class models well and is about the ceiling for one person's desk. Anything bigger, the 70B-plus dense models and large MoE models, needs data-centre cards with 80 GB or more each, usually several of them.
+Local inference is limited by memory. The model has to fit in VRAM (or unified memory), and once it fits, speed depends mostly on memory bandwidth, because generating each token means reading the model's active weights from memory again. A dense model reads all of its weights for every token. A mixture-of-experts model reads only the experts it routes that token to, but every expert still has to sit in memory, so the memory requirement follows the total size and the speed follows the active size. Raw compute matters less. In practice that gives four rough tiers, as of mid-2026. A consumer GPU with 8 to 12 GB is comfortable with 3 to 8B models. A high-end card with 24 to 32 GB, an RTX 5090 for example, runs quantised 30B-class models well and is about the ceiling for one person's single-GPU desk. Machines with large unified memory, such as high-end Macs with 128 GB or more, can hold bigger quantised models, at lower memory bandwidth and therefore slower generation than a GPU. Beyond that, the 70B-plus dense models and large MoE models need data-centre cards with 80 GB or more each, usually several of them in one server or across servers.
 
-K3 is 2.8 trillion parameters. Even squeezed to 2 bits per weight, that is about 700 GB before the KV cache. When the weights did come out on 27 July, as promised, [the native MXFP4 checkpoint needed roughly 1.4 TB of memory](https://thenewstack.io/kimi-k3-open-weights/), which means a multi-node cluster, not a workstation. The licence allows download, self-hosting and fine-tuning. The hardware rules out almost everyone.
+K3 is 2.8 trillion parameters. Even squeezed to 2 bits per weight, that is about 700 GB before the KV cache. When the weights did come out on 27 July 2026, as promised, [the native MXFP4 checkpoint needed roughly 1.4 TB of memory](https://thenewstack.io/kimi-k3-open-weights/), which means a multi-node cluster, not a workstation. Moonshot's [Kimi K3 License](https://github.com/MoonshotAI/Kimi-K3/blob/main/LICENSE) is a bespoke licence, not the modified MIT licence K2 used. Reporting by [VentureBeat](https://venturebeat.com/technology/kimi-k3s-full-weights-are-here-but-theyre-open-with-a-caveat-what-enterprises-should-know) and [Simon Willison](https://simonwillison.net/2026/jul/27/kimi-k3) says it reads like MIT for most of its length, allowing download, self-hosting and fine-tuning, but requires the "Kimi K3" name to be shown prominently above a scale threshold (reported as 100 million users or $20 million in monthly revenue) and requires a separate agreement for larger companies and for model-as-a-service businesses. This post did not read the full licence text, so read it before relying on any of that. The hardware rules out almost everyone anyway.
 
 What K3's open weights give in practice, then, is self-hosting for organisations that already run large GPU clusters: deployment on their own infrastructure, fine-tuning without depending on one vendor's API, and a frontier-class option that is neither American nor tied to a single provider. That is worth a lot to those organisations. It does nothing for an individual developer with a laptop.
 
@@ -56,6 +56,8 @@ Even if you never touch K3's weights, some of it spreads. The techniques are pub
 
 Moonshot moved quickly. In July 2025 it released Kimi K2 and committed to open weights after DeepSeek had taken most of the attention. K2.6 in April 2026 was the first open-weight model to lead SWE-bench Pro outright, at 58.6% against GPT-5.4's 57.7% and Claude Opus 4.6's 53.4%, according to Moonshot's [K2.6 release post](https://www.kimi.com/blog/kimi-k2-6). Those are vendor-reported figures. K3 arrived in July, just before the World Artificial Intelligence Conference in Shanghai.
 
+Related posts: [the AI agents overview](/insights/ai-agents-overview/) and [the loop engineering notes](/insights/loop-engineering-agent-stack/).
+
 ## Sources
 
 Figures are as reported in July 2026 unless a date is given, and prices and rankings have moved since.
@@ -67,3 +69,7 @@ Figures are as reported in July 2026 unless a date is given, and prices and rank
 - [The New Stack: K3 open weights](https://thenewstack.io/kimi-k3-open-weights/)
 - [OpenAI: Codex for (almost) everything](https://openai.com/index/codex-for-almost-everything/)
 - [Moonshot: Kimi K2.6 release post](https://www.kimi.com/blog/kimi-k2-6)
+- [Simon Willison on K3.1 Pro, October 2026](https://simonwillison.net/2026/Oct/23/)
+- [Moonshot: Kimi K3 License (GitHub)](https://github.com/MoonshotAI/Kimi-K3/blob/main/LICENSE)
+- [VentureBeat: K3 weights are open, with a caveat](https://venturebeat.com/technology/kimi-k3s-full-weights-are-here-but-theyre-open-with-a-caveat-what-enterprises-should-know)
+- [Simon Willison on the K3 weights release, 27 July 2026](https://simonwillison.net/2026/jul/27/kimi-k3)

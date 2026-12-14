@@ -2,7 +2,7 @@
 layout: insight
 title: "Good Fruit, Few Customers: Marketing Ideas for a Small Fruit Brand"
 date: 2026-12-06
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [Marketing, Brand]
 permalink: /insights/small-fruit-brand-marketing/
 thumbnail: https://ytsang.com/images/insights/marketing-ideas/thumb.png
@@ -16,7 +16,7 @@ Being seen splits into three gates: people have to remember the brand, recognise
 
 <figure>
   <img decoding="async" src="/images/insights/marketing-ideas/gates-en.svg" width="440" height="226" alt="Three gates in the order to work on them. One: will they remember it, the cheapest. Two: can they recognise it, the base layer. Three: can they buy it, which costs the most.">
-  <figcaption>The three gates, in the order to work on them</figcaption>
+  <figcaption>The order is a planning rule of thumb, not a tested result.</figcaption>
 </figure>
 
 ## Finding the leak
@@ -35,7 +35,7 @@ Certificates, origin labels and delivery promises get a fruit onto the shelf and
 
 Two official accounts from Taiwan show how this works, and neither post had anything to do with what the account sells. In July 2026 someone posted only the name of the National Palace Museum's southern branch on Threads. The museum's account answered with a two-character reply meaning roughly "what?", in the voice of someone just called away from their desk, and it gathered around 95,000 likes.
 
-In August a user asked a motorcycle maker's account why their iPhone battery health had dropped to 77%. The account gave a complete, serious answer, then closed by asking what that had to do with a motorcycle company.
+In August 2026 a user asked a motorcycle maker's account why their iPhone battery health had dropped to 77%. The account gave a complete, serious answer, then closed by asking what that had to do with a motorcycle company.
 
 For a fruit brand, decide in one sentence who is speaking, say a farmer who has been up since five, and write every reply as that person. Keep the voice for light questions. A complaint about a bad batch gets a plain apology and a refund, in a private message, with no joke attached. The voice also has to stay accurate about the fruit, so leave out health claims and promises about sweetness you cannot measure.
 
@@ -51,7 +51,7 @@ Round fruit is hard to light. A sphere lit from every direction turns into a fla
 
 <figure>
   <img decoding="async" src="/images/insights/marketing-ideas/light-en.svg" width="440" height="292" alt="Top view: a dark backdrop behind a round fruit, a main light on the left, a rim light behind on the right, the camera in front.">
-  <figcaption>Top view of the lighting</figcaption>
+  <figcaption>A sketch of one possible set-up, not to scale.</figcaption>
 </figure>
 
 Also shoot the cut surface, a drop of water on the skin and a hand holding the fruit. They show what it looks like inside, how fresh it is and how big it is.
@@ -78,7 +78,7 @@ Bring the domain, handles, payment account, invoice header, packaging and applic
 
 <figure>
   <img decoding="async" src="/images/insights/marketing-ideas/names-en.svg" width="440" height="262" alt="Before: brand, shop, social handle, bank account and invoice each carry a different name, and the customer sees the bank account name at payment. After: all five carry the same name.">
-  <figcaption>Five names before, one name after</figcaption>
+  <figcaption>The five places are examples of where a brand name shows up. Yours may differ.</figcaption>
 </figure>
 
 ### Two price lines, and a logo that fits on a sticker
@@ -91,7 +91,7 @@ The logo has to survive being shrunk to the sticker on a single piece of fruit. 
 
 Someone standing in front of a box of fruit wants to know where it is from, which variety it is, whether it is sweet and when it was picked. Print all four on the pack. A clear lid makes the fruit look fuller and leaves room for them. A sugar reading in Brix or a harvest date turns "sweet" from a claim into something a buyer can check.
 
-Pink Lady apples show how far this can go. The heart sticker goes on only after the fruit passes checks on sugar, firmness, colour and defects, independent bodies verify compliance, and the brand says 70 to 80% of the crop makes the grade. The sticker is a promise a buyer can test on a single apple.
+Pink Lady apples show how far this can go. The heart sticker goes on only after the fruit passes checks on sugar, firmness, colour and defects, and independent bodies verify compliance. The sticker is a promise a buyer can test on a single apple.
 
 A few details are cheap: a festive message that changes with the season on the same box, and a box built to be reused, as a piggy bank or a wedding favour box, so it stays in the home.
 
@@ -139,7 +139,7 @@ Week 1 costs nothing. Write down the one sentence that says who is speaking, pos
 
 In weeks 2 to 6, settle on one name and one character, then change the payment account, handles, invoice header and pack stickers to match.
 
-In weeks 6 to 12, pick one buyer, fair or event from the distribution section and run it with followers, scans and orders recorded.
+In weeks 7 to 12, pick one buyer, fair or event from the distribution section and run it with followers, scans and orders recorded.
 
 At the end of the quarter, review those three numbers plus the average time you take to answer a comment. Along the way, stop trying to persuade with specifications, and stop proving authenticity with images that cannot survive a zoom.
 

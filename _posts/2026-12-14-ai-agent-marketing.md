@@ -49,7 +49,8 @@ The costs are the usual ones for a rented model. Pricing is per token, so bursty
 This means running an open-weight, deliberately steerable model on your own hardware, inside your own agent scaffolding. Nous Research's Hermes line is the obvious example.
 
 ```bash
-# Serve an open-weight Hermes model locally (Hermes 4 70B as the example)
+# Serve an open-weight Hermes model (Hermes 4 70B, the version this post names as of December 2026;
+# check Nous Research for the current model before copying this)
 vllm serve NousResearch/Hermes-4-70B --max-model-len 32768
 ```
 
@@ -62,23 +63,66 @@ messages = [
 ]
 ```
 
-Hermes-family models are trained to follow the system prompt closely, so the brand voice you write is the voice you should get, including registers a safety-tuned frontier model resists, and fine-tuning on your own copy archive puts that voice into the weights. Nothing leaves your infrastructure, which for unannounced products or client NDAs can settle the question on its own. A rented GPU box costs the same at 3 a.m. as at noon, so always-on listening and high-volume variant generation should get much cheaper under sustained load. And the model never changes under you mid-campaign.
+Hermes-family models are trained to follow the system prompt closely, so the brand voice you write is the voice you should get, including registers a safety-tuned frontier model resists, and fine-tuning on your own copy archive puts that voice into the weights. On your own hardware, nothing leaves your infrastructure, which for unannounced products or client NDAs can settle the question on its own. If you rent GPUs from a cloud provider instead, your prompts sit on that provider's machines, so the data question moves to the rental contract and is no longer settled by the model choice. Either way a GPU box, owned or rented by the hour, costs the same at 3 a.m. as at noon, so always-on listening and high-volume variant generation should get much cheaper under sustained load. And the model never changes under you mid-campaign.
 
 The costs fall on you. You are the platform team: serving, monitoring, context management and tool-calling glue are built from open components and maintained by you. The worry about reasoning is the usual one. On a single draft you may not be able to tell the difference, but on long multi-step runs a smaller open model is more likely to skip steps, malform tool calls or write a confident wrong summary, and you would compensate with smaller steps, more validation and more retries. You also own the guardrails. A very obedient model will follow a bad prompt straight into a public mistake in your brand's name, so content filters, human approval gates and audit logs become your job.
 
 ## Head to head
 
-| | Claude way | Hermes way |
-|---|---|---|
-| Model quality (long agentic runs) | Expected to be stronger | Expected to need scaffolding |
-| Copy quality ceiling | Frontier | High with fine-tuning |
-| Persona steerability | Bounded by safety training | Near-total |
-| Data residency | Vendor API (enterprise terms) | Fully on-prem |
-| Cost shape | Per token: cheap bursts, pricey always-on | Fixed infra: pricey idle, cheap at volume |
-| Plumbing | MCP / Agent SDK, mostly config | DIY from open components |
-| Brand safety | Baseline built in | Your responsibility |
-| Ops burden | Close to none | Real MLOps |
-| Best at | Strategy, analysis, complex multi-step work | Voice-heavy volume work, sensitive data, 24/7 listening |
+<table>
+<caption>Expected differences between the two approaches. These are assumptions, not measurements.</caption>
+<thead><tr>
+<th scope="col">Criterion</th>
+<th scope="col">Claude way</th>
+<th scope="col">Hermes way</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">Model quality (long agentic runs)</th>
+<td>Expected to be stronger</td>
+<td>Expected to need scaffolding</td>
+</tr>
+<tr>
+<th scope="row">Copy quality ceiling</th>
+<td>Frontier</td>
+<td>High with fine-tuning</td>
+</tr>
+<tr>
+<th scope="row">Persona steerability</th>
+<td>Bounded by safety training</td>
+<td>Near-total</td>
+</tr>
+<tr>
+<th scope="row">Data residency</th>
+<td>Vendor API (enterprise terms)</td>
+<td>On-prem, or the GPU host's terms if rented</td>
+</tr>
+<tr>
+<th scope="row">Cost shape</th>
+<td>Per token: cheap bursts, pricey always-on</td>
+<td>Fixed infra: pricey idle, cheap at volume</td>
+</tr>
+<tr>
+<th scope="row">Plumbing</th>
+<td>MCP / Agent SDK, mostly config</td>
+<td>DIY from open components</td>
+</tr>
+<tr>
+<th scope="row">Brand safety</th>
+<td>Baseline built in</td>
+<td>Your responsibility</td>
+</tr>
+<tr>
+<th scope="row">Ops burden</th>
+<td>Close to none</td>
+<td>Real MLOps</td>
+</tr>
+<tr>
+<th scope="row">Best at</th>
+<td>Strategy, analysis, complex multi-step work</td>
+<td>Voice-heavy volume work, sensitive data, 24/7 listening</td>
+</tr>
+</tbody></table>
 
 Every cell is an expectation from how the tools are built, not a result from a test.
 
@@ -95,3 +139,13 @@ If the campaign's bottleneck is judgement and you would rather ship this quarter
 To settle any of this you would run the same bilingual campaign brief through both set-ups and compare them on the share of drafts that human editors accept, how consistent the voice stays across English and Chinese, how often a tool call fails per agent run, the cost per accepted asset, and the turnaround from brief to scheduled post.
 
 I have not done that, so I cannot say which side the numbers would favour. The open question is whether the reasoning gap on long runs is small enough that the cheaper always-on side makes up for it, and only a campaign's own data can answer that.
+
+## Sources
+
+- [Nous Research announcement of Hermes 4](https://forum.nousresearch.com/t/nous-research-presents-hermes-4-our-latest-line-of-open-source-models/270), August 2025.
+- [Hermes-4-70B model repository](https://huggingface.co/NousResearch/Hermes-4-70B) on Hugging Face, the model named in the serving example.
+- [claude-agent-sdk on PyPI](https://pypi.org/project/claude-agent-sdk/), the package in the first code sketch.
+- [Model Context Protocol](https://modelcontextprotocol.io/), the connector standard the first sketch refers to.
+- [vLLM documentation](https://docs.vllm.ai/), the serving tool in the second sketch.
+
+Every comparison in the table is an expectation from how these tools are built and sold. None of these sources measures marketing work.

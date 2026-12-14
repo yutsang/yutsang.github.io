@@ -2,7 +2,7 @@
 layout: insight
 title: "Prompt Structure and Task Design"
 date: 2026-04-05
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [Tutorial, AI]
 permalink: /insights/prompt-engineering-guide/
 thumbnail: terminal
@@ -41,7 +41,7 @@ When a prompt isn't working, ask what you left implicit. It is usually the audie
 
 ## Few-shot examples
 
-The [GPT-3 paper](https://arxiv.org/abs/2005.14165) introduced the idea. Two to five worked examples before the real query teach the model the format, tone and edge cases more reliably than any description.
+The [GPT-3 paper](https://arxiv.org/abs/2005.14165) demonstrated few-shot prompting at scale and popularised it. Two to five worked examples before the real query teach the model the format, tone and edge cases more reliably than any description.
 
 ```
 Classify each customer message as: BILLING, TECHNICAL, ACCOUNT, or OTHER.
@@ -65,7 +65,7 @@ The examples cover the categories you care about, include the edge cases worth s
 
 If code reads the output, don't parse prose. Ask for JSON, XML or a delimited format and give the schema. [OpenAI's structured outputs](https://platform.openai.com/docs/guides/structured-outputs) and [Anthropic's structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) both constrain the response to a JSON schema at the API level, as does strict [tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), so you get a typed object back instead of parsing and hoping.
 
-When you can't use a schema feature, you can still guide the model:
+When you can't use a schema feature, you can still guide the model with a plain-text schema sketch. It is shorthand, not valid JSON Schema, and the comments and type names are there for the model to read:
 
 ```
 Respond in JSON with exactly these keys:
@@ -141,11 +141,11 @@ This is the one list in the post, and it stays a list because it is meant to be 
 4. What should the model do when it doesn't know? Say so explicitly.
 5. If the output is wrong, will I be able to tell why? Structured output makes this much easier.
 6. Does the same prompt give different answers on the same input? Add a tie-breaking rule or tighten the format.
-7. Am I spending the first 2,000 tokens on boilerplate that never changes? Put it at the start of the system prompt so it can be cached.
+7. Am I spending the first part of the prompt on boilerplate that never changes? Put it at the start of the system prompt so it can be cached. Caching only applies above a minimum prompt length, and that minimum differs by model and provider, so check [Anthropic's prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and [OpenAI's prompt caching guide](https://platform.openai.com/docs/guides/prompt-caching) for the current figure.
 
 ## Common mistakes
 
-Negative instructions tend to backfire. "Don't mention pricing" often leads to the model mentioning pricing, so state what you do want instead.
+A negative instruction is a common thing to find when debugging a prompt. "Don't mention pricing" sometimes ends with the model mentioning pricing anyway, and rewriting it as what you do want ("answer only about features and availability") is a fix to try. That is practitioner experience, not a measured effect.
 
 Very long system prompts get partly ignored. Five thousand tokens of rules means most of them lose out; prune to the ten that matter.
 
@@ -154,6 +154,8 @@ For classification, extraction and parsing, people often reach for temperature 0
 Look at how the model actually failed before blaming the prompt. Did it misread the input, make something up, or pick the wrong format? Each needs a different fix.
 
 Finally, don't test on one example. A prompt that works on one input and fails on the next only got lucky once. Test on a varied set.
+
+Related posts: [the RAG guide](/insights/understanding-rag/), [the AI agents overview](/insights/ai-agents-overview/) and [the loop engineering notes](/insights/loop-engineering-agent-stack/).
 
 ## Further reading
 

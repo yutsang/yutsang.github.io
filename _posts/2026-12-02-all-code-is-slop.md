@@ -2,7 +2,7 @@
 layout: insight
 title: "How Lauren Tan Works with Coding Agents"
 date: 2026-12-02
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [AI, Agents, Engineering]
 permalink: /insights/all-code-is-slop/
 thumbnail: terminal
@@ -13,11 +13,11 @@ excerpt: "Drawn from the talk All Code Is Slop (Except Mine) and the skills Tan 
 
 These are reading notes on a conference talk, an interview and a published set of skills. Everything here is Tan's own account, as reported in the sources below, and none of it has been tested independently.
 
-On 11 November 2026, Lauren Tan spoke at AI Engineer CODE in San Francisco under the title All Code Is Slop (Except Mine). Tan goes by poteto online and works on Grok Bot at SpaceXAI, the AI group Cursor [joined](https://alternativeto.net/news/2026/8/cursor-joins-spacex-as-part-of-spacexai-to-enhance-grok-platform/) after SpaceX bought it this year. In the talk Tan reports personally shipping 3,000 pull requests to production the month before. Tan puts that down to trust, built by investing in the environment an agent works in until you can rely on it to do the right thing. Getting there took Tan six months.
+On 11 November 2026, Lauren Tan spoke at AI Engineer CODE in San Francisco under the title All Code Is Slop (Except Mine). Tan goes by poteto online and works on Grok Bot at SpaceXAI. SpaceX announced on 16 June 2026 that it would buy Cursor for $60 billion in stock ([TechCrunch](https://techcrunch.com/2026/06/16/spacex-to-acquire-cursor-for-60b-in-stock-days-after-blockbuster-ipo/)); I have not checked whether that deal has closed. In the talk Tan reports personally shipping 3,000 pull requests to production the month before. Tan puts that down to trust, built by investing in the environment an agent works in until you can rely on it to do the right thing. Getting there took Tan six months.
 
-Tan later went over much of the same ground in a longer [interview](https://www.youtube.com/watch?v=6hxp0SpGxz8), which I followed through [a third-party transcript](https://sozai.app/transcript/lauren-tan-30-ai-agents-ship-prs/). The points that add to the talk are in their own section near the end.
+Tan later went over much of the same ground in a longer [video interview on YouTube](https://www.youtube.com/watch?v=6hxp0SpGxz8), which I followed through [a third-party transcript](https://sozai.app/transcript/lauren-tan-30-ai-agents-ship-prs/). The points that add to the talk are in their own section near the end.
 
-Tan also publishes a plugin of skills called [pstack](https://github.com/cursor/plugins/tree/main/pstack) and describes them as the ones used every day. What follows draws on the [talk](https://www.youtube.com/live/O_zcc6Xl12g), with help from [a third party's slides and cleaned transcript](https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html), and on the pstack documentation as it stood at the time of writing, which is newer than the talk.
+Tan also publishes a plugin of skills called [pstack](https://github.com/cursor/plugins/tree/main/pstack) and describes them as the ones used every day. What follows draws on the [recording of the talk on YouTube](https://www.youtube.com/live/O_zcc6Xl12g), with help from [a third party's slides and cleaned transcript](https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html), and on the pstack documentation as it stood at the time of writing, which is newer than the talk.
 
 ## After you correct an agent
 
@@ -80,7 +80,7 @@ On permissions, Tan's mode lets reversible work and some external actions go ahe
 
 ## Scale and limits
 
-These figures are Tan's own, about Tan's own team. The team shipped about 11,000 pull requests to production in October, from roughly 227 contributors, with reverts steady at about half a percent. The talk says startup, typing and chat switching got faster, and the slides also list measures that got worse, such as the amount of JavaScript and CSS loaded at startup. Grok Bot is the team's own product, so nobody outside has checked any of this.
+These figures are Tan's own, about Tan's own team. The team shipped about 11,000 pull requests to production in October 2026, from roughly 227 contributors, with reverts steady at about half a percent. The talk says startup, typing and chat switching got faster, and the slides also list measures that got worse, such as the amount of JavaScript and CSS loaded at startup. Grok Bot is the team's own product, so nobody outside has checked any of this.
 
 ## What the later interview adds
 

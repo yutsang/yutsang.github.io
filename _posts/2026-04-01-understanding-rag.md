@@ -14,13 +14,13 @@ Ask a chatbot about a document your team wrote last week and it will guess, conf
 
 Retrieval-augmented generation (RAG), introduced by [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401), is the usual fix. When a question comes in, the system searches a separate store of documents, pulls out the most relevant passages and puts them into the prompt. The model then answers by reading instead of remembering.
 
-That one change has several useful effects. You can update what the system knows in seconds by re-indexing a document, with no retraining. Answers can cite sources, because you know exactly which chunks went to the model. And private documents stay in your own database instead of being trained into model weights, where they could leak.
+That one change has several useful effects. You can update what the system knows in seconds by re-indexing a document, with no retraining. Answers can cite sources, because you know exactly which chunks went to the model. And private documents stay in your own database instead of being trained into model weights, where they could leak. They are still sent as text to whatever embeds, reranks and generates: with hosted APIs, a vendor receives your document text at each of those steps, and only self-hosted models keep it on your own machines.
 
 RAG is the usual starting point for customer support, legal research, internal wikis, medical Q&A and code help over private repositories. When the answer depends on specific documents, retrieval is usually cheaper than fine-tuning and much easier to keep current.
 
 ## The pipeline, end to end
 
-<figure class="post-figure"><img decoding="async" width="830" height="200" src="/images/posts/rag-pipeline.svg" alt="The four stages of a RAG system: 1 ingestion, 2 embedding and indexing, 3 retrieval, 4 generation. Stages 1 and 2 run once per document set; stages 3 and 4 run for every question." loading="lazy"><figcaption>The four stages. Stages 1 and 2 run once per document set; stages 3 and 4 run for every question.</figcaption></figure>
+<figure class="post-figure"><img decoding="async" width="830" height="200" src="/images/posts/rag-pipeline.svg" alt="The four stages of a RAG system: 1 ingestion, 2 embedding and indexing, 3 retrieval, 4 generation. Stages 1 and 2 run once per document set; stages 3 and 4 run for every question." loading="lazy"><figcaption>A simplified picture. Real systems add steps such as query rewriting and reranking, covered under Techniques.</figcaption></figure>
 
 A RAG system in real use has more parts than the usual "vector database plus LLM" diagram shows. There are four stages.
 
@@ -36,14 +36,59 @@ An embedding model turns each chunk into a fixed-length list of numbers (a vecto
 
 Hosted embedding APIs:
 
-| Model | Dim | Context | Price (per 1M tokens) | When to pick it |
-| --- | --- | --- | --- | --- |
-| [OpenAI `text-embedding-3-large`](https://platform.openai.com/docs/guides/embeddings) | 3072 (Matryoshka) | 8,191 | $0.13 | Strong English all-rounder and a safe default |
-| [OpenAI `text-embedding-3-small`](https://platform.openai.com/docs/guides/embeddings) | 1536 (Matryoshka) | 8,191 | $0.02 | Most of the quality at a fraction of the cost |
-| [Cohere `embed-multilingual-v3`](https://cohere.com/blog/introducing-embed-v3) | 1024 | 512 | $0.10 | Corpora that aren't mostly English |
-| [Voyage `voyage-3-large`](https://blog.voyageai.com/2025/01/07/voyage-3-large/) | 1024 (Matryoshka) | 32k | $0.18 | Retrieval quality matters more than cost; long chunks |
-| [Voyage `voyage-code-3`](https://blog.voyageai.com/2024/12/04/voyage-code-3/) | 1024 (Matryoshka) | 32k | $0.18 | Source code and technical documentation |
-| [Jina `jina-embeddings-v3`](https://jina.ai/news/jina-embeddings-v3-a-frontier-multilingual-embedding-model/) | 1024 | 8,192 | $0.05 | Multilingual at a good price, also available as open weights |
+<table>
+<caption>Embedding models: dimensions, context length and price per million tokens, April 2026, not rechecked</caption>
+<thead><tr>
+<th scope="col">Model</th>
+<th scope="col">Dim</th>
+<th scope="col">Context (tokens)</th>
+<th scope="col">Price per million tokens (April 2026, not rechecked)</th>
+<th scope="col">When to pick it</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row"><a href="https://platform.openai.com/docs/guides/embeddings">OpenAI <code>text-embedding-3-large</code></a></th>
+<td>3072 (Matryoshka)</td>
+<td>8,191</td>
+<td>$0.13</td>
+<td>Strong English all-rounder and a safe default</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://platform.openai.com/docs/guides/embeddings">OpenAI <code>text-embedding-3-small</code></a></th>
+<td>1536 (Matryoshka)</td>
+<td>8,191</td>
+<td>$0.02</td>
+<td>Most of the quality at a fraction of the cost</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://cohere.com/blog/introducing-embed-v3">Cohere <code>embed-multilingual-v3</code></a></th>
+<td>1024</td>
+<td>512</td>
+<td>$0.10</td>
+<td>Corpora that aren't mostly English</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://blog.voyageai.com/2025/01/07/voyage-3-large/">Voyage <code>voyage-3-large</code></a></th>
+<td>1024 (Matryoshka)</td>
+<td>32,000</td>
+<td>$0.18</td>
+<td>Retrieval quality matters more than cost; long chunks</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://blog.voyageai.com/2024/12/04/voyage-code-3/">Voyage <code>voyage-code-3</code></a></th>
+<td>1024 (Matryoshka)</td>
+<td>32,000</td>
+<td>$0.18</td>
+<td>Source code and technical documentation</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://jina.ai/news/jina-embeddings-v3-a-frontier-multilingual-embedding-model/">Jina <code>jina-embeddings-v3</code></a></th>
+<td>1024</td>
+<td>8,192</td>
+<td>$0.05</td>
+<td>Multilingual at a good price, also available as open weights</td>
+</tr>
+</tbody></table>
 
 "Matryoshka" means you can cut the vector down, say from 3,072 numbers to 512, and lose only a little quality, which helps when storage is tight.
 
@@ -62,6 +107,7 @@ The vectors then go into a vector database. [Pinecone](https://www.pinecone.io/)
 At query time:
 
 ```python
+# Pseudocode: embed() and index stand in for your embedding model and vector store.
 query = "How do we handle refund requests older than 90 days?"
 query_vector = embed(query)
 results = index.search(query_vector, top_k=20, filter={"doc_type": "policy"})
@@ -71,7 +117,7 @@ Two things matter here that most tutorials skim over.
 
 The first is hybrid search. Pure vector search misses exact matches on product names, error codes and SKU numbers. Combining dense retrieval with a keyword method such as BM25, and merging the two rankings with [Reciprocal Rank Fusion](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf), usually beats either on its own. Weaviate, Qdrant and Elasticsearch all support it natively. For Chinese text, BM25 needs the text segmented into words first (for example with jieba) or split into character n-grams; split on spaces and every sentence becomes a single term that no query will match.
 
-The second is reranking. After vector search returns, say, 20 candidates, a cross-encoder reranker such as [Cohere Rerank](https://cohere.com/rerank), the [BGE reranker](https://huggingface.co/BAAI/bge-reranker-large) or [Voyage rerank-2](https://docs.voyageai.com/docs/reranker) scores each pair of query and chunk directly, and only the top three to five go to the LLM. In Anthropic's Contextual Retrieval test, adding a reranker took the reduction in failed retrievals from 49% to 67%, at the cost of extra latency.
+The second is reranking. After vector search returns, say, 20 candidates, a cross-encoder reranker such as [Cohere Rerank](https://cohere.com/rerank), the [BGE reranker](https://huggingface.co/BAAI/bge-reranker-large) or [Voyage rerank-2](https://docs.voyageai.com/docs/reranker) scores each pair of query and chunk directly, and only the top three to five go to the LLM. Anthropic's Contextual Retrieval test found that adding a reranker improved retrieval further, at the cost of extra latency; the figures are in the Techniques section below.
 
 ### 4. Generation
 
@@ -94,7 +140,7 @@ The wording matters more than beginners expect. Telling the model to use only th
 
 ## Techniques beyond the basic pipeline
 
-Anthropic's [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) (September 2024) adds context to each chunk before it is embedded: a model writes 50 to 100 tokens on where the chunk sits in the document, and that note is stored with the chunk. Anthropic reports 49% fewer failed retrievals when the note is added to both the embeddings and BM25, and 67% fewer with reranking on top. It puts the one-time indexing cost at about $1.02 per million document tokens when prompt caching is used.
+Anthropic's [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) (September 2024) adds context to each chunk before it is embedded: a model writes 50 to 100 tokens on where the chunk sits in the document, and that note is stored with the chunk. Anthropic reports that adding the note to both the embeddings and BM25 cut failed retrievals by 49% against standard embedding-based retrieval, and by 67% with reranking on top. It puts the one-time indexing cost at about $1.02 per million document tokens when prompt caching is used.
 
 HyDE, from [Gao et al. (2022)](https://arxiv.org/abs/2212.10496), turns the search around. Instead of embedding the user's question, you ask the model to write a plausible answer, embed that, and search with it. It sounds backwards, but it works well when users phrase questions very differently from the way the documents are written.
 
@@ -125,6 +171,8 @@ If embeddings and attention still feel like magic, RAG advice will feel like fol
 - [Sebastian Raschka, LLMs from scratch](https://github.com/rasbt/LLMs-from-scratch), the companion code to his book, with good chapters on embeddings and attention
 - [Pinecone Learning Center](https://www.pinecone.io/learn/), practical articles on vector search, hybrid retrieval and RAG in production
 - [sentence-transformers documentation](https://www.sbert.net/), the library behind most of the open embedding models above
+
+Related posts: [the document-parser comparison](/insights/ocr-tools-comparison/), [the prompt engineering guide](/insights/prompt-engineering-guide/) and [the AI agents overview](/insights/ai-agents-overview/).
 
 ## Further reading
 
