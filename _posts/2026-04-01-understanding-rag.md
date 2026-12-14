@@ -2,7 +2,7 @@
 layout: insight
 title: "Understanding RAG: Retrieval-Augmented Generation"
 date: 2026-04-01
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [Tutorial, AI]
 permalink: /insights/understanding-rag/
 excerpt: "How retrieval-augmented generation works, why it usually beats fine-tuning for questions about your own documents, and how to build and test a pipeline that holds up in real use."
@@ -20,7 +20,7 @@ RAG is the usual starting point for customer support, legal research, internal w
 
 ## The pipeline, end to end
 
-<figure class="post-figure"><img decoding="async" width="830" height="280" src="/images/posts/rag-pipeline.svg" alt="Four-stage RAG pipeline: documents are chunked and embedded into an index once; each question is embedded, matched against the index, and the best passages go to the model." loading="lazy"><figcaption>The pipeline in two rows. The top row runs once per document set; the bottom row runs for every question.</figcaption></figure>
+<figure class="post-figure"><img decoding="async" width="830" height="200" src="/images/posts/rag-pipeline.svg" alt="The four stages of a RAG system: 1 ingestion, 2 embedding and indexing, 3 retrieval, 4 generation. Stages 1 and 2 run once per document set; stages 3 and 4 run for every question." loading="lazy"><figcaption>The four stages. Stages 1 and 2 run once per document set; stages 3 and 4 run for every question.</figcaption></figure>
 
 A RAG system in real use has more parts than the usual "vector database plus LLM" diagram shows. There are four stages.
 

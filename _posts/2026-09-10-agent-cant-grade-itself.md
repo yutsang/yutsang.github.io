@@ -2,7 +2,7 @@
 layout: insight
 title: "The Agent Can't Grade Its Own Work"
 date: 2026-09-10
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [AI, Agents, Engineering]
 permalink: /insights/agent-cant-grade-itself/
 excerpt: "The usual fix for agent reliability is to have one LLM grade another. A 2026 paper found the best LLM judge barely beat a coin flip on the harder benchmark, while a plain TF-IDF classifier beat it easily. What Anthropic, OpenAI, AWS and Replit do instead."
@@ -16,7 +16,7 @@ Most of those reasons come back to one problem: nobody can say with confidence w
 
 ## The obvious fix doesn't hold up
 
-<figure class="post-figure"><img decoding="async" width="640" height="350" src="/images/posts/agent-checks.svg" alt="Two ways to judge agent output: the same model judging its own work, or tests, rules and a human sample outside the model." loading="lazy"><figcaption>A diagram of the two set-ups. It is not data: the post does not report judge accuracy figures to chart.</figcaption></figure>
+<figure class="post-figure"><img decoding="async" width="640" height="350" src="/images/posts/agent-checks.svg" alt="Two ways to judge agent output: a second model checking the first one's work, or tests, rules and a human sample outside the model." loading="lazy"><figcaption>A diagram of the two set-ups. It is not data: the post does not report judge accuracy figures to chart.</figcaption></figure>
 
 The instinctive answer to "how do we know the agent's output is right" is to have a second model check the first one's work. It's cheap to build and it scales the way the rest of the system does. It also feels like verification, which is the trouble.
 
