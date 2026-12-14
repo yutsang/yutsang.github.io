@@ -114,7 +114,7 @@ produced it, months later.
 
 ## What the DCF actually returns
 
-Feed the base-case inputs in: free cash flow of ₩119.6T in 2027 (the sum of four forecast quarters) tapering to ₩96.8T by 2031, 9% WACC, 3% terminal growth, net cash of ₩73.39T and 705,173,324 shares. The function discounts each year, computes a terminal value, and returns ₩2,225,737 per share, +86.9% against the ₩1,191,000 close. Swap in the bear or bull inputs and the same function returns ₩766,429 or ₩3,918,078. The bear case uses a 10.5% WACC and 2% terminal growth, and the bull case 8% and 4%. They change the cash-flow forecast as well, which is why they land outside the grid below.
+Feed the base-case inputs in: free cash flow of ₩119.6T in 2027 (the sum of four forecast quarters) tapering to ₩96.8T by 2031, 9% WACC, 3% terminal growth, net cash of ₩73.39T and 705,173,324 shares. The function discounts each year, computes a terminal value, and returns ₩2,225,737 per share, 86.9% above the ₩1,191,000 close. Swap in the bear or bull inputs and the same function returns ₩766,429 or ₩3,918,078. The bear case uses a 10.5% WACC and 2% terminal growth, and the bull case 8% and 4%. They change the cash-flow forecast as well, which is why they land outside the grid below.
 
 A gap that size is a reason to doubt the inputs, not a finding. The forecast is the August model re-anchored on the 3Q26 actuals, and it has the operating margin fading from 79.7% to 58.7% by 4Q27. If the market expects a steeper fade, the bear case is the closer one.
 
