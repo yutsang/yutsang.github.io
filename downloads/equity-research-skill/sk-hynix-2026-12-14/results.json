@@ -395,11 +395,11 @@
         "code": "NET_INCOME_GT_REVENUE",
         "period": "2Q2026",
         "ratio": 1.1841159591706103,
-        "text": "2Q2026 net income (KRW 93.9226T) is above revenue (KRW 79.3187T), a ratio of 1.18. The filing carries it; the figure is not treated as recurring earnings."
+        "text": "2Q2026 net income (₩93.9226T) is above revenue (₩79.3187T), a ratio of 1.18. The filing carries it; the figure is not treated as recurring earnings."
       },
       {
         "code": "DISCOVERY_TIER_PRICE",
-        "text": "The share price (KRW 1,191,000, 2026-12-14 close) comes from a discovery-tier source (Yahoo Finance). It sets the price snapshot only and is not an audited fact."
+        "text": "The share price (₩1,191,000, 2026-12-14 close) comes from a discovery-tier source (Yahoo Finance). It sets the price snapshot only and is not an audited fact."
       },
       {
         "code": "POST_PERIOD_ADJUSTMENTS",
@@ -445,7 +445,7 @@
       {
         "code": "AUGUST_REPRODUCTION",
         "flagged": false,
-        "detail": "The engine reproduces the August base DCF KRW 1,940,801 from the August inputs."
+        "detail": "The engine reproduces the August base DCF ₩1,940,801 from the August inputs."
       }
     ]
   },

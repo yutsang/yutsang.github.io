@@ -5,7 +5,7 @@ date: 2026-08-26
 updated: 2026-12-14
 tags: [AI, Agents, Engineering]
 permalink: /insights/fail-closed-equity-research/
-excerpt: "An equity research pipeline where deterministic Python does every calculation, the LLM only writes prose around numbers it didn't compute, and the run refuses to publish when the data looks wrong. Packaged as a Claude Code skill and tried on SK hynix."
+excerpt: "An equity research pipeline where deterministic Python does every calculation, the report's tables are rendered straight from the code's output, and any run with a validation warning is labelled review_required with every warning printed, so nothing is published unflagged. Packaged as a Claude Code skill and tried on SK hynix."
 ---
 
 ## The problem with "AI does equity research" demos
@@ -15,9 +15,10 @@ confident number. There's no way to check it. You can't tell whether the
 model multiplied the right cells, quietly smoothed over an accounting
 anomaly, or picked a plausible-sounding price target out of thin air.
 
-I wanted to try building the opposite: a pipeline where the LLM literally
-cannot state a number it didn't get from deterministic code, and where the
-system would rather ship nothing than ship something wrong. I built it as a
+I wanted to try building the opposite: a pipeline where every figure in the
+report's tables comes from deterministic code, and where a run with any
+warning is labelled `review_required` and prints each warning, so a flagged
+report is never passed off as clean. I built it as a
 local tool, tried it on one real company, SK hynix (KRX 000660), and
 packaged the workflow as a Claude Code skill so it can point at any ticker.
 
@@ -34,7 +35,11 @@ word into the skill's own instructions:
 > not typed into prose.
 
 Forecasting, discounted cash flow, sensitivity tables, and event-to-valuation
-deltas are pure Python functions; none of them call a model. The LLM sits
+deltas are pure Python functions; none of them call a model. Two things enforce
+the rule. The report page is rendered from the code's `results.json`, so the
+model cannot edit a table or a headline figure. The numbers typed into the
+article's prose are not enforced by code, so the December rerun compared them
+with `results.json` by script and they matched. The LLM sits
 upstream of that maths, researching filings and deciding on a reasonable
 WACC, and downstream of it, turning already-computed numbers into prose.
 It does nothing in between.
@@ -120,17 +125,42 @@ A gap that size is a reason to doubt the inputs, not a finding. The forecast is 
 
 The full sensitivity grid, holding the cash-flow forecast fixed and varying only WACC and terminal growth:
 
-| WACC \ g | 2% | 3% | 4% |
-|---|---:|---:|---:|
-| 8% | ₩2,297,369 | ₩2,633,683 | ₩3,138,153 |
-| 9% | ₩1,994,208 | ₩2,225,737 | ₩2,549,878 |
-| 10% | ₩1,766,564 | ₩1,933,982 | ₩2,157,206 |
+<table>
+<caption>Base-case value per share in ₩ for WACC of 8 to 10% and terminal growth of 2 to 4%, with the cash-flow forecast held fixed</caption>
+<thead><tr>
+<th scope="col">WACC \ g</th>
+<th scope="col" class="num">2%</th>
+<th scope="col" class="num">3%</th>
+<th scope="col" class="num">4%</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">8%</th>
+<td class="num">₩2,297,369</td>
+<td class="num">₩2,633,683</td>
+<td class="num">₩3,138,153</td>
+</tr>
+<tr>
+<th scope="row">9%</th>
+<td class="num">₩1,994,208</td>
+<td class="num">₩2,225,737</td>
+<td class="num">₩2,549,878</td>
+</tr>
+<tr>
+<th scope="row">10%</th>
+<td class="num">₩1,766,564</td>
+<td class="num">₩1,933,982</td>
+<td class="num">₩2,157,206</td>
+</tr>
+</tbody></table>
 
 Every input is unrounded, including net cash of 73.393946 trillion rather than 73.4, so there is one set of inputs and one table. The August article printed ₩1 lower than the August report's own script in six cells, because the script used net cash rounded to 69.4. That is not carried forward. I checked the grid against a second implementation: the report page's own JavaScript recomputes all nine cells in the browser from the same inputs, and all nine match to the whole won.
 
 Against August, the base DCF moved from ₩1,940,801 to ₩2,225,737. The rebased cash-flow path accounts for +₩255,820 of that, the net cash change for +₩5,604 and the lower share count for +₩23,512. Part of the first step is a method change: August's 2027 figure (₩105.0T) was not tied to its quarterly table (₩87.1T). 3Q26 itself came in above the August base forecast, with revenue of ₩104.6T against ₩85.0T (+23.1%) and an operating margin of 79.7% against 73.0%. The share price went from ₩1,718,000 to ₩1,191,000 over the same months (−30.7%).
 
-The full report this run produced is live, with the DCF explorer, five-quarter forecast tabs, event replay and complete source list: [the December SK hynix report](/downloads/equity-research-skill/sk-hynix-report-2026-12-14.html). The August report is kept as [an archive](/downloads/equity-research-skill/sk-hynix-report.html), and the inputs, assumptions, engine and results of the December run are in [this folder](/downloads/equity-research-skill/sk-hynix-2026-12-14/results.json).
+The full report this run produced is live, with the DCF explorer, five-quarter forecast tabs, event replay and complete source list: [the December SK hynix report](/downloads/equity-research-skill/sk-hynix-report-2026-12-14.html). The August report is kept as [an archive](/downloads/equity-research-skill/sk-hynix-report.html). The December run's files are each linked here: the calculation code [engine.py](/downloads/equity-research-skill/sk-hynix-2026-12-14/engine.py), the [assumptions](/downloads/equity-research-skill/sk-hynix-2026-12-14/assumptions.json), the [results](/downloads/equity-research-skill/sk-hynix-2026-12-14/results.json), the [source pack](/downloads/equity-research-skill/sk-hynix-2026-12-14/source_pack.json) and the [manifest with file hashes](/downloads/equity-research-skill/sk-hynix-2026-12-14/manifest.json). The page generator, [render.py](/downloads/equity-research-skill/sk-hynix-2026-12-14/render.py), is there too.
+
+Three different things are easy to mix up here. The five modules above are the August local tool, and they are not published. The single-file `engine.py` is a December rewrite of the same steps, and it is downloadable from the links above. The public skill, [yutsang/public-skills on GitHub](https://github.com/yutsang/public-skills), is the methodology only, with no calculation engine in it.
 
 ## Packaging it as a skill
 
@@ -147,7 +177,7 @@ Then the assumptions are written, and the skill stops to show them to the user b
 The deterministic pipeline runs next, and it is the only step that produces a number. Validation is reported as it came out, so a `review_required` run is reported as `review_required`. The last step is a self-score against a fixed 100-point rubric, with a note on what a paid data source or another quarter of history would add.
 
 The instructions above, as an actual `SKILL.md` you can drop into
-`.claude/skills/equity-research/`: [github.com/yutsang/public-skills](https://github.com/yutsang/public-skills).
+`.claude/skills/equity-research/`: [yutsang/public-skills on GitHub](https://github.com/yutsang/public-skills).
 It's the methodology without the calculation engine, so the pipeline step still needs
 wiring to a deterministic pipeline of your own, shaped like the one
 described above.

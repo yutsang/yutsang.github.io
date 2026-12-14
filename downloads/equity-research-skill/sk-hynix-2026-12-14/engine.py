@@ -19,7 +19,7 @@ def load(name):
 
 
 def dcf(fcff, wacc, g, net_cash, shares):
-    """Same formula as the August report page script. FCFF in KRW trillion."""
+    """Same formula as the August report page script. FCFF in ₩ trillion."""
     if wacc <= g:
         raise ValueError("wacc must exceed terminal growth")
     pv_explicit = sum(c / (1 + wacc) ** (i + 1) for i, c in enumerate(fcff))
@@ -161,7 +161,7 @@ def main():
     checks.append({"code": "NET_INCOME_GT_REVENUE", "flagged": bool(ni_gt), "detail": ", ".join(p["period"] for p in ni_gt) or "none"})
     for p in ni_gt:
         warnings.append({"code": "NET_INCOME_GT_REVENUE", "period": p["period"], "ratio": p["net_income"] / p["revenue"],
-                         "text": "%s net income (KRW %.4fT) is above revenue (KRW %.4fT), a ratio of %.2f. The filing carries it; the figure is not treated as recurring earnings." % (p["period"], p["net_income"], p["revenue"], p["net_income"] / p["revenue"])})
+                         "text": "%s net income (₩%.4fT) is above revenue (₩%.4fT), a ratio of %.2f. The filing carries it; the figure is not treated as recurring earnings." % (p["period"], p["net_income"], p["revenue"], p["net_income"] / p["revenue"])})
     a, b = periods[-2], periods[-1]
     qoq = {m: (b[m] / a[m] - 1) for m in ("revenue", "operating_profit", "net_income")}
     big = [m for m, v in qoq.items() if abs(v) > 1.0]
@@ -173,14 +173,14 @@ def main():
     ps = src[snap["market_price_source_id"]]
     checks.append({"code": "DISCOVERY_TIER_PRICE", "flagged": ps["tier"] >= 3, "detail": "tier %d, %s" % (ps["tier"], ps["license_class"])})
     if ps["tier"] >= 3:
-        warnings.append({"code": "DISCOVERY_TIER_PRICE", "text": "The share price (KRW %s, %s close) comes from a discovery-tier source (Yahoo Finance). It sets the price snapshot only and is not an audited fact." % ("{:,}".format(price), snap["date"])})
+        warnings.append({"code": "DISCOVERY_TIER_PRICE", "text": "The share price (₩%s, %s close) comes from a discovery-tier source (Yahoo Finance). It sets the price snapshot only and is not an audited fact." % ("{:,}".format(price), snap["date"])})
     applied = [i for i in pack["post_period_items"] if i["applied"]]
     checks.append({"code": "POST_PERIOD_ADJUSTMENTS", "flagged": bool(applied), "detail": "%d applied" % len(applied)})
     if applied:
         warnings.append({"code": "POST_PERIOD_ADJUSTMENTS",
                          "text": "Net cash and share count are 30 September figures adjusted for a declared dividend and the October part of a buyback. The buyback remainders are subtractions, not printed figures, and a 14.92 million share buyback still running to 28 January 2027 is not reflected."})
     checks.append({"code": "SHARE_COUNT_CROSS_CHECK", "flagged": False, "detail": "Reported 30 Sep outstanding less October buyback = %s; issued after cancellation less remaining treasury = %s; equal." % ("{:,}".format(shares), "{:,}".format(shares_check))})
-    checks.append({"code": "AUGUST_REPRODUCTION", "flagged": False, "detail": "The engine reproduces the August base DCF KRW %s from the August inputs." % "{:,}".format(old["base_dcf"])})
+    checks.append({"code": "AUGUST_REPRODUCTION", "flagged": False, "detail": "The engine reproduces the August base DCF ₩%s from the August inputs." % "{:,}".format(old["base_dcf"])})
     status = "review_required" if warnings else "passed"
 
     cf = pack["cash_flow_9m_2026"]

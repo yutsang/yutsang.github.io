@@ -6,7 +6,7 @@
     "exchange": "KRX",
     "currency": "KRW"
   },
-  "unit_note": "Financial amounts are KRW trillion (filing figures in million KRW divided by 1,000,000, no rounding). Share counts are shares. Share price is KRW per share.",
+  "unit_note": "Financial amounts are ₩ trillion (filing figures in ₩ million divided by 1,000,000, no rounding). Share counts are shares. Share price is ₩ per share.",
   "sources": [
     {
       "source_id": "dart_3q26",
@@ -102,7 +102,7 @@
       "cash": 114.459602,
       "debt": 15.79959,
       "source_id": "dart_3q26",
-      "evidence": "3Q26 quarterly report: income statement 3-month column (2-2); balance sheet (2-1) cash and cash equivalents 38,324,414 + short-term financial instruments 37,925,282 + short-term investments 38,209,906 million KRW; borrowings 15,799,590 million KRW (note)",
+      "evidence": "3Q26 quarterly report: income statement 3-month column (2-2); balance sheet (2-1) cash and cash equivalents 38,324,414 + short-term financial instruments 37,925,282 + short-term investments 38,209,906 ₩ million; borrowings 15,799,590 ₩ million (note)",
       "finance_income": -20.429273,
       "debt_current": 4.555314,
       "debt_noncurrent": 11.244276
@@ -132,7 +132,7 @@
       "kind": "cash_out",
       "applied": true,
       "cash_trillion": 14.103466,
-      "text": "3Q26 cash dividend, KRW 20,000 per share, KRW 14,103,466 million in total on the resolution-date share count. Record date 2026-11-30, so the 2026-12-14 price is ex-dividend. The total can change with the record-date share count.",
+      "text": "3Q26 cash dividend, ₩20,000 per share, ₩14,103,466 million in total on the resolution-date share count. Record date 2026-11-30, so the 2026-12-14 price is ex-dividend. The total can change with the record-date share count.",
       "source_id": "dart_3q26",
       "evidence": "3Q26 quarterly report, section 6 (dividends), footnote under the dividend table"
     },
@@ -144,15 +144,15 @@
       "shares_acquired_to_sep30": 17750000,
       "cost_total_trillion": 40.004339,
       "cash_paid_to_sep30_trillion": 28.841739,
-      "text": "KRW 40.004 trillion buyback (2026-08-20 to 2026-10-21, 23,693,272 shares), all cancelled on 2026-11-05. 17,750,000 shares and KRW 28.842 trillion cash were already out by 30 Sep, so the remaining 5,943,272 shares and KRW 11.163 trillion are post-quarter. Both remainders are subtractions, not figures printed in the filing.",
+      "text": "₩40.004 trillion buyback (2026-08-20 to 2026-10-21, 23,693,272 shares), all cancelled on 2026-11-05. 17,750,000 shares and ₩28.842 trillion cash were already out by 30 Sep, so the remaining 5,943,272 shares and ₩11.163 trillion are post-quarter. Both remainders are subtractions, not figures printed in the filing.",
       "source_id": "dart_3q26",
-      "evidence": "3Q26 quarterly report: shares table (acquired 17,750,000 in the period), section 4 (post-period events: 23,693,272 shares, KRW 40,004,339,063,500), cash-flow statement (treasury share purchases 28,841,739 million KRW)"
+      "evidence": "3Q26 quarterly report: shares table (acquired 17,750,000 in the period), section 4 (post-period events: 23,693,272 shares, ₩40,004,339,063,500), cash-flow statement (treasury share purchases 28,841,739 ₩ million)"
     },
     {
       "item_id": "buyback_new",
       "kind": "info_only",
       "applied": false,
-      "text": "New buyback resolved 2026-10-28: up to 14,920,000 shares for KRW 20.0077 trillion, 2026-10-29 to 2027-01-28, for cancellation and employee compensation. The filing gives no executed amount, so it is not reflected in shares or cash.",
+      "text": "New buyback resolved 2026-10-28: up to 14,920,000 shares for ₩20.0077 trillion, 2026-10-29 to 2027-01-28, for cancellation and employee compensation. The filing gives no executed amount, so it is not reflected in shares or cash.",
       "source_id": "dart_3q26",
       "evidence": "3Q26 quarterly report, section 4 (post-period events)"
     },

@@ -21,6 +21,8 @@ def cls(x): return "var(--bear)" if x < 0 else "var(--accent)"
 import datetime
 def dmy(s):
     d = datetime.date.fromisoformat(s); return "%d %s" % (d.day, d.strftime("%B"))
+def dmy_full(s):
+    d = datetime.date.fromisoformat(s); return "%d %s %d" % (d.day, d.strftime("%B"), d.year)
 def num(x, d=1): return "{:,.{d}f}".format(x, d=d)
 
 sc = R["scenarios"]; base, bear, bull = sc["base"], sc["bear"], sc["bull"]
@@ -50,8 +52,8 @@ def forecast_panel(key):
             row("Operating margin", "%.1f%%" % lp["margin_pct"], f["margin_pct"], lambda v: "%.1f%%" % v),
             row("Operating profit (₩T)", num(lp["operating_profit"]), f["operating_profit"], num),
             row("FCFF (₩T)", "n/a", f["fcff"], num)]
-    return ('<div class="tab-panel%s" id="fc-%s"><table class="data-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
-            % (" active" if key == "base" else "", key, head, "".join(rows)))
+    return ('<div class="tab-panel%s" id="fc-%s"><h3 class="panel-title" style="font-size:.95rem;margin:.25rem 0 .75rem;">%s case, quarterly forecast (₩ trillion)</h3><table class="data-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
+            % (" active" if key == "base" else "", key, key.capitalize(), head, "".join(rows)))
 
 sens = R["sensitivity"]
 def sens_rows():
@@ -100,8 +102,8 @@ def check_rows():
 def source_items():
     out = []
     for s in P["sources"]:
-        out.append('<div class="source-item"><span class="source-tier">Tier %d</span><a href="%s" target="_blank" rel="noopener">%s</a><span class="source-status">%s · %s</span></div>'
-                   % (s["tier"], s["url"], esc(s["title"]), s["document_status"].replace("_", " "), s["published_at"]))
+        out.append('<div class="source-item" style="flex-wrap:wrap;"><span class="source-tier">Tier %d</span><a href="%s" target="_blank" rel="noopener">%s</a><span class="source-status">%s · published %s · retrieved %s</span><span style="flex-basis:100%%;font:.72rem/1.4 var(--mono,monospace);color:var(--ink-faint);word-break:break-all;">%s</span></div>'
+                   % (s["tier"], s["url"], esc(s["title"]), s["document_status"].replace("_", " "), dmy_full(s["published_at"]), dmy_full(s["retrieved_at"]), esc(s["url"])))
     return "".join(out)
 
 def claim_items():
@@ -165,6 +167,7 @@ sitemap: false
         <p class="eyebrow">Probability-weighted DCF value / share</p>
         <p class="hero-value num">%(pw)s</p>
         <p class="hero-sub">Price %(price_s)s (%(price_date)s close): <span class="delta up">%(pw_vs)s</span></p>
+        <p class="hero-sub" style="font-size:.8rem;"><strong>Review required</strong> and <strong>not investment advice</strong>: %(warn_n)d open warnings are listed in <a href="#quality">section 11, quality and validation</a>.</p>
         <div class="price-compare">
           <div><div class="label">Price</div><div class="value">%(price_s)s</div></div>
           <div><div class="label">6 to 12 month probability-weighted</div><div class="value">%(ntw)s</div></div>
@@ -180,7 +183,7 @@ sitemap: false
     </div>
 
     <section class="block" id="thesis">
-      <div class="section-head"><h2><span class="section-num">01</span>View</h2></div>
+      <div class="section-head"><h2><span class="section-num">01</span> View</h2></div>
       <div class="prose">
         <p class="lede">3Q26 revenue came in %(rev_beat)s above the August base forecast and the operating margin %(mgn_beat)s points above it, while the share price fell %(px_fall)s over the same months. The rebased model puts the shares well above the price in the base and bull cases, and that gap is the thing to question before anything else.</p>
         <p>Base DCF is %(base_s)s (%(base_vs)s). The probability-weighted value is %(pw)s (%(pw_vs)s) and the 6 to 12 month probability-weighted value is %(ntw)s (%(ntw_vs)s). The bear to bull range is %(bear_s)s to %(bull_s)s. At the 14 December price, market enterprise value (market cap less net cash) is %(mev)s, a %(yld)s yield on the base case's 2027 FCFF.</p>
@@ -199,7 +202,7 @@ sitemap: false
     </section>
 
     <section class="block" id="bridge">
-      <div class="section-head"><h2><span class="section-num">02</span>3Q26 bridge</h2></div>
+      <div class="section-head"><h2><span class="section-num">02</span> 3Q26 bridge</h2></div>
       <div class="panel overflow-x">
         <table class="data-table">
           <thead><tr><th>Item</th><th class="num">3Q26</th><th class="num">2Q26</th><th>Reading</th></tr></thead>
@@ -212,7 +215,7 @@ sitemap: false
             <tr><td>Borrowings</td><td class="num">%(debt)s</td><td class="num">n/a</td><td>Current %(cur)s plus non-current %(noncur)s</td></tr>
             <tr><td>Net cash, 30 September</td><td class="num">%(nc30)s</td><td class="num">n/a</td><td>Company release says ₩98.7T</td></tr>
             <tr><td>Less 3Q dividend declared</td><td class="num">−%(div)s</td><td class="num"></td><td>₩20,000 a share, record date 30 November, so the price is ex-dividend</td></tr>
-            <tr><td>Less October part of the buyback</td><td class="num">−%(bbc)s</td><td class="num"></td><td>KRW 40.004T programme less KRW 28.842T already paid by 30 September</td></tr>
+            <tr><td>Less October part of the buyback</td><td class="num">−%(bbc)s</td><td class="num"></td><td>₩40.004T programme less ₩28.842T already paid by 30 September</td></tr>
             <tr><td><strong>Net cash used</strong></td><td class="num"><strong>%(netcash6)s</strong></td><td class="num"></td><td>Unrounded: %(netcash_exact)s trillion</td></tr>
             <tr><td>Shares outstanding</td><td class="num">%(shares)s</td><td class="num"></td><td>711,116,596 reported at 30 September less 5,943,272 bought in October</td></tr>
           </tbody>
@@ -222,14 +225,14 @@ sitemap: false
     </section>
 
     <section class="block" id="drivers">
-      <div class="section-head"><h2><span class="section-num">03</span>Business drivers</h2></div>
+      <div class="section-head"><h2><span class="section-num">03</span> Business drivers</h2></div>
       <div class="prose"><p>These are statements from the company's 3Q26 release, kept as management claims with a confidence level and not treated as facts.</p>
       <ul>%(claims)s</ul></div>
       <p class="table-note">Public sources give no product-level shipments or prices, so the August report's HBM, DRAM and NAND split is dropped rather than carried forward without a basis. Forecast lines are analyst estimates. Most product revenue is linked to the US dollar, but the valuation uses nominal KRW cash flows and a KRW discount rate.</p>
     </section>
 
     <section class="block" id="forecast">
-      <div class="section-head"><h2><span class="section-num">04</span>Five-quarter forecast</h2><span class="section-note">KRW trillion, analyst estimates</span></div>
+      <div class="section-head"><h2><span class="section-num">04</span> Five-quarter forecast</h2><span class="section-note">₩ trillion, analyst estimates</span></div>
       <p class="prose" style="margin-bottom:1rem;">%(rule)s</p>
       <div class="tabs">
         <button class="tab-btn" data-s="bear">Bear</button>
@@ -240,7 +243,7 @@ sitemap: false
     </section>
 
     <section class="block" id="nearterm">
-      <div class="section-head"><h2><span class="section-num">05</span>6 to 12 month catalyst value</h2></div>
+      <div class="section-head"><h2><span class="section-num">05</span> 6 to 12 month catalyst value</h2></div>
       <p class="prose" style="margin-bottom:1rem;">The next four quarters of FCFF (4Q26 to 3Q27) divided by a scenario forward yield, plus net cash. It avoids setting a 12 month price from one-off net income or a long terminal value. No paid consensus is used, so only the three scenarios are available.</p>
       <div class="panel overflow-x">
         <table class="data-table">
@@ -251,7 +254,7 @@ sitemap: false
     </section>
 
     <section class="block" id="dcf">
-      <div class="section-head"><h2><span class="section-num">06</span>3 to 5 year intrinsic value</h2><span class="section-note">The sliders run in your browser and change nothing in the published record</span></div>
+      <div class="section-head"><h2><span class="section-num">06</span> 3 to 5 year intrinsic value</h2><span class="section-note">The sliders run in your browser and change nothing in the published record</span></div>
       <div class="panel">
         <div class="controls">
           <div class="control"><label for="wacc">WACC <span class="readout num" id="waccOut">9.0%%</span></label><input type="range" id="wacc" min="0.06" max="0.12" step="0.001" value="0.09"></div>
@@ -268,14 +271,15 @@ sitemap: false
         <div class="section-head" style="margin-bottom:.5rem;"><h2 style="font-size:.9rem;">Sensitivity: base-case value per share against a price of %(price_s)s</h2></div>
         <div class="overflow-x"><table class="grid-table" id="sensTable"><thead><tr><th></th><th>g = 2%%</th><th>g = 3%%</th><th>g = 4%%</th></tr></thead><tbody id="sensBody">%(sens)s</tbody></table></div>
         <p class="table-note">Inputs are not rounded: net cash %(netcash_exact)s trillion (98.660012 less 14.103466 less 11.162600), %(shares)s shares, price %(price_s)s. Each cell is the whole-won rounding of an unrounded calculation. The August page used net cash 69.4 rounded, which is why its article table printed ₩1 lower than the page in six cells; this version has one set of inputs and one table. The explorer above recomputes the grid in your browser from the same inputs.</p>
-        <div class="section-head" style="margin-top:1.5rem; margin-bottom:.25rem;"><h2 style="font-size:.9rem;">Base case explicit FCFF (2027 to 2031)</h2></div>
+        <div class="section-head" style="margin-top:1.5rem; margin-bottom:.25rem;"><h2 style="font-size:.9rem;">Explicit FCFF, 2027 to 2031 (base case bars)</h2></div>
         <div class="fcff-row" id="fcffRow"></div>
+        <div class="overflow-x"><table class="data-table" style="margin-top:.75rem;"><caption style="text-align:left;font-size:.8rem;color:var(--ink-faint);padding:.25rem 0;">Explicit FCFF by year, ₩ trillion</caption><thead><tr><th>Scenario</th><th class="num">2027</th><th class="num">2028</th><th class="num">2029</th><th class="num">2030</th><th class="num">2031</th></tr></thead><tbody>%(fcff_table)s</tbody></table></div>
         <p class="table-note">FY2027 is the sum of the four 2027 quarters in the forecast table. FY2028 to FY2031 keep the August year-on-year shape. The DCF starts at 2027 and does not count 4Q26 cash flow, which the 6 to 12 month table does.</p>
       </div>
     </section>
 
     <section class="block" id="events">
-      <div class="section-head"><h2><span class="section-num">07</span>Event-to-valuation replay</h2></div>
+      <div class="section-head"><h2><span class="section-num">07</span> Event-to-valuation replay</h2></div>
       <p class="prose" style="margin-bottom:1rem;">An event value is the model change with every other assumption held, not the price move on the day. The first event is computed: the base DCF on the rebased path minus the base DCF on the August quarterly path, both at today's net cash and share count. The other two keep their August size as a share of the base DCF (%(e2pct)s and %(e3pct)s), because nothing new changes them.</p>
       <div class="panel overflow-x">
         <table class="data-table">
@@ -286,7 +290,7 @@ sitemap: false
     </section>
 
     <section class="block" id="changes">
-      <div class="section-head"><h2><span class="section-num">08</span>What changed since August</h2></div>
+      <div class="section-head"><h2><span class="section-num">08</span> What changed since August</h2></div>
       <p class="prose" style="margin-bottom:1rem;">The August base DCF was %(aug_base)s on a price of %(aug_price)s. This table moves one input at a time from that run to this one. The annual FCFF path is now tied to the quarterly table (August used a separate 2027 figure of %(aug27a)s against %(aug27q)s of quarterly FCFF), so part of the first step is a method change.</p>
       <div class="panel overflow-x">
         <table class="data-table">
@@ -297,7 +301,7 @@ sitemap: false
     </section>
 
     <section class="block" id="catalysts">
-      <div class="section-head"><h2><span class="section-num">09</span>Catalyst calendar</h2></div>
+      <div class="section-head"><h2><span class="section-num">09</span> Catalyst calendar</h2></div>
       <div class="prose"><ul>
         <li>FY2026 results: the sources read give no date. FY2025 results were released on 28 January 2026.</li>
         <li>The 14.92 million share buyback (about ₩20.0T) runs until 28 January 2027. The filing gives no executed amount.</li>
@@ -308,7 +312,7 @@ sitemap: false
     </section>
 
     <section class="block" id="risks">
-      <div class="section-head"><h2><span class="section-num">10</span>Risks and missing paid data</h2></div>
+      <div class="section-head"><h2><span class="section-num">10</span> Risks and missing paid data</h2></div>
       <div class="prose"><ul>
         <li>AI hyperscaler capex slows, customers are concentrated, or a GPU platform slips.</li>
         <li>HBM yield or packaging bottlenecks, or competitors qualify faster than expected.</li>
@@ -320,7 +324,7 @@ sitemap: false
     </section>
 
     <section class="block" id="quality">
-      <div class="section-head"><h2><span class="section-num">11</span>Quality and validation</h2></div>
+      <div class="section-head"><h2><span class="section-num">11</span> Quality and validation</h2></div>
       <div class="panel">
         <div class="section-head"><h2 style="font-size:.9rem;">Validation warnings (%(warn_n)d)</h2></div>
         <ul class="warn-list">%(warns)s</ul>
@@ -338,9 +342,9 @@ sitemap: false
     </section>
 
     <section class="block" id="sources">
-      <div class="section-head"><h2><span class="section-num">12</span>Sources and evidence</h2><span class="section-note">%(nsrc)d sources · %(nclaim)d management claims</span></div>
+      <div class="section-head"><h2><span class="section-num">12</span> Sources and evidence</h2><span class="section-note">%(nsrc)d sources · %(nclaim)d management claims</span></div>
       <div class="panel">%(sources)s</div>
-      <p class="table-note">Inputs, assumptions, engine and outputs for this run are in <a href="/downloads/equity-research-skill/sk-hynix-2026-12-14/results.json">this folder</a> (<code>source_pack.json</code>, <code>assumptions.json</code>, <code>engine.py</code>, <code>results.json</code>). Forecast lines are analyst estimates. This is educational research output, not investment advice. Every figure is calculated by code; an AI model only drafted the explanation.</p>
+      <p class="table-note">Files for this run: <a href="/downloads/equity-research-skill/sk-hynix-2026-12-14/source_pack.json">source_pack.json</a>, <a href="/downloads/equity-research-skill/sk-hynix-2026-12-14/assumptions.json">assumptions.json</a>, <a href="/downloads/equity-research-skill/sk-hynix-2026-12-14/engine.py">engine.py</a>, <a href="/downloads/equity-research-skill/sk-hynix-2026-12-14/results.json">results.json</a>, <a href="/downloads/equity-research-skill/sk-hynix-2026-12-14/manifest.json">manifest.json</a>. How the pipeline works: <a href="/insights/fail-closed-equity-research/">the write-up</a>. Forecast lines are analyst estimates. This is educational research output, not investment advice. Every figure is calculated by code; an AI model only drafted the explanation.</p>
     </section>
   </main>
 </div>
@@ -414,6 +418,12 @@ sitemap: false
 </html>
 """
 
+def fcff_table():
+    out = []
+    for key, name in (("bear", "Bear"), ("base", "Base"), ("bull", "Bull")):
+        out.append("<tr><td>%s</td>%s</tr>" % (name, "".join('<td class="num">%s</td>' % num(v) for v in sc[key]["annual_fcff"])))
+    return "".join(out)
+
 def nt_rows():
     out = []
     for key, name in (("bear", "Bear"), ("base", "Base"), ("bull", "Bull")):
@@ -447,9 +457,9 @@ vals = dict(
     cash=T(nc["cash"], 3), debt=T(nc["debt"], 3), cur=T(periods["3Q2026"]["debt_current"], 3), noncur=T(periods["3Q2026"]["debt_noncurrent"], 3), nc30=T(nc["net_cash_30sep"], 3),
     div=T(nc["dividend"], 3), bbc=T(nc["buyback_cash"], 3), netcash6=T(R["net_cash"], 3), netcash_exact="{:.6f}".format(R["net_cash"]),
     shares="{:,}".format(R["shares"]), claims=claim_items(), rule=esc(A["rebase_rule"]), panels="".join(forecast_panel(k) for k in ("bear", "base", "bull")),
-    nt_rows=nt_rows(), pvx=T(d["pv_explicit"]), tv=T(d["terminal_value"]), pvt=T(d["pv_terminal"]), ev=T(d["enterprise_value"]), sens=sens_rows(),
+    nt_rows=nt_rows(), fcff_table=fcff_table(), pvx=T(d["pv_explicit"]), tv=T(d["terminal_value"]), pvt=T(d["pv_terminal"]), ev=T(d["enterprise_value"]), sens=sens_rows(),
     event_rows=event_rows(), e2pct=e2pct, e3pct=e3pct, aug_base=won(P["old_report"]["base_dcf"]), aug_price=won(P["old_report"]["price"]),
-    bridge_rows=bridge_rows(), missing="; ".join(m[0].lower() + m[1:] if not m.split()[0].isupper() and m.split()[0] not in ("HBM",) else m for m in A["missing_inputs"]),
+    bridge_rows=bridge_rows(), missing="; ".join(m[0].lower() + m[1:] if not (len(m.split()[0]) > 1 and m.split()[0].isupper()) else m for m in A["missing_inputs"]),
     warns=warn_items(), checks=check_rows(), status=R["validation"]["status"].replace("_", " "), rubric=rubric_rows(), why=rubric_why(),
     aug27a=T(R["august_2027"]["annual_fcff"]), aug27q=T(R["august_2027"]["quarterly_fcff_sum"]),
     hi=won(P["market_snapshot"]["price_range_6m"]["high"]), hid=dmy(P["market_snapshot"]["price_range_6m"]["high_date"]), lo=won(P["market_snapshot"]["price_range_6m"]["low"]), lod=dmy(P["market_snapshot"]["price_range_6m"]["low_date"]),
