@@ -1,35 +1,33 @@
-# Two parts feed the live robots.txt:
-#   1. Cloudflare Managed content, added by the platform above this block. It carries the
-#      Content-Signal line (search=yes, ai-train=no, use=reference) and its own crawler list.
-#      It is edited in the Cloudflare dashboard, not in this repository.
+# The live robots.txt has two parts.
+#
+#   1. Cloudflare Managed content, which the platform inserts above this file between its
+#      BEGIN and END markers. It holds Cloudflare's own Content-Signal line and its list of
+#      training crawlers. It is edited in the Cloudflare dashboard, not in this repository.
 #   2. This file, which is edited by hand in the repository.
 #
-# Policy: ordinary search indexing is welcome. Training crawlers and the AI retrieval bots
-# listed below are asked to stay out of the whole site. Blocking the retrieval bots is stricter
-# than the Content-Signal "use=reference", which does not forbid AI answers that cite the site.
-# To match the signal, remove ChatGPT-User and PerplexityBot from the group below; to match the
-# group, ask Cloudflare for ai-input=no. Decide which one you want, then make the two agree.
+# Policy: ordinary search indexing is welcome. Training, and AI answer or retrieval use of the
+# pages (ai-input), are not. The Content-Signal line below says so for every crawler. It repeats
+# search=yes, ai-train=no and use=reference from Cloudflare's line and adds ai-input=no, which
+# Cloudflare's line leaves unset. The group after it blocks the retrieval bots that Cloudflare's
+# list does not name, so the signal and the blocks agree.
 #
-# Link previews: Meta builds previews with facebookexternalhit, which is not listed here, so
-# FacebookBot and Meta-ExternalAgent can be blocked without affecting shared links. Meta says
-# facebookexternalhit may ignore robots.txt for security checks in any case.
+# Agents already in Cloudflare's block (GPTBot, Google-Extended, CCBot, anthropic-ai,
+# Claude-Web, ClaudeBot, Bytespider, Meta-ExternalAgent) are not repeated here. If the
+# Cloudflare feature is ever switched off, add them back.
+#
+# Link previews: Meta, X, LinkedIn, Slack and WhatsApp build previews with facebookexternalhit,
+# Twitterbot, LinkedInBot, Slackbot and WhatsApp, none of which is blocked. FacebookBot, which
+# is blocked below, is a different user agent from the link-preview crawler.
 #
 # robots.txt is a request to polite crawlers, not a security boundary.
-#
-# Several agents below also appear in the Cloudflare block. They are repeated on purpose, so the
-# rules still hold if the platform block is switched off.
 
-User-agent: GPTBot
+User-agent: *
+Content-Signal: search=yes, ai-input=no, ai-train=no, use=reference
+Allow: /
+
 User-agent: ChatGPT-User
-User-agent: Google-Extended
-User-agent: CCBot
-User-agent: anthropic-ai
-User-agent: Claude-Web
-User-agent: ClaudeBot
 User-agent: PerplexityBot
-User-agent: Bytespider
 User-agent: FacebookBot
-User-agent: Meta-ExternalAgent
 Disallow: /
 
 Sitemap: https://ytsang.com/sitemap.xml
