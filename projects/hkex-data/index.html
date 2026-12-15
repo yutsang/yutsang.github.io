@@ -114,6 +114,18 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
         .cbbc-schedule td:first-child { white-space: nowrap; font-family: var(--font-mono); font-size: 0.8125rem; }
         @media (max-width: 640px) { .cbbc-schedule { display: block; overflow-x: auto; } .cbbc-schedule td:first-child { white-space: normal; } }
 
+        .hkex-year { margin-top: 2.5rem; }
+        .hkex-year h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+        .hkex-year-lede, .hkex-year-text, .hkex-year-note { font-size: 0.9375rem; line-height: 1.7; max-width: 62rem; }
+        .hkex-year-note { color: var(--color-text-muted); font-size: 0.875rem; }
+        .hkex-year-scroll { overflow-x: auto; margin: 1rem 0; }
+        .hkex-year-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 34rem; }
+        .hkex-year-table caption { text-align: left; font-size: 0.8125rem; color: var(--color-text-muted); padding-bottom: 0.4rem; }
+        .hkex-year-table th, .hkex-year-table td { text-align: left; padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+        .hkex-year-table thead th { font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); font-weight: 500; }
+        .hkex-year-table tbody th { font-weight: 600; }
+        .hkex-year-table .gap { color: var(--color-text-muted); }
+
         .cbbc-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.25rem 0; }
         #tab-cbbc .cbbc-tiles { grid-template-columns: repeat(5, 1fr); }
         .cbbc-tile {
@@ -547,6 +559,25 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
 
         </div>
     </div>
+    <div class="sec hkex-year" id="hkex-year">
+        <h2>2026 so far</h2>
+        <p class="hkex-year-lede">Each row says which dates it covers. Where the pipeline has stored no history, the row says that instead of showing an estimate.</p>
+        <noscript><p class="hkex-year-note">This section is computed in the browser from the public history files, so it needs JavaScript: <a href="/data/shortselling-history.json">short selling</a>, <a href="/data/marketpulse-history.json">market breadth</a> and <a href="/data/stockconnect-latest.json">Stock Connect</a>.</p></noscript>
+        <p class="hkex-year-note" id="hkex-year-status">Loading the history files…</p>
+        <div class="hkex-year-scroll" id="hkex-year-scroll" hidden>
+            <table class="hkex-year-table">
+                <caption>Figures from the files in this site's data folder. Dates are Hong Kong trading dates.</caption>
+                <thead><tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">Figure</th>
+                    <th scope="col">Covers</th>
+                </tr></thead>
+                <tbody id="hkex-year-rows"></tbody>
+            </table>
+        </div>
+        <p class="hkex-year-text" id="hkex-year-text" hidden></p>
+        <p class="hkex-year-note" id="hkex-year-gaps" hidden></p>
+    </div>
 </div></div>
 </main>
 {% include v2-foot.html %}
@@ -555,5 +586,6 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
     <script src="/js/shortselling-chart.js?v=3"></script>
     <script src="/js/marketpulse-chart.js?v=2"></script>
     <script src="/js/hkex-tabs.js?v=7"></script>
+    <script src="/js/hkex-year.js?v=1"></script>
 </body>
 </html>
