@@ -5,6 +5,7 @@ date: 2026-12-02
 updated: 2026-12-14
 tags: [AI, Agents, Engineering]
 permalink: /insights/all-code-is-slop/
+hero_image: https://ytsang.com/images/og/all-code-is-slop.png
 thumbnail: terminal
 excerpt: "Drawn from the talk All Code Is Slop (Except Mine) and the skills Tan publishes. What to do after correcting an agent, how to brief one, and what has to be true before leaving it running overnight."
 ---

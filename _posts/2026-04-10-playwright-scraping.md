@@ -5,6 +5,7 @@ date: 2026-04-10
 updated: 2026-12-14
 tags: [Tutorial, Engineering]
 permalink: /insights/playwright-scraping/
+hero_image: https://ytsang.com/images/og/playwright-scraping.png
 thumbnail: terminal
 excerpt: "When plain HTTP requests are enough to collect web data, when you need a real browser through Playwright, and where the extra cost isn't worth it."
 ---

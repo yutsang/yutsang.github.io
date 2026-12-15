@@ -25,7 +25,7 @@ Plain, specific prose. Avoid heavy bold, a heading every few paragraphs, quotabl
 
 ## Site conventions
 
-- Insights posts live in `_posts/` and use `layout: insight`. The layout supports a `hero_image:` frontmatter field that renders a full-width image between the title and body.
+- Insights posts live in `_posts/` and use `layout: insight`. `hero_image:` in front matter sets the post's share image (`og:image`) only; the v2 layout does not render it on the page. Every post has one: a 1200×630 title card in `images/og/<slug>.png` (use an absolute `https://ytsang.com/images/...` URL), or a custom hero for the three posts that have one.
 - Post thumbnails on the insights index can be either a keyword (`sparkles`, `terminal`, `database`) or an image URL — the template in `insights/index.html` handles both.
 - Do not hotlink images from other sites (stock libraries, shops, manufacturers). Put images under `images/` and use local paths. The default share image is `images/og-default.png`; `hero_image:` in front matter overrides it for one post.
 - `css/insights.css` owns the `.insight-thumb`, `.insight-card`, `.post-body`, and `.post-hero` styling. Global styles for older pages live in `css/site.css`.

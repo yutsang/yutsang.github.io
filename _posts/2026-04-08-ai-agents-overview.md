@@ -5,6 +5,7 @@ date: 2026-04-08
 updated: 2026-12-14
 tags: [AI, Agents, Tutorial]
 permalink: /insights/ai-agents-overview/
+hero_image: https://ytsang.com/images/og/ai-agents-overview.png
 thumbnail: sparkles
 excerpt: "What an AI agent is, the handful of patterns that hold up in practice, and where these systems still fail in production."
 ---

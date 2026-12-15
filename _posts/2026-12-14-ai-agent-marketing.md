@@ -4,6 +4,7 @@ title: "Marketing with AI Agents: The Claude Way vs the Hermes Way"
 date: 2026-12-14
 tags: [AI, Agents, Marketing]
 permalink: /insights/ai-agent-marketing/
+hero_image: https://ytsang.com/images/og/ai-agent-marketing.png
 excerpt: "A conceptual comparison of two ways to put AI agents on a marketing campaign: rent a managed frontier model, or run a steerable open-weight model yourself. There are no measurements here, only the trade-offs each approach should bring."
 ---
 

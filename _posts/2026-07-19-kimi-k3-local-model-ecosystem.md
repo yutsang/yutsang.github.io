@@ -5,6 +5,7 @@ date: 2026-07-19
 updated: 2026-12-14
 tags: [AI, LLM, Open Source]
 permalink: /insights/kimi-k3-local-model-ecosystem/
+hero_image: https://ytsang.com/images/og/kimi-k3-local-model-ecosystem.png
 excerpt: "Moonshot's Kimi K3 is a 2.8-trillion-parameter open-weight model that scores close to the best closed models. Open weights do not make it something you can run at home, and that gap matters more than the benchmark table."
 ---
 

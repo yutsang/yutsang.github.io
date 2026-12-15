@@ -5,6 +5,7 @@ date: 2026-04-05
 updated: 2026-12-14
 tags: [Tutorial, AI]
 permalink: /insights/prompt-engineering-guide/
+hero_image: https://ytsang.com/images/og/prompt-engineering-guide.png
 thumbnail: terminal
 excerpt: "How to structure prompts: being specific, few-shot examples, structured output and task breakdown, and what reasoning models changed about those habits."
 ---

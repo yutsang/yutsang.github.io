@@ -5,6 +5,7 @@ date: 2026-09-14
 updated: 2026-12-14
 tags: [Culture, Engineering]
 permalink: /insights/engineering-romance/
+hero_image: https://ytsang.com/images/og/engineering-romance.png
 excerpt: "Engineers and founders keep hiding things in official numbers, names, specs and hardware, from Google's IPO filing and Nvidia's Hugging Face price to a Mars parachute and the Voyager golden record."
 ---
 

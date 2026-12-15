@@ -5,6 +5,7 @@ date: 2026-08-26
 updated: 2026-12-14
 tags: [AI, Agents, Engineering]
 permalink: /insights/fail-closed-equity-research/
+hero_image: https://ytsang.com/images/og/fail-closed-equity-research.png
 excerpt: "An equity research pipeline where deterministic Python does every calculation, the report's tables are rendered straight from the code's output, and any run with a validation warning is labelled review_required with every warning printed, so nothing is published unflagged. Packaged as a Claude Code skill and tried on SK hynix."
 ---
 

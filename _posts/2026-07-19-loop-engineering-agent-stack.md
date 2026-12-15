@@ -5,6 +5,7 @@ date: 2026-07-19
 updated: 2026-12-14
 tags: [AI, Agents, Engineering]
 permalink: /insights/loop-engineering-agent-stack/
+hero_image: https://ytsang.com/images/og/loop-engineering-agent-stack.png
 excerpt: "In June 2026 the vocabulary for building AI agents moved from context engineering to loop engineering. A field note on what the term means and the habits that make agents worth running unattended."
 ---
 
