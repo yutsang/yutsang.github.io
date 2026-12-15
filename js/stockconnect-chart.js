@@ -181,7 +181,9 @@
       if (!hit) { p.tip.hidden = true; return; }
       tipAt(p, ev, "2026-" + hit.r[0],
         (zh() ? "淨買入 " : "Net buy ") + sign(hit.r[1]) + " HKD · " +
-        (zh() ? "買 " : "buy ") + fmt(hit.r[2]) + (zh() ? " · 賣 " : " · sell ") + fmt(hit.r[3]));
+        (zh() ? "買 " : "buy ") + fmt(hit.r[2]) + (zh() ? " · 賣 " : " · sell ") + fmt(hit.r[3]) +
+        ((DATA.southbound.derived || []).indexOf(hit.r[0]) >= 0
+          ? " · derived: HKEX's file for this day is blank, so this is the monthly total minus the other days" : ""));
     };
     p.canvas.onpointerleave = function () { p.tip.hidden = true; };
   }

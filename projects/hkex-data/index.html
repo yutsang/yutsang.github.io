@@ -236,7 +236,7 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
                     <div class="cbbc-tile"><b id="tile-total">Loading…</b><span data-lang="en">total street (units)</span></div>
                     <div class="cbbc-tile"><b id="tile-bullzone">Loading…</b><span data-lang="en">heaviest bull zone</span></div>
                     <div class="cbbc-tile"><b id="tile-bearzone">Loading…</b><span data-lang="en">heaviest bear zone</span></div>
-                    <div class="cbbc-tile"><b id="tile-mce">Loading…</b><span data-lang="en">mandatory call events (MCEs) on the latest day, all underlyings</span></div>
+                    <div class="cbbc-tile"><b id="tile-mce">Loading…</b><span data-lang="en">mandatory call events (MCEs) on <span id="tile-mce-date">the latest day</span>, all underlyings, counted from HKEX's monthly file</span></div>
                 </div>
 
                 <div class="graph-panel" id="cbbc-chart">
@@ -285,7 +285,7 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
 
                 <div class="graph-panel" style="margin-top:1.25rem">
                     <div class="cbbc-panel-title">
-                        <span data-lang="en">Mandatory call events on the latest day · list as of <span id="cbbc-mce-asof">Loading…</span></span>
+                        <span data-lang="en">Live list of mandatory call events (intraday) · list as of <span id="cbbc-mce-asof">Loading…</span></span>
                     </div>
                     <table class="cbbc-mce-table">
                         <thead><tr>
@@ -318,7 +318,12 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
                             <tr>
                                 <td><span data-lang="en">MCE (call) list</span></td>
                                 <td><span data-lang="en">Intraday; 30 to 60 minutes behind</span></td>
-                                <td><span data-lang="en">Official times are the issuer announcements on HKEXnews.</span></td>
+                                <td><span data-lang="en">Official times are the issuer announcements on HKEXnews. The list can be empty after the close.</span></td>
+                            </tr>
+                            <tr>
+                                <td><span data-lang="en">MCE count per day</span></td>
+                                <td><span data-lang="en">From HKEX's monthly CBBC file, about a trading day behind</span></td>
+                                <td><span data-lang="en">A CBBC marked MCE in that file is called on its last trading date. This is the number in the tile above.</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -545,8 +550,8 @@ description: "Four daily Hong Kong market dashboards built from HKEX public file
 </div></div>
 </main>
 {% include v2-foot.html %}
-    <script src="/js/cbbc-chart.js?v=5"></script>
-    <script src="/js/stockconnect-chart.js?v=3"></script>
+    <script src="/js/cbbc-chart.js?v=7"></script>
+    <script src="/js/stockconnect-chart.js?v=4"></script>
     <script src="/js/shortselling-chart.js?v=3"></script>
     <script src="/js/marketpulse-chart.js?v=2"></script>
     <script src="/js/hkex-tabs.js?v=7"></script>

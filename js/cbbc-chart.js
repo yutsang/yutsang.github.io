@@ -40,7 +40,23 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
 
-  load(false).then(function (d) {
+  // Daily count of mandatory call events (MCEs) from HKEX's monthly files. The live
+  // list is intraday and was empty after the close on some days, so the tile uses this.
+  var MCE_DAY = null;       // {date: "2026-12-14", count: 45} or null if unavailable
+  function loadMceDay() {
+    return fetch("/data/mce-history.json")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var days = j.days || [];
+        if (days.length) MCE_DAY = { date: days[days.length - 1][0], count: days[days.length - 1][1] };
+      })
+      .catch(function () { MCE_DAY = null; });
+  }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function dayLabel(iso) { var p = iso.split("-"); return +p[2] + " " + MON[+p[1] - 1] + " " + p[0]; }
+
+  Promise.all([load(false), loadMceDay()]).then(function (res) {
+    var d = res[0];
     DATA = d;
     ["chart", "trend", "issuers", "newlist"].forEach(initPanel);
     buildFilters();
@@ -195,7 +211,8 @@
     });
     set("tile-bullzone", hb ? fmtLevel(hb[0], d.step) : "—");
     set("tile-bearzone", he ? fmtLevel(he[0], d.step) : "—");
-    set("tile-mce", String(DATA.mce.count));
+    set("tile-mce", MCE_DAY ? String(MCE_DAY.count) : "n/a");
+    set("tile-mce-date", MCE_DAY ? dayLabel(MCE_DAY.date) : "the latest day (count unavailable)");
     var g = $("tile-gauge");
     if (g && total) g.style.setProperty("--pct", (d.bull / total * 100).toFixed(1) + "%");
   }
@@ -488,7 +505,12 @@
     if (!body) return;
     body.innerHTML = "";
     if (!DATA.mce.items.length) {
-      body.innerHTML = '<tr><td colspan="4">No mandatory call events were listed for the latest day.</td></tr>';
+      var asof = DATA.mce_asof || "date unknown";
+      var msg = MCE_DAY && MCE_DAY.count > 0
+        ? "The live list shows nothing: its last update was " + asof + " and it had no entries then. " +
+          "The count above is from HKEX's monthly file, which lists " + MCE_DAY.count + " events for " + dayLabel(MCE_DAY.date) + "."
+        : "The live list shows nothing at its last update (" + asof + ").";
+      body.innerHTML = '<tr><td colspan="4">' + msg + "</td></tr>";
     }
     DATA.mce.items.slice(0, 14).forEach(function (it) {
       var tr = document.createElement("tr");

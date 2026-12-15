@@ -101,13 +101,17 @@ def parse_day(raw: bytes):
 
 
 def load_days(cache_dir: str | None, since: str | None = None):
-    days = {}
+    """-> (days, blanks). `blanks` are dates whose file exists (HTTP 200) but
+    is empty or unreadable even after retries: HKEX published a blank file
+    for a trading day (30 Oct and 27 Nov 2026). Holidays and weekends are
+    not blanks: they 404 or parse with tradingDay 0."""
+    days, blanks = {}, set()
     if cache_dir:
         for p in sorted(Path(cache_dir).glob("*.js")):
             parsed = parse_day(p.read_bytes())
             any_market = next(iter(parsed.values()))
             days[any_market["date"]] = parsed
-        return days
+        return days, blanks
 
     d = datetime.now(timezone.utc) + timedelta(hours=8)   # today in HKT
     tried = 0
@@ -122,33 +126,56 @@ def load_days(cache_dir: str | None, since: str | None = None):
         ds = d.strftime("%Y%m%d")
         raw = http_get(URL.format(ds))
         for attempt in range(3):          # an occasional 200 comes back empty
-            if not raw:
+            if raw is None:               # 404: not a trading day
                 break
             try:
+                if not raw.strip():
+                    raise ValueError("empty file")
                 parsed = parse_day(raw)
                 days[list(parsed.values())[0]["date"]] = parsed
                 break
             except Exception as e:
                 if attempt == 2:
-                    print(f"warn: parse failed for {ds}: {e}", file=sys.stderr)
+                    blanks.add(d.strftime("%Y-%m-%d"))
+                    print(f"warn: no usable file for {ds}: {e}", file=sys.stderr)
                 else:
                     time.sleep(2)
                     raw = http_get(URL.format(ds))
         d -= timedelta(days=1)
         tried += 1
-    return days
+    return days, blanks
 
 
-def southbound(days: dict, sse_key: str, szse_key: str):
+def trading_dates(days: dict, extra: dict) -> list:
+    """The last TREND_DAYS trading days. A trading day is one with southbound
+    turnover; `extra` supplies days whose own file was unusable."""
+    ok = []
+    for dt, day in days.items():
+        t = [day.get(k, {}).get("trading", {}) for k in ("SSE Southbound", "SZSE Southbound")]
+        if sum(x.get("Buy Turnover", 0) + x.get("Sell Turnover", 0) for x in t) > 0:
+            ok.append(dt)
+    return sorted(set(ok) | set(extra))[-TREND_DAYS:]
+
+
+def southbound(days: dict, sse_key: str, szse_key: str, extra: dict | None = None):
     """Southbound tables carry a Buy/Sell split -> net flow is meaningful.
     top10Table amounts are raw currency; tradingTable amounts are in
     currency-millions. Normalise everything to millions for display."""
-    dates = sorted(days)[-TREND_DAYS:]
+    extra = extra or {}
+    dates = trading_dates(days, extra)
     trend = []
+    derived = []
     exch_latest = {"SSE": {"buy": 0.0, "sell": 0.0}, "SZSE": {"buy": 0.0, "sell": 0.0}}
     top_agg = defaultdict(lambda: {"name": "", "buy": 0.0, "sell": 0.0, "days": 0})
 
     for idx, dt in enumerate(dates):
+        if dt not in days:
+            # file unusable: totals come from the stored history (or are derived)
+            e = extra[dt]
+            trend.append([dt[5:], e[1], e[2], e[3]])
+            if e[5]:
+                derived.append(dt[5:])
+            continue
         day = days[dt]
         sse = day.get(sse_key, {}).get("trading", {})
         szse = day.get(szse_key, {}).get("trading", {})
@@ -193,17 +220,25 @@ def southbound(days: dict, sse_key: str, szse_key: str):
         ],
         "top_stocks": dedup,
         "window_days": min(TOP_WINDOW_DAYS, len(dates)),
+        # mm-dd labels in `trend` whose figures were derived (monthly total minus the
+        # other days) because HKEX published a blank file for that day
+        "derived": derived,
     }
 
 
-def northbound(days: dict, sse_key: str, szse_key: str):
+def northbound(days: dict, sse_key: str, szse_key: str, extra: dict | None = None):
     """Northbound tables have no buy/sell split (HKEX schema: Total
     Turnover, Total Trade Count, DQB, ETF Turnover) — DQB is a sentinel
     (999,999,999 = no binding daily quota), not usable data. Only a
     turnover trend is meaningful here."""
-    dates = sorted(days)[-TREND_DAYS:]
+    extra = extra or {}
+    dates = trading_dates(days, extra)
     trend = []
     for dt in dates:
+        if dt not in days:
+            if extra[dt][4] is not None:
+                trend.append([dt[5:], extra[dt][4]])
+            continue
         day = days[dt]
         sse = day.get(sse_key, {}).get("trading", {})
         szse = day.get(szse_key, {}).get("trading", {})
@@ -214,16 +249,20 @@ def northbound(days: dict, sse_key: str, szse_key: str):
         "currency": "RMB",
         "trend": trend,
         "latest": {"date": dates[-1] if dates else None, "turnover": latest[1]},
+        "derived": [dt[5:] for dt in dates if dt not in days and extra[dt][5]],
     }
 
 
 def parse_month(raw: bytes):
-    """One month's file -> (southbound buy, sell) in HKD million, SSE + SZSE."""
+    """One month's file -> (southbound buy, southbound sell in HKD million,
+    northbound total turnover in RMB million), SSE + SZSE."""
     txt = re.sub(r"^\s*tabData\s*=\s*", "", raw.decode("utf-8", errors="replace").strip())
-    buy = sell = 0.0
-    found = 0
+    buy = sell = nb = 0.0
+    found = nfound = 0
     for e in json.loads(txt.rstrip(";\n ")):
-        if "Southbound" not in e["market"]:
+        south = "Southbound" in e["market"]
+        north = "Northbound" in e["market"]
+        if not (south or north):
             continue
         for block in e.get("content", []):
             t = block["table"]
@@ -231,16 +270,20 @@ def parse_month(raw: bytes):
                 continue
             schema = t["schema"][0]
             rows = [r["td"][0] for r in t["tr"]]
-            buy += float(rows[schema.index("Buy Turnover") + 1][0].replace(",", ""))
-            sell += float(rows[schema.index("Sell Turnover") + 1][0].replace(",", ""))
-            found += 1
-    if found != 2:
-        raise ValueError(f"expected 2 southbound tables, found {found}")
-    return buy, sell
+            if south:
+                buy += float(rows[schema.index("Buy Turnover") + 1][0].replace(",", ""))
+                sell += float(rows[schema.index("Sell Turnover") + 1][0].replace(",", ""))
+                found += 1
+            else:
+                nb += float(rows[schema.index("Total Turnover") + 1][0].replace(",", ""))
+                nfound += 1
+    if found != 2 or nfound != 2:
+        raise ValueError(f"expected 2 southbound and 2 northbound tables, found {found} and {nfound}")
+    return buy, sell, nb
 
 
 def load_months(months: list[str]) -> dict:
-    """['YYYY-MM', ...] -> {month: (buy, sell)} for months HKEX has published."""
+    """['YYYY-MM', ...] -> {month: (buy, sell, nb)} for months HKEX has published."""
     out = {}
     for m in months:
         raw = http_get(MONTH_URL.format(m.replace("-", "")))
@@ -259,41 +302,86 @@ def load_months(months: list[str]) -> dict:
     return out
 
 
-def update_history(days: dict, path: Path, months: dict | None = None) -> tuple[int, int]:
-    """Merge southbound daily totals (HKD million) into the running history.
-    A day is recorded once the file exists and southbound turnover is above
-    zero; days when the channel was closed are left out rather than stored
-    as zero. Returns (days added, days in history)."""
-    hist, mhist = {}, {}
+def day_totals(day: dict):
+    """One parsed day -> (southbound buy, sell, northbound total), millions."""
+    def t(key):
+        return day.get(key, {}).get("trading", {})
+    buy = t("SSE Southbound").get("Buy Turnover", 0) + t("SZSE Southbound").get("Buy Turnover", 0)
+    sell = t("SSE Southbound").get("Sell Turnover", 0) + t("SZSE Southbound").get("Sell Turnover", 0)
+    nb = t("SSE Northbound").get("Total Turnover", 0) + t("SZSE Northbound").get("Total Turnover", 0)
+    return buy, sell, nb
+
+
+def _row(key, buy, sell, nb):
+    return [key, round(buy - sell, 1), round(buy, 1), round(sell, 1),
+            None if nb is None else round(nb, 1)]
+
+
+def read_history(path: Path):
+    """-> (days, months, derived), each {key: [key, net, buy, sell, nb]}.
+    Rows written before northbound was added have no fifth column."""
+    out = ({}, {}, {})
     if path.exists():
         try:
             old = json.loads(path.read_text(encoding="utf-8"))
-            for dt, net, buy, sell in old["days"]:
-                hist[dt] = [dt, net, buy, sell]
-            for mo, net, buy, sell in old.get("months", []):
-                mhist[mo] = [mo, net, buy, sell]
         except Exception as e:
             sys.exit(f"cannot read existing {path.name}: {e}")
-    for mo, (buy, sell) in (months or {}).items():
-        mhist[mo] = [mo, round(buy - sell, 1), round(buy, 1), round(sell, 1)]
+        for target, name in zip(out, ("days", "months", "derived")):
+            for r in old.get(name, []):
+                target[r[0]] = (list(r) + [None])[:5]
+    return out
+
+
+def update_history(days: dict, blanks: set, path: Path, months: dict | None = None):
+    """Merge the days just loaded into the running history (HKD million for
+    southbound, RMB million for northbound turnover) and return
+    (days added, history days, history months, derived).
+
+    A day is recorded once its file is usable and southbound turnover is above
+    zero. Days when the channel was closed are left out, not stored as zero.
+
+    `derived`: a trading day whose file is blank has no daily figure. When
+    HKEX's monthly total for that month is published and that is the only
+    unresolved blank day in the month, the day is the monthly total minus all
+    other days stored for the month. These rows are kept apart from the real
+    ones, flagged, and dropped as soon as a real file for the day turns up."""
+    hist, mhist, derived = read_history(path)
+    for mo, (buy, sell, nb) in (months or {}).items():
+        mhist[mo] = _row(mo, buy, sell, nb)
     added = 0
     for dt in sorted(days):
-        sse = days[dt].get("SSE Southbound", {}).get("trading", {})
-        szse = days[dt].get("SZSE Southbound", {}).get("trading", {})
-        buy = sse.get("Buy Turnover", 0) + szse.get("Buy Turnover", 0)
-        sell = sse.get("Sell Turnover", 0) + szse.get("Sell Turnover", 0)
+        buy, sell, nb = day_totals(days[dt])
         if buy + sell <= 0:
             continue
-        row = [dt, round(buy - sell, 1), round(buy, 1), round(sell, 1)]
         if dt not in hist:
             added += 1
-        hist[dt] = row
-    out = {"unit": "HKD million", "columns": ["date", "net", "buy", "sell"],
+        hist[dt] = _row(dt, buy, sell, nb)
+    for dt in list(derived):
+        if dt in hist:
+            del derived[dt]
+    unresolved = sorted(b for b in blanks if b not in hist)
+    by_month = defaultdict(list)
+    for b in unresolved:
+        by_month[b[:7]].append(b)
+    for mo, blank_days in by_month.items():
+        if len(blank_days) != 1 or mo not in mhist:
+            continue
+        rest = [r for k, r in hist.items() if k[:7] == mo]
+        buy = mhist[mo][2] - sum(r[2] for r in rest)
+        sell = mhist[mo][3] - sum(r[3] for r in rest)
+        nb = None
+        if mhist[mo][4] is not None and all(r[4] is not None for r in rest):
+            nb = mhist[mo][4] - sum(r[4] for r in rest)
+        if buy > 0 and sell > 0 and (nb is None or nb > 0):
+            derived[blank_days[0]] = _row(blank_days[0], buy, sell, nb)
+    out = {"unit": "HKD million (southbound), RMB million (northbound turnover)",
+           "columns": ["date", "net", "buy", "sell", "northbound"],
            "days": [hist[k] for k in sorted(hist)],
-           "months": [mhist[k] for k in sorted(mhist)]}
+           "months": [mhist[k] for k in sorted(mhist)],
+           "derived": [derived[k] for k in sorted(derived)]}
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n",
                     encoding="utf-8")
-    return added, len(hist)
+    return added, hist, mhist, derived
 
 
 def num_field(rec: dict, key: str) -> float:
@@ -310,26 +398,12 @@ def main() -> None:
                     help="fetch every calendar day from this date to add to the history")
     a = ap.parse_args()
 
-    days = load_days(a.dir, a.backfill_from)
+    days, blanks = load_days(a.dir, a.backfill_from)
     if not days:
         sys.exit("no Stock Connect data retrieved")
 
-    latest_date = sorted(days)[-1]
-    published_at = None
-    if not a.dir:
-        published_at = http_last_modified(URL.format(latest_date.replace("-", "")))
-
-    out = {
-        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "published_at": published_at,   # Last-Modified of the latest day's file, e.g. same-day ~17:30 HKT
-        "trading_days": sorted(days)[-TREND_DAYS:],
-        "southbound": southbound(days, "SSE Southbound", "SZSE Southbound"),
-        "northbound": northbound(days, "SSE Northbound", "SZSE Northbound"),
-    }
-
     root = Path(__file__).resolve().parent.parent
-    dest = root / "data" / "stockconnect-latest.json"
-    dest.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    hist_path = root / "data" / "stockconnect-history.json"
     if a.dir:
         months = {}
     else:
@@ -342,12 +416,37 @@ def main() -> None:
             if first and wanted[-1] <= first:
                 break
         months = load_months(sorted(wanted))
-    added, total = update_history(days, root / "data" / "stockconnect-history.json", months)
+    added, hist, mhist, derived = update_history(days, blanks, hist_path, months)
+
+    # days whose own file was unusable today: real totals from the stored history
+    # if there are any, else the derived ones (flagged in the output)
+    extra = {dt: r + [False] for dt, r in hist.items() if dt not in days}
+    for dt, r in derived.items():
+        if dt not in days and dt not in extra:
+            extra[dt] = r + [True]
+
+    latest_date = max(days)
+    published_at = None
+    if not a.dir:
+        published_at = http_last_modified(URL.format(latest_date.replace("-", "")))
+
+    sb = southbound(days, "SSE Southbound", "SZSE Southbound", extra)
+    out = {
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "published_at": published_at,   # Last-Modified of the latest day's file, e.g. same-day ~17:30 HKT
+        "trading_days": trading_dates(days, extra),
+        "southbound": sb,
+        "northbound": northbound(days, "SSE Northbound", "SZSE Northbound", extra),
+    }
+    dest = root / "data" / "stockconnect-latest.json"
+    dest.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
     print(f"stockconnect-history.json: monthly totals for {', '.join(sorted(months)) or 'none'}")
-    print(f"stockconnect-history.json: {added} days added, {total} in total")
-    print(f"{dest.name}: {len(days)} trading days loaded, "
-          f"latest {out['southbound']['latest']['date']}, "
-          f"southbound net {out['southbound']['latest']['net']:+.1f}m")
+    print(f"stockconnect-history.json: {added} days added, {len(hist)} in total, "
+          f"{len(derived)} derived day(s) {sorted(derived)}")
+    print(f"{dest.name}: {len(out['trading_days'])} trading days, "
+          f"latest {sb['latest']['date']}, southbound net {sb['latest']['net']:+.1f}m, "
+          f"derived in window: {sb['derived']}")
 
 
 if __name__ == "__main__":
