@@ -82,7 +82,8 @@
     var pk = below.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
     var gap = Math.max(100, Math.round((D.spot - (pk[0] + D.step / 2)) / 100) * 100);
     var t = document.getElementById("cbbc-title");
-    if (t) t.textContent = "Hang Seng bull contracts are stacked about " + fmt(gap) + " points below the index";
+    var when = D.date ? D.date.d + " " + MON[D.date.m - 1] + " " + D.date.y + ": " : "";
+    if (t) t.textContent = when + "Hang Seng bull contracts are stacked about " + fmt(gap) + " points below the index";
     var s = document.getElementById("cbbc-date");
     if (s && D.date) s.textContent = D.date.d + " " + MON[D.date.m - 1] + " " + D.date.y;
     var tx = document.getElementById("cbbc-text");
