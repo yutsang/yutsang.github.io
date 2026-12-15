@@ -9,6 +9,14 @@ Sources (all public, no auth):
   MCE today  https://www.hkex.com.hk/eng/cbbc/mce/mcetoday.htm
              intraday, entries appear 30-60 min after each call event
 
+Mandatory call events (MCE) per day are also taken from the monthly files:
+a CBBC whose MCE column is Y was called on its Last Trading Date, so the
+number of distinct codes with MCE=Y per Last Trading Date is that day's MCE
+count. This matched the live "MCE today" page on all 24 trading days from
+4 Nov to 4 Dec 2026 for which a count had been recorded (the live page's
+11 Dec figure was 0 after the close, against 204 in the monthly file).
+data/mce-history.json keeps the running series; --mce-only skips the rest.
+
 Dev usage (offline):
   python3 scripts/build_cbbc_data.py --fulllist f.csv --monthly a.csv b.csv --mce m.html
 """
@@ -140,6 +148,47 @@ def parse_monthly(text: str):
     return out, meta
 
 
+def parse_mce_calls(text: str):
+    """Monthly file text -> ({iso date: {codes called that day}}, {trade dates})."""
+    rows = list(csv.reader(text.splitlines(), delimiter="\t"))
+    hdr = rows[0]
+    i = {c: n for n, c in enumerate(hdr)}
+    ci, di, ei, li = i["CBBC Code"], i["Trade Date"], i["MCE"], i["Last Trading Date"]
+    need = max(ci, di, ei, li)
+    calls, trade_dates = defaultdict(set), set()
+    for r in rows[1:]:
+        if len(r) <= need:                 # footnote lines at the end of the file
+            continue
+        trade_dates.add(r[di].strip())
+        if r[ei].strip() == "Y":
+            calls[r[li].strip()].add(r[ci].strip())
+    return calls, trade_dates
+
+
+def update_mce_history(path: Path, calls: dict, trade_dates: set) -> tuple[int, int]:
+    """Set the count for every trading day present in the files just read.
+    Re-reading a day overwrites it, so a count taken before the file was
+    complete corrects itself while that month is still being loaded."""
+    hist = {}
+    if path.exists():
+        try:
+            hist = {d: n for d, n in json.loads(path.read_text(encoding="utf-8"))["days"]}
+        except Exception as e:
+            sys.exit(f"cannot read existing {path.name}: {e}")
+    added = 0
+    for d in sorted(trade_dates):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            continue
+        if d not in hist:
+            added += 1
+        hist[d] = len(calls.get(d, ()))
+    out = {"source": "HKEX monthly CBBC files: distinct codes with MCE=Y per Last Trading Date",
+           "days": [[d, hist[d]] for d in sorted(hist)]}
+    path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n",
+                    encoding="utf-8")
+    return added, len(hist)
+
+
 def parse_mce(html: str):
     m = re.search(r"Update Date: ([^<\n]+)", html)
     asof = m.group(1).strip() if m else ""
@@ -175,11 +224,21 @@ def main() -> None:
     updated, os_asof, attrs = parse_full_list(fl_lines)
 
     daily, mcode = {}, {}
+    mce_calls, mce_trade_dates = defaultdict(set), set()
+
+    def take_calls(text):
+        c, t = parse_mce_calls(text)
+        for d, codes in c.items():
+            mce_calls[d] |= codes
+        mce_trade_dates.update(t)
+
     if a.monthly:
         for p in a.monthly:
-            d, m = parse_monthly(Path(p).read_text(encoding="utf-16"))
+            txt = Path(p).read_text(encoding="utf-16")
+            d, m = parse_monthly(txt)
             daily.update(d)
             mcode.update(m)
+            take_calls(txt)
     else:
         now = datetime.now(timezone.utc)
         months = [now.month] if now.day >= 20 else [(now.month - 2) % 12 + 1, now.month]
@@ -187,9 +246,11 @@ def main() -> None:
             try:
                 z = zipfile.ZipFile(io.BytesIO(http_get(MONTHLY.format(mm))))
                 for n in z.namelist():
-                    d, m = parse_monthly(z.read(n).decode("utf-16"))
+                    txt = z.read(n).decode("utf-16")
+                    d, m = parse_monthly(txt)
                     daily.update(d)
                     mcode.update(m)
+                    take_calls(txt)
             except Exception as e:      # keep going: trend is best-effort
                 print(f"warn: monthly {mm:02d} failed: {e}", file=sys.stderr)
 
@@ -303,6 +364,10 @@ def main() -> None:
     hist_path.write_text(json.dumps(hist[-HISTORY_KEEP:], ensure_ascii=False,
                                     separators=(",", ":")) + "\n", encoding="utf-8")
 
+    if mce_trade_dates:
+        added, total = update_mce_history(root / "data" / "mce-history.json",
+                                          mce_calls, mce_trade_dates)
+        print(f"mce-history.json: {added} days added, {total} in total")
     print(f"{dest.name}: {len(out_uls)} underlyings, {len(dates)} trend days, "
           f"{len(mce_items)} MCEs today · updated {updated}, O/S {os_asof}")
 
