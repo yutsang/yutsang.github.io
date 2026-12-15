@@ -59,8 +59,12 @@
     function breadth(h) { return n(h.advancers) + " advancers, " + n(h.decliners) + " decliners"; }
 
     // southbound: official monthly totals plus daily rows for months not yet published
+    // a day HKEX published blank is stored as derived (monthly total minus the other days);
+    // it only matters here for a month whose own monthly total is not out yet
+    var scDerived = (res[2].derived || []).filter(function (r) { return r[0].slice(0, 4) === year; });
     var sbKnown = {}; scMonths.forEach(function (r) { sbKnown[r[0]] = true; });
-    var sbTail = scDays.filter(function (r) { return !sbKnown[r[0].slice(0, 7)]; });
+    var sbTail = scDays.concat(scDerived).filter(function (r) { return !sbKnown[r[0].slice(0, 7)]; })
+      .sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
     var sbTotal = null, sbCover = "", sbFirst = "";
     if (scMonths.length || sbTail.length) {
       sbTotal = scMonths.reduce(function (t, r) { return t + (+r[1]); }, 0) + sbTail.reduce(function (t, r) { return t + (+r[1]); }, 0);
