@@ -2,7 +2,7 @@
 layout: insight
 title: "Antigravity, Claude Code and Codex: Three AIs That Write Programs for You"
 date: 2026-12-03
-updated: 2026-12-14
+updated: 2026-12-15
 tags: [AI, Agents, Engineering]
 permalink: /insights/antigravity-claude-code-codex/
 thumbnail: https://ytsang.com/images/insights/coding-agents/thumb.png
@@ -125,35 +125,23 @@ All three cap how much you can use. When the allowance runs out you wait for it 
 
 ## Checking in from your phone
 
-All three tools can be watched and steered from a phone, and each comes in two forms that are easy to confuse. In the first, the work keeps running on your own computer and the phone is a window onto it, so the computer has to stay on. In the second, the work runs in the vendor's cloud and nothing on your desk needs to stay on, but the plan requirements differ and the files usually have to live somewhere the cloud can reach, such as a GitHub repository. This section comes from the vendors' own documentation, read on 15 December 2026, with no hands-on test. These features are still being rolled out, so check the pages in Sources before relying on any detail.
+Each tool can be watched from a phone in two ways. Either the work stays on your computer and the phone is a window onto it, so the computer must stay on, or it runs in the vendor's cloud. This is from the vendors' documentation, read on 15 December 2026, with no hands-on test, and the features are still being rolled out.
 
 ### Antigravity from a phone
 
-Remote Control is a switch in the desktop app: Settings, then Application, then Enable Remote Control. Open antigravity.google.com in a browser on any device, sign in with the same Google account and pick the machine. From there you can read conversations, start new tasks, review plans and inspect artifacts, and Google describes it as a way to check in or approve steps from a phone. Adding the page to a phone's home screen turns on notifications for when an agent finishes or asks for input.
-
-The documentation says the main computer must stay awake and online. If the network drops for a while, the web page reconnects, and tasks already running on the computer carry on as long as the computer itself still has internet. The command-line version is stricter: the link lasts only as long as the terminal session, and closing the terminal removes the machine from the dashboard. An always-on background service, started with `agy remote-control start`, avoids that. In the terminal version a tool confirmation can be answered from either the terminal or the browser.
-
-The cloud form is called Remote Agents. It runs in a Google-managed environment, so closing the browser or putting the laptop to sleep does not stop the work. It is open to Google AI Pro and Ultra subscribers with a personal Google account, it is rolling out gradually, and it is not offered on the free plan, on Google AI Plus or on business accounts. Files come from attached GitHub repositories, Google Drive or uploads rather than from your computer. Its default permission setting runs commands inside the cloud sandbox without asking you first, which is worth changing if you want the phone to be the place you approve things.
+Switch on Remote Control in the desktop app, open antigravity.google.com on the phone and sign in with the same Google account. Google describes it as a way to approve steps from a phone. The computer must stay awake and online, and in the terminal version closing the terminal ends the link. The cloud version, Remote Agents, runs on Google's side while your laptop sleeps. It needs Google AI Pro or Ultra on a personal account and by default runs commands inside its cloud sandbox without asking.
 
 ### Claude Code from a phone
 
-Remote Control starts with `claude remote-control` in a terminal, with `claude --remote-control`, or with `/remote-control` inside a session that is already running. The first form shows a link and, if you press the space bar, a QR code. It needs a claude.ai sign-in on Pro, Max, Ultra, Team or Enterprise, API keys are not supported, and on Team and Enterprise an owner has to switch it on.
-
-The documentation is direct about the limit: the computer has to stay on and the `claude` process has to keep running. After the computer sleeps or the network drops, the session reconnects by itself, with exceptions. In server mode it gives up after roughly ten minutes without a network and the process exits. If you close the terminal or stop the process, the session goes offline until you bring it back, and a server stopped with Ctrl+C can be picked up again from the same folder for about four hours. Permission prompts forwarded to a connected device stay open until you answer them, and push notifications for them can be turned on with `/config`.
-
-The cloud form is Claude Code on the web. From the Code tab of the Claude app you choose a GitHub repository and branch, describe the task and submit it, and the session keeps running after you close your laptop. It uses the same claude.ai sign-in, Enterprise plans need a Claude Code seat, and it shares rate limits with the rest of your Claude usage.
+Run `claude remote-control`, or `/remote-control` in a running session, and open the link or QR code on the phone. It needs a Pro, Max, Ultra, Team or Enterprise plan, and the computer and the `claude` process must keep running. After a sleep or a network drop it reconnects by itself. If the process stops, the session goes offline until you bring it back, and a stopped server can be resumed for about four hours. Permission prompts stay open until you answer them. Claude Code on the web runs in the cloud: choose a GitHub repository in the app's Code tab and it carries on with your laptop closed.
 
 ### Codex from a phone
 
-On a Mac or Windows PC, open the ChatGPT desktop app, go to Settings, then Connections, then Control this Mac or PC, choose Set up and scan the QR code with your phone. The host then appears under Codex in the ChatGPT mobile app, which on some builds is still labelled Remote. From the phone you can start or continue chats, answer questions, steer active work, approve commands, review diffs and test results, and get notified when a task finishes or needs you. A workspace admin may have to enable Remote Control first.
-
-The host must be awake, online and signed in to the same account and workspace. If it sleeps, loses the network or the app closes, remote access stops until it is available again. Choosing Sleep on a Mac still stops it, and the desktop app has a setting that keeps a plugged-in computer awake while remote access is on. OpenAI announced phone access on 14 May 2026 as a preview, with Windows hosts listed as coming soon. The documentation now lists both Mac and Windows hosts, and says availability can vary by rollout.
-
-The cloud form is Codex Cloud. On the phone you open Codex, choose Cloud and an environment, and describe the task. If the default environment is available it needs no repository, and you can ask for any repository reachable through a connected GitHub or GitLab account. Each task has its own workspace and can keep working while your computer is asleep.
+In the ChatGPT desktop app on a Mac or Windows PC, open Settings, then Connections, then Control this Mac or PC, and scan the QR code. The computer then appears under Codex in the mobile app, where you can steer work and approve commands. It must be awake, online and signed in. If it sleeps or loses the network, remote access stops until it returns, and choosing Sleep on a Mac still stops it. OpenAI called it a preview in May 2026. Codex Cloud needs no computer: choose Cloud and an environment in the Codex app on the phone, and the task keeps working while your computer sleeps.
 
 ### What the documents leave out
 
-None of the pages read for this section says how to stop a running task from the phone. The Codex pages say you can steer active work, the Claude Code pages name background subagents and workflows as the things you can stop from a device, and the Antigravity pages mention only disconnecting the link and cancelling a command in the cloud terminal. They also do not say what happens to a cloud task that fails, or how long a cloud session is kept. Those points are not checked here, and each is worth testing on a throwaway task before you rely on it.
+None of these pages says how to stop a running task from the phone. Codex mentions steering, Claude Code names only background subagents, and Antigravity mentions disconnecting the link and cancelling commands in its cloud terminal. They also say nothing about what happens to a failed cloud task or how long a cloud session is kept. Try them on a throwaway task first.
 
 ## Your files
 
