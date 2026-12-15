@@ -47,6 +47,51 @@ The [equity-research pipeline](/insights/fail-closed-equity-research/) described
 
 The division of labour in that project is simple: the model researches and writes the prose, Python produces every number, the validation module can stop the run, and a person approves the assumptions.
 
+## Cross-model review
+
+<!-- DRAFT: do not push until the table is filled with measured figures and a results paragraph is written. Search the file for TBD and @@PUSH_DATE@@ before pushing. -->
+
+The reviewers discussed above are models checking model output. This section describes one specific variant: a reviewer from a different model family from the builder, given the same finished work. The three coding tools compared in [the 3 December post](/insights/antigravity-claude-code-codex/) come from three vendors, so the choice exists, and in [Lauren Tan's workflow](/insights/all-code-is-slop/) the agent that judges a change is never the agent that wrote it. What that setup does not give is a count of what a second family catches that the first does not, or what the extra review costs.
+
+### What goes in, and what does not
+
+Both reviewers get the same batch of finished artefacts: a code change, a report, a table of figures. They see the artefact and nothing about how it was built. There is no transcript of the builder's reasoning, no log of tool calls and no builder's claim such as "all tests pass", because a reviewer that reads the builder's account tends to inherit the builder's assumptions. Each reviewer is told what the artefact is meant to do and asked to list problems, with the evidence for each.
+
+### How a finding is scored
+
+Every finding is checked by reproducing it, not by asking a third model. A finding that can be reproduced, by running the code, recomputing the figure from its source or checking the original document, counts as a real bug. A finding that cannot be reproduced counts as a false positive. A defect that a test or a person had already found before the review, and that a reviewer did not raise, counts as missed. A finding that can be neither reproduced nor ruled out is kept in its own column and is not forced into either side.
+
+### When the two reviewers disagree
+
+The rule is fixed before the run. A finding raised by only one reviewer is checked by reproduction, and the result of that check settles it. Majority does not settle anything, and neither does a reviewer's confidence. A finding that both reviewers raise is still checked once, since two models agreeing is not evidence that either is right. The number of one-reviewer-only findings is reported separately, and so is every case where a person had to decide.
+
+### What it costs
+
+Three costs are recorded for each review. The first is wall-clock time from submitting the artefact to receiving the review. The second is the share of the plan's usage allowance consumed, as the tool reports it, or the pay-as-you-go price where there is no allowance figure. The third is the minutes a person spends reproducing findings and settling disagreements. Each reviewer is listed with its model name, version, settings and the date it was run, because the same model can behave differently after an update.
+
+<table>
+<caption>Cross-model review test: measures recorded for each reviewer. All cells are filled in after the run.</caption>
+<thead><tr>
+<th scope="col">Measure</th>
+<th scope="col">Same family as the builder</th>
+<th scope="col">Different family</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Model, version, settings and date run</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Artefacts reviewed</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Findings raised</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Reproduced as real bugs</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Not reproduced (false positives)</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Neither reproduced nor ruled out</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Raised by this reviewer only</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Known defects not raised</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Time per review</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Allowance used or price per review</th><td>TBD</td><td>TBD</td></tr>
+<tr><th scope="row">Person-minutes spent adjudicating</th><td>TBD</td><td>TBD</td></tr>
+</tbody></table>
+
 ## The question to ask first
 
 "How capable is this agent?" is the wrong first question. The better one is narrower: what, other than another copy of the same model, is checking its work? The sources above disagree on plenty, from architecture to what problem they think they are solving. They still end up in the same place. Anthropic uses environment feedback, OpenAI uses sandboxes and approval gates, AWS uses a policy engine, Replit uses narrow scopes, and in each case the check is something the model's output cannot change.
+
+*Changelog: @@PUSH_DATE@@. Added the section on cross-model review, which sets out how a reviewer from a second model family is tested. See also the coding-agent posts of [2 December](/insights/all-code-is-slop/) and [3 December](/insights/antigravity-claude-code-codex/).*
