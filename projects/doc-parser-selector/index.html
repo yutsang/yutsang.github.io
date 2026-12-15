@@ -50,7 +50,7 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
 <div class="band"><div class="in">
   <h1>Document Parser Selector</h1>
   <p class="intro">Tell it what your documents look like and what you care about, and it scores four open-source parsers. The scoring follows my written comparison of the same tools.</p>
-  <p class="intro" id="asof">Scores last checked against the comparison on 14 December 2026. The comparison itself describes versions, licences and features as of July 2026 (MinerU 3.1, Docling and PaddleOCR as listed in its Sources section), so check the project pages before relying on a result.</p>
+  <p class="intro" id="asof">Scores last checked against the comparison on 15 December 2026. The comparison itself describes versions, licences and features as of July 2026 (MinerU 3.1, Docling and PaddleOCR as listed in its Sources section), so check the project pages before relying on a result.</p>
 <div class="sec">
         <div class="container selector-wrap">
             <div class="section-head">
@@ -96,6 +96,7 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
                     <button type="button" class="btn btn-secondary" id="copyLink">Copy link to this result</button>
                     <span id="copyStatus" role="status" aria-live="polite" style="font-size:0.875rem"></span>
                 </div>
+                <noscript><p class="why">The recommendation needs JavaScript. The reasoning behind the scores is in <a href="/insights/ocr-tools-comparison/">the comparison of the four parsers</a>, which reads fine without it.</p></noscript>
                 <div class="results" id="results"></div>
             </div>
 
@@ -114,7 +115,7 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
             scans_md_weak: { en: "no real OCR of its own on scans", zh: "對掃描件沒有真正的 OCR 能力" },
             scans_pd_core: { en: "real OCR is its core competency", zh: "真正的 OCR 是它的核心能力" },
             scans_mu_vlm: { en: "real OCR via PaddleOCR / VLM backend", zh: "透過 PaddleOCR／VLM backend 做真正的 OCR" },
-            scans_dl_vlm: { en: "own Granite-Docling VLM handles scans", zh: "自家 Granite-Docling VLM 處理掃描件" },
+            scans_dl_vlm: { en: "its standard pipeline runs an OCR engine on scans, with an optional Granite-Docling VLM pipeline", zh: "標準流程會對掃描件執行 OCR 引擎，另有可選的 Granite-Docling VLM 流程" },
             hard_mu_best: { en: "best table/formula fidelity of the four, not close", zh: "四者之中表格／公式準確度最強，差距不小" },
             hard_dl_ok: { en: "detects tables well, structure less consistent on the hardest cases", zh: "偵測表格表現不錯，但最難案例的結構保留沒有那麼穩定" },
             hard_md_weak: { en: "tables degrade to flat text from PDF", zh: "PDF 的表格會退化成平面文字" },

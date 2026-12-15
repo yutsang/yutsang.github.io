@@ -52,6 +52,15 @@
 
   activate((location.hash || "#" + TABS[0]).slice(1));
 
+  // The "Hong Kong date" links point at the data-timing table on the CBBC tab, which may be hidden.
+  window.addEventListener("hashchange", function () {
+    if (location.hash === "#cbbc-timing") {
+      activate("cbbc");
+      var t = document.getElementById("cbbc-timing");
+      if (t) t.scrollIntoView();
+    }
+  });
+
   /* ---------- shared freshness bar ---------- */
 
   // Hong Kong market holidays that fall on weekdays (YYYY-MM-DD): full-day closures only.
@@ -129,7 +138,8 @@
         var v = tile.querySelector("b"), l = tile.querySelector("span");
         if (!v || !l) return;
         var val = v.textContent.trim();
-        if (!val || val === "\u2014" || val === "n/a") { empty++; return; }
+        if (!val || val === "Loading\u2026" || val === "n/a") { empty++; return; }
+        if (val === "\u2014") return;
         filled++;
         parts.push(l.textContent.trim() + ": " + val);
       });
@@ -150,7 +160,7 @@
       clearInterval(poll);
       if (r.empty > 0) {
         document.querySelectorAll(".cbbc-tile b").forEach(function (b) {
-          if (b.textContent.trim() === "\u2014") b.textContent = "n/a";
+          if (b.textContent.trim() === "Loading\u2026") b.textContent = "n/a";
         });
         var err = document.getElementById("hkex-load-error");
         if (err) err.hidden = false;
