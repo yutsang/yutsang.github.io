@@ -28,7 +28,22 @@ sitemap: false
     <updated>{{ p.updated | default: p.date | date_to_xmlschema }}</updated>
     <summary type="text">{{ p.excerpt | strip_html | strip_newlines | replace: '**', '' | strip | xml_escape }}</summary>
     <content type="html" xml:base="{{ base }}">
-      {{- p.content | replace: 'src="/', 'src="__ROOT__/' | replace: 'href="/', 'href="__ROOT__/' | replace: '__ROOT__', site.url | replace: 'href="#', anchor | xml_escape -}}
+      {%- comment -%} Full text, minus the syntax-highlighting spans inside code blocks. {%- endcomment -%}
+      {%- assign segs = p.content | split: '</pre>' -%}
+      {%- capture plain -%}
+        {%- for seg in segs -%}
+          {%- if seg contains '<pre' -%}
+            {%- assign halves = seg | split: '<pre' -%}
+            {%- assign chunks = halves[1] | split: '<span class="' -%}
+            {{- halves[0] -}}<pre{{- chunks[0] -}}
+            {%- for c in chunks offset: 1 -%}
+              {%- assign t = c | split: '">' | shift -%}{{- t | join: '">' -}}
+            {%- endfor -%}</pre>
+          {%- else -%}{{- seg -}}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      <![CDATA[{{- plain | remove: '</span>' | replace: 'src="/', 'src="__ROOT__/' | replace: 'href="/', 'href="__ROOT__/' | replace: '__ROOT__', site.url | replace: 'href="#', anchor | replace: ']]>', ']]]]><![CDATA[>' -}}]]>
     </content>
   </entry>
 {%- endfor %}
