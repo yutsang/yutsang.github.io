@@ -2,9 +2,10 @@
 layout: insight
 title: "Understanding RAG: Retrieval-Augmented Generation"
 date: 2026-04-01
-updated: 2026-12-14
+updated: 2026-12-15
 tags: [Tutorial, AI]
 permalink: /insights/understanding-rag/
+hero_image: https://ytsang.com/images/og/understanding-rag.png
 excerpt: "How retrieval-augmented generation works, why it usually beats fine-tuning for questions about your own documents, and how to build and test a pipeline that holds up in real use."
 ---
 
@@ -32,7 +33,7 @@ Chunking is a common place for a RAG system to lose quality without anyone notic
 
 ### 2. Embedding and indexing
 
-An embedding model turns each chunk into a fixed-length list of numbers (a vector), usually between 384 and 3,072 of them. This is probably the most important choice in the pipeline, and most people make it by copying whatever their tutorial used. These were the main options when this post was first written, in April 2026. New models appear every few months, so treat the list as a starting point and check prices and the leaderboard before you choose.
+An embedding model turns each chunk into a fixed-length list of numbers (a vector), usually between 384 and 3,072 of them for the models in this section. The small open models sit at the low end and the largest hosted ones at the high end. The two 7-billion-parameter open models further down go higher, at 4,096 and 3,584. This is probably the most important choice in the pipeline, and most people make it by copying whatever their tutorial used. These were the main options when this post was first written, in April 2026. New models appear every few months, so treat the list as a starting point and check prices and the leaderboard before you choose.
 
 Hosted embedding APIs:
 
@@ -40,50 +41,50 @@ Hosted embedding APIs:
 <caption>Embedding models: dimensions, context length and price per million tokens, April 2026, not rechecked</caption>
 <thead><tr>
 <th scope="col">Model</th>
-<th scope="col">Dim</th>
-<th scope="col">Context (tokens)</th>
+<th scope="col">Dimensions</th>
+<th scope="col">Context length (tokens)</th>
 <th scope="col">Price per million tokens (April 2026, not rechecked)</th>
 <th scope="col">When to pick it</th>
 </tr></thead>
 <tbody>
 <tr>
 <th scope="row"><a href="https://platform.openai.com/docs/guides/embeddings">OpenAI <code>text-embedding-3-large</code></a></th>
-<td>3072 (Matryoshka)</td>
+<td>3,072 (Matryoshka)</td>
 <td>8,191</td>
 <td>$0.13</td>
 <td>Strong English all-rounder and a safe default</td>
 </tr>
 <tr>
 <th scope="row"><a href="https://platform.openai.com/docs/guides/embeddings">OpenAI <code>text-embedding-3-small</code></a></th>
-<td>1536 (Matryoshka)</td>
+<td>1,536 (Matryoshka)</td>
 <td>8,191</td>
 <td>$0.02</td>
 <td>Most of the quality at a fraction of the cost</td>
 </tr>
 <tr>
 <th scope="row"><a href="https://cohere.com/blog/introducing-embed-v3">Cohere <code>embed-multilingual-v3</code></a></th>
-<td>1024</td>
+<td>1,024</td>
 <td>512</td>
 <td>$0.10</td>
 <td>Corpora that aren't mostly English</td>
 </tr>
 <tr>
 <th scope="row"><a href="https://blog.voyageai.com/2025/01/07/voyage-3-large/">Voyage <code>voyage-3-large</code></a></th>
-<td>1024 (Matryoshka)</td>
+<td>1,024 (Matryoshka)</td>
 <td>32,000</td>
 <td>$0.18</td>
 <td>Retrieval quality matters more than cost; long chunks</td>
 </tr>
 <tr>
 <th scope="row"><a href="https://blog.voyageai.com/2024/12/04/voyage-code-3/">Voyage <code>voyage-code-3</code></a></th>
-<td>1024 (Matryoshka)</td>
+<td>1,024 (Matryoshka)</td>
 <td>32,000</td>
 <td>$0.18</td>
 <td>Source code and technical documentation</td>
 </tr>
 <tr>
 <th scope="row"><a href="https://jina.ai/news/jina-embeddings-v3-a-frontier-multilingual-embedding-model/">Jina <code>jina-embeddings-v3</code></a></th>
-<td>1024</td>
+<td>1,024</td>
 <td>8,192</td>
 <td>$0.05</td>
 <td>Multilingual at a good price, also available as open weights</td>
@@ -92,7 +93,7 @@ Hosted embedding APIs:
 
 "Matryoshka" means you can cut the vector down, say from 3,072 numbers to 512, and lose only a little quality, which helps when storage is tight.
 
-Open models you can host yourself all run with `pip install sentence-transformers`. [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) (1024 dimensions, 8,192-token context, 2.3 GB) is multilingual across 100+ languages and gives dense, sparse and multi-vector retrieval in one model, which makes it the usual open default. [`BAAI/bge-large-en-v1.5`](https://huggingface.co/BAAI/bge-large-en-v1.5) (1024, 512 tokens, 1.3 GB) is English only and well proven. [`nomic-embed-text-v2`](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) (768, 8,192, 1.3 GB) is a mixture-of-experts model with fully open training data under Apache 2.0. [`mixedbread-ai/mxbai-embed-large-v1`](https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1) (1024, 512, 1.3 GB) is strong on English and supports binary and int8 quantisation. [`jinaai/jina-embeddings-v3`](https://huggingface.co/jinaai/jina-embeddings-v3) (1024, 8,192, 2.2 GB) is the open-weights release of Jina's multilingual v3. [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (384, 256, 90 MB) is the classic fast baseline: it runs on a phone and is weak on hard queries. The two 7B models, [`intfloat/e5-mistral-7b-instruct`](https://huggingface.co/intfloat/e5-mistral-7b-instruct) (4096, 32k, 14 GB) and [`Alibaba-NLP/gte-Qwen2-7B-instruct`](https://huggingface.co/Alibaba-NLP/gte-Qwen2-7B-instruct) (3584, 32k, 14 GB), score highly on MTEB but need a GPU.
+Open models you can host yourself all run with `pip install sentence-transformers`. [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) (1,024 dimensions, 8,192-token context, 2.3 GB) is multilingual across 100+ languages and gives dense, sparse and multi-vector retrieval in one model, which makes it the usual open default. [`BAAI/bge-large-en-v1.5`](https://huggingface.co/BAAI/bge-large-en-v1.5) (1,024 dimensions, 512-token context, 1.3 GB) is English only and well proven. [`nomic-embed-text-v2`](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) (768 dimensions, 8,192-token context, 1.3 GB) is a mixture-of-experts model with fully open training data under Apache 2.0. [`mixedbread-ai/mxbai-embed-large-v1`](https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1) (1,024 dimensions, 512-token context, 1.3 GB) is strong on English and supports binary and int8 quantisation. [`jinaai/jina-embeddings-v3`](https://huggingface.co/jinaai/jina-embeddings-v3) (1,024 dimensions, 8,192-token context, 2.2 GB) is the open-weights release of Jina's multilingual v3. [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (384 dimensions, 256-token context, 90 MB) is the classic fast baseline: it runs on a phone and is weak on hard queries. The two 7B models, [`intfloat/e5-mistral-7b-instruct`](https://huggingface.co/intfloat/e5-mistral-7b-instruct) (4,096 dimensions, 32,000-token context, 14 GB) and [`Alibaba-NLP/gte-Qwen2-7B-instruct`](https://huggingface.co/Alibaba-NLP/gte-Qwen2-7B-instruct) (3,584 dimensions, 32,000-token context, 14 GB), score highly on MTEB but need a GPU.
 
 For most projects, `bge-m3` is the free model to start with. It handles many languages and long chunks, and one model gives you both dense and sparse retrieval. For English only, on the cheapest setup that still works, `bge-large-en-v1.5` holds up well.
 

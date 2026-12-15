@@ -2,9 +2,10 @@
 layout: insight
 title: "MarkItDown, MinerU, PaddleOCR, or Docling? Choosing a Document-Parsing Stack in 2026"
 date: 2026-07-06
-updated: 2026-12-14
+updated: 2026-12-15
 tags: [AI, Tutorial, Engineering]
 permalink: /insights/ocr-tools-comparison/
+hero_image: https://ytsang.com/images/og/ocr-tools-comparison.png
 thumbnail: database
 excerpt: "A comparison of MarkItDown, PaddleOCR, MinerU and Docling: what each one outputs, where it fails, and which workloads it suits."
 ---
@@ -96,7 +97,7 @@ result = converter.convert("annual_report.pdf")
 print(result.document.export_to_markdown())
 ```
 
-Its licence is plain MIT. It accepts the widest range of inputs of the four: PDF, DOCX, PPTX, XLSX, HTML, EPUB, email, audio (through speech recognition) and even XBRL financial reports. It runs on CPU by default, with an optional VLM pipeline that uses IBM's compact [Granite-Docling-258M](https://huggingface.co/ibm-granite/granite-docling-258M) model for harder pages. Underneath it does real document understanding: layout, reading order, table structure, formulas, code blocks, and turning charts into tables. It also comes the most ready for agents, with integrations for LangChain, LlamaIndex, Haystack and CrewAI, an MCP server and an API server (`docling-serve`).
+Its licence is plain MIT. It accepts the widest range of inputs of the four: PDF, DOCX, PPTX, XLSX, HTML, EPUB, email, audio (through speech recognition) and even XBRL financial reports. It runs on CPU by default. On scanned pages its standard pipeline calls a separate OCR engine (EasyOCR unless you choose another), and there is an optional second pipeline, built on a vision-language model (VLM), that uses IBM's compact [Granite-Docling-258M](https://huggingface.co/ibm-granite/granite-docling-258M) to read whole pages instead. Underneath it does real document understanding: layout, reading order, table structure, formulas, code blocks, and turning charts into tables. It also comes the most ready for agents, with integrations for LangChain, LlamaIndex, Haystack and CrewAI, an MCP server and an API server (`docling-serve`).
 
 Where it may give ground is the hardest documents. On dense multi-column scans and complex nested tables, the claims this post relies on put MinerU ahead on table and formula accuracy, though that was not tested here. Docling reliably detects that a table is there, but the rows and cells come out intact less consistently than with MinerU's dedicated table model. It also has fewer published benchmark results: MinerU reports its scores on OmniDocBench, and Docling is not in the headline rankings there, so you will need to test it on your own documents.
 
@@ -135,7 +136,7 @@ Versions, licences and features are as of July 2026, when this post was written,
 <td>No (needs Azure DI or an LLM plug-in)</td>
 <td>Yes, core competency</td>
 <td>Yes (via PaddleOCR / VLM)</td>
-<td>Yes (own VLM: Granite-Docling-258M)</td>
+<td>Yes. The standard pipeline runs a separate OCR engine (EasyOCR by default); the optional VLM pipeline uses Granite-Docling-258M instead</td>
 </tr>
 <tr>
 <th scope="row">Input formats</th>
@@ -187,11 +188,18 @@ Versions, licences and features are as of July 2026, when this post was written,
 <td>MIT</td>
 </tr>
 <tr>
-<th scope="row">RAG framework integrations</th>
-<td>No</td>
-<td>No</td>
+<th scope="row">RAG framework integrations (LangChain, LlamaIndex and similar)</th>
+<td>None found</td>
+<td>None found</td>
 <td>Partial (JSON output)</td>
-<td>Yes, LangChain, LlamaIndex, Haystack, CrewAI, MCP</td>
+<td>Yes: LangChain, LlamaIndex, Haystack, CrewAI</td>
+</tr>
+<tr>
+<th scope="row">MCP server (lets an agent call the tool directly)</th>
+<td>Yes, the official <code>markitdown-mcp</code> package</td>
+<td>Not checked</td>
+<td>Not checked</td>
+<td>Yes</td>
 </tr>
 </tbody></table>
 
@@ -222,4 +230,5 @@ Project pages, repositories and licences cited above. None of them is an indepen
 - [MinerU repository on GitHub](https://github.com/opendatalab/MinerU)
 - [MinerU Open Source License (LICENSE.md in the repository)](https://github.com/opendatalab/MinerU/blob/master/LICENSE.md)
 - [Docling repository on GitHub](https://github.com/docling-project/docling)
+- [Docling pipelines reference](https://docling-project.github.io/docling/examples/agent_skill/docling-document-intelligence/pipelines/), for the default OCR engine and the VLM pipeline
 - [Granite-Docling-258M model page on Hugging Face](https://huggingface.co/ibm-granite/granite-docling-258M)
