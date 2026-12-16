@@ -30,6 +30,23 @@ description: "A note on modelling delivery delay as a ratio of actual to planned
         .proj-cta {
             display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;
         }
+        .demo { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); padding: 18px 20px; margin: 6px 0 18px; }
+        .demo-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 520px; }
+        .demo label { display: block; font-weight: 600; font-size: 14px; }
+        .demo input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 0 12px; font: inherit; color: var(--color-text); background: #fff; border: 1px solid var(--color-text); border-radius: var(--radius); }
+        .demo input:focus-visible { outline: 3px solid var(--color-achievement); outline-offset: 1px; }
+        .demo-note { font-size: 13px; color: var(--color-text-muted); margin: 10px 0 0; }
+        .demo-error { margin: 12px 0 0; font-weight: 600; }
+        .demo-out { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
+        .demo-out div { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 10px 12px; }
+        .demo-out dt { font-size: 12px; font-weight: 600; color: var(--color-text-muted); }
+        .demo-out dd { margin: 4px 0 0; font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .demo-scroll { overflow-x: auto; margin-top: 14px; }
+        .demo-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .demo-table caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+        .demo-table th, .demo-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+        .demo-table thead th { border-bottom: 2px solid var(--color-text); }
+        @media (max-width: 640px) { .demo-out { grid-template-columns: repeat(2, minmax(0, 1fr)); } .demo { padding: 14px; } .demo-table { font-size: 13px; } .demo-table th, .demo-table td { padding: 7px 6px; } }
         @media (max-width: 640px) { .proj-stats { grid-template-columns: repeat(2, 1fr); } }
     </style>
 </head>
@@ -98,7 +115,51 @@ description: "A note on modelling delivery delay as a ratio of actual to planned
 
             <header class="section-head" style="margin-top:2rem">
                 <div class="section-head__lead">
-                    <div class="section-kicker">§ 04 / <span data-lang="en">Stack &amp; status</span></div>
+                    <div class="section-kicker">§ 04 / A small demo</div>
+                    <h2 class="section-title">Delay as a ratio or as minutes</h2>
+                </div>
+            </header>
+            <div class="about-prose">
+                <p>Enter a planned and an actual duration. The demo only does arithmetic on the two numbers you type. It is not the model, it uses no project data and it makes no prediction of its own.</p>
+            </div>
+            <div class="demo" id="eta-demo">
+                <div class="demo-fields">
+                    <div>
+                        <label for="eta-planned">Planned duration (minutes)</label>
+                        <input id="eta-planned" type="number" inputmode="decimal" min="0" step="any" value="30" aria-describedby="eta-error">
+                    </div>
+                    <div>
+                        <label for="eta-actual">Actual duration (minutes)</label>
+                        <input id="eta-actual" type="number" inputmode="decimal" min="0" step="any" value="45" aria-describedby="eta-error">
+                    </div>
+                </div>
+                <p class="demo-note">The starting values, 30 and 45 minutes, are examples. Change both.</p>
+                <p class="demo-error" id="eta-error" role="alert" hidden></p>
+                <dl class="demo-out" id="eta-out" aria-live="polite">
+                    <div><dt>Delay in minutes</dt><dd id="eta-minutes">-</dd></div>
+                    <div><dt>Delay ratio (actual ÷ planned)</dt><dd id="eta-ratio">-</dd></div>
+                    <div><dt>Against plan</dt><dd id="eta-pct">-</dd></div>
+                    <div><dt>Log of the ratio</dt><dd id="eta-log">-</dd></div>
+                </dl>
+                <div class="demo-scroll">
+                    <table class="demo-table">
+                        <caption id="eta-caption">The same delay, read as a ratio and as minutes, on other planned durations</caption>
+                        <thead>
+                            <tr><th scope="col">Planned duration</th><th scope="col" id="eta-col-ratio">If the delay is a ratio</th><th scope="col" id="eta-col-min">If the delay is minutes</th></tr>
+                        </thead>
+                        <tbody id="eta-rows"></tbody>
+                    </table>
+                </div>
+                <p class="demo-note">Arithmetic on your two numbers, not model output. The planned durations in the table are examples chosen to show the contrast.</p>
+            </div>
+            <div class="about-prose">
+                <p>A ratio says a delivery took 1.5 times as long as planned, so the same ratio means more minutes late on a longer plan. A minutes figure says it ran 15 minutes late whatever the plan. The table shows how far apart the two readings get.</p>
+                <p>The model is trained on the log of the ratio. That makes a delivery that took twice as long (+0.69) and one that took half as long (-0.69) mirror images, which the raw ratios, 2.0 and 0.5, are not. Whether a ratio is in fact easier to predict than minutes is the question the project asks. This demo does not answer it.</p>
+            </div>
+
+            <header class="section-head" style="margin-top:2rem">
+                <div class="section-head__lead">
+                    <div class="section-kicker">§ 05 / <span data-lang="en">Stack &amp; status</span></div>
                     <h2 class="section-title"><span data-lang="en">Try it yourself</span></h2>
                 </div>
             </header>
@@ -123,6 +184,7 @@ description: "A note on modelling delivery delay as a ratio of actual to planned
 </div></div>
 </main>
 {% include v2-foot.html %}
+<script src="/js/eta-delay-demo.js?v=1" defer></script>
 
 </body>
 </html>
