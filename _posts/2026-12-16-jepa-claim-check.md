@@ -1,6 +1,7 @@
 ---
 layout: insight
 title: "Someone says they solved JEPA. Here's how you'd check."
+date: 2026-12-16
 tags: [AI, Research]
 permalink: /insights/jepa-claim-check/
 hero_image: https://ytsang.com/images/og/jepa-claim-check.png
@@ -34,7 +35,7 @@ Pixel or token prediction cannot cheat this way, because the target is the real 
 | Paper for the claim | None found. His latest JEPA preprint is SADL, submitted on 16 November, before the claim. | [arXiv author search](https://arxiv.org/search/?query=%22Junhan+Sun%22&searchtype=author&order=-announced_date_first) for the name. It is a common name, so I looked only at JEPA-related results. |
 | Code | None found for the claim. Code for the earlier work is public: [the SADL repository](https://github.com/zju3dv/SADL) shows a push on 15 December, and I did not read its contents. | GitHub search of the zju3dv organisation for repositories created since 12 December, and a keyword search for new JEPA repositories. |
 | Weights | No weights found in web and GitHub search on the checked date. Hugging Face could not be checked directly. | Web search and GitHub search. |
-| Independent reproduction | None found, for the claim or for SADL. Repositories with "solved JEPA" in the name exist, for example [a tracker of the claim](https://github.com/hhxpoint/solved-jepa). They are not the author's release. | GitHub search by keyword, and each repository's own description. |
+| Independent reproduction | None found, for the claim or for SADL. Repositories by other people with "solved JEPA" in the name or description exist, for example [a tracker of the claim](https://github.com/hhxpoint/solved-jepa), and two created since 14 December describe themselves as [a reproduction report](https://github.com/chenlongsong0725/open-solved-jepa-repro) and [an independent verification](https://github.com/sudomarcma/jepa-flow-robotwin). Nothing has been released to reproduce, so I do not count them, and I read only their descriptions. | GitHub search by keyword, and each repository's own description. |
 
 A missing row on 16 December is not evidence either way. It only says there is nothing yet to check.
 
@@ -60,7 +61,7 @@ A comparison with LeJEPA and V-JEPA 2 on the same protocol. Same data, same comp
 
 A reproduction by someone else. Authors' numbers are the best case. A third party who gets the same result from the released code, ideally with their own seeds, is what turns a report into a finding.
 
-One practical warning: repositories named after the claim already exist, so check who owns a repository before treating it as the release.
+One practical warning: repositories named after the claim already exist, some calling themselves reproductions, so check who owns a repository before treating it as the release.
 
 ## Where this leaves the claim
 
