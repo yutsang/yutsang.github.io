@@ -7,7 +7,7 @@ hero_image: https://ytsang.com/images/og/small-language-model-engineering-choice
 excerpt: "A small model is not a selling point, it is an engineering choice. When the pressures that justify one are present, when a large model is enough, and why the escalation rule in a cascade is the part to design."
 ---
 
-This is a concept and trade-off piece. I have not run the comparison it describes, so it contains no measurements and no case study.
+This is mostly a concept and trade-off piece. I have not run the comparison it describes. The only measurements in it are one set of results from a friend's tests, set out in their own section, and there is no case study.
 
 A small language model is not a selling point. It is an engineering choice, and like most engineering choices it is worth making only when something pushes you towards it. Most organisations can deploy a large model, either through a hosted API or on their own hardware, so "a large model will not run on our device" is usually not the real reason. The better question is why you would pick the small one when the large one is available.
 
@@ -38,6 +38,14 @@ The usual way to get the saving without taking all the risk is a cascade. The sm
 The part to design carefully is the rule that decides what goes up. Several signals are available, and none is enough alone. The model's own confidence is cheap to read but can be poorly calibrated, so a wrong answer may arrive sounding sure. Checks on the output catch a different kind of error: whether it matches the expected format, whether the figures add up, whether a second pass gives the same answer. Features of the input, such as an unusual document type, a language the small model handles badly or an unusually long text, can send a case up before the model tries it. And the consequence of a mistake matters as much as the difficulty. A case that is easy but costly to get wrong may belong with the large model or a person anyway.
 
 The rule has a cost at both ends. If it sends too much up, the saving disappears and you have built a more complicated way to run the large model. If it sends too little, wrong answers pass through unchecked, and they are the hardest errors to see because nobody looked.
+
+## One friend's measurements
+
+I did not run these numbers. A friend tested local models on a workstation with a modified RTX 4090 with 48GB of memory and 64GB of RAM, using 560 coding questions that are graded automatically. The weights were community releases and the inference engine was one the friend built. Each configuration was run once with a single seed, so the figures describe that machine and nothing else. They do not describe the official releases or other hardware.
+
+The highest score came from a 30B dense model, at 521 of 560 (93.0%). The next best settings tied at 517, so the lead is four questions, which I would not call a clear difference in quality. It generated at a median of 184 tokens per second but wrote about 1,800 tokens per answer, and the full run took 101 minutes. That was the slowest of the models at their default or baseline settings, although two higher effort settings of other models took longer. The fastest setting on the same 560 questions was a mixture-of-experts model, which activates only a fraction of its parameters for each token. Its median was 407 tokens per second and it finished in 23.5 minutes, but it scored 485 of 560 (86.6%).
+
+Quality, speed and output length trade against each other, and a dense model and a mixture-of-experts model have different shapes. A model like the first one suits unhurried review work, such as checking another model's output. It is a poor fit as the main workhorse. Either way, this is one machine's results and not a rule.
 
 ## What I cannot tell you
 
