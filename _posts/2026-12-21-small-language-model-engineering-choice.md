@@ -1,6 +1,7 @@
 ---
 layout: insight
 title: "When a small language model earns its place"
+date: 2026-12-21
 tags: [AI, Engineering]
 permalink: /insights/small-language-model-engineering-choice/
 hero_image: https://ytsang.com/images/og/small-language-model-engineering-choice.png
