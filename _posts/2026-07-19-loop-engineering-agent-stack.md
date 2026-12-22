@@ -2,7 +2,7 @@
 layout: insight
 title: "Loop Engineering: The Stack Above Prompting"
 date: 2026-07-19
-updated: 2026-12-14
+updated: 2026-12-22
 tags: [AI, Agents, Engineering]
 permalink: /insights/loop-engineering-agent-stack/
 hero_image: https://ytsang.com/images/og/loop-engineering-agent-stack.png
@@ -31,7 +31,7 @@ Goals have to be checkable. "Make the tests pass" is a loop. "Make the code bett
 
 Common advice in agent writing, which this post has not traced to one source, is to start with ReAct (reason, then act), the best-documented loop shape and the base most frameworks build on. Tree search, debate and multi-agent voting are worth their complexity only once ReAct has clearly hit a wall on your task. Anthropic's guide ties every loop type to a stop condition and says model and effort choices are among the biggest levers on what a loop costs. That makes a missing stop condition, a vague goal, a session that runs too long without a reset and unchecked cost sensible first suspects when a loop misbehaves. It is a design suggestion, not a measured ranking of why loops fail.
 
-One finding goes against the instinct to write more documentation. An [ETH Zurich study](https://arxiv.org/abs/2602.11988) found that `AGENTS.md`-style context files generally did not raise coding agents' success rates and pushed inference cost up by more than 20%, and LLM-generated ones slightly lowered success. Separately, systems that build and prune their own context as they go, such as [ACE](https://arxiv.org/abs/2510.04618), reported double-digit gains on agent benchmarks. The two studies use different setups, so the numbers do not compare directly, but both suggest that auto-generated repo overviews and boilerplate style guides mostly add noise. Context has to keep earning its place, and context written once and left alone goes stale.
+One finding goes against the instinct to write more documentation. An [ETH Zurich study](https://arxiv.org/abs/2602.11988) found that `AGENTS.md`-style context files generally did not raise coding agents' success rates and pushed inference cost up by more than 20%. The authors also found that repository overviews did not help, while the files were useful for spelling out non-standard coding practices. Separately, systems that build and prune their own context as they go, such as [ACE](https://arxiv.org/abs/2510.04618), reported double-digit gains on agent benchmarks. The two studies use different setups, so the numbers do not compare directly. Context has to keep earning its place, and context written once and left alone goes stale.
 
 ## Why the loop should outlast the model
 
