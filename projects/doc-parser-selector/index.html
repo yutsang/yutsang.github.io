@@ -42,6 +42,12 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
 
         .selector-note { font-family: var(--font-sans); font-size: 0.82rem; color: var(--color-text-muted); margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
         .selector-note a { color: var(--color-accent); }
+
+        .skills { list-style: none; padding: 0; margin: 1.25rem 0 0; border-top: 1px solid var(--color-border); }
+        .skills li { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); }
+        .skill-name { flex: 0 0 13.5rem; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700; color: var(--color-text); }
+        .skill-name a { color: inherit; }
+        .skill-desc { flex: 1 1 16rem; font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.55; color: var(--color-text-muted); }
     </style>
 </head>
 <body class="pp">
@@ -103,6 +109,19 @@ description: "Score MarkItDown, PaddleOCR, MinerU and Docling against your docum
             <p class="selector-note">
                 <span data-lang="en">The scores and reasons come from the closing section of <a href="/insights/ocr-tools-comparison/">my comparison of MarkItDown, MinerU, PaddleOCR and Docling</a>, turned into something you can click through. The weights are rough, so test the top pick on a sample of your own documents before committing to it.</span>
             </p>
+
+            <div class="selector-step" id="skills-section" style="margin-top:2.25rem">
+                <div class="section-kicker">§ 05 / Skills</div>
+                <h2 class="section-title" style="text-align:left; margin-bottom:0;">Skills I use</h2>
+                <ul class="skills" aria-label="Skills I use">
+                    <li><span class="skill-name"><a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener noreferrer">pstack</a></span><span class="skill-desc">Engineering skills for planning, implementation, debugging, review and verification.</span></li>
+                    <li><span class="skill-name"><a href="https://github.com/mattpocock/skills" rel="noopener noreferrer">Matt Pocock’s skills</a></span><span class="skill-desc">Small engineering skills such as grill-me and code-review, to use before writing code.</span></li>
+                    <li><span class="skill-name"><a href="https://github.com/EveryInc/hands-on-deck" rel="noopener noreferrer">hands-on-deck</a></span><span class="skill-desc">Structured PowerPoint editing: inspect, patch, diff and render checks, without breaking the template.</span></li>
+                    <li><span class="skill-name"><a href="https://github.com/cathrynlavery/diagram-design" rel="noopener noreferrer">Diagram Design</a></span><span class="skill-desc">54 diagram types, produced as HTML and SVG.</span></li>
+                    <li><span class="skill-name"><a href="https://github.com/pbakaus/impeccable" rel="noopener noreferrer">Impeccable</a></span><span class="skill-desc">UI design critique, audit and polish, run as a review loop.</span></li>
+                    <li><span class="skill-name"><a href="https://github.com/GoogleChrome/modern-web-guidance" rel="noopener noreferrer">Modern Web Guidance</a></span><span class="skill-desc">Guidance on browser APIs, accessibility and performance.</span></li>
+                </ul>
+            </div>
         </div>
     </div>
 </div></div>
