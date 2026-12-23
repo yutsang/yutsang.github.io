@@ -2,7 +2,7 @@
 layout: insight
 title: "Common AI Agent Patterns"
 date: 2026-04-08
-updated: 2026-12-14
+updated: 2026-12-23
 tags: [AI, Agents, Tutorial]
 permalink: /insights/ai-agents-overview/
 hero_image: https://ytsang.com/images/og/ai-agents-overview.png
@@ -25,6 +25,8 @@ Anthropic's essay [Building effective agents](https://www.anthropic.com/research
 ## Patterns that hold up
 
 These are the patterns from Anthropic's post.
+
+<figure class="post-figure" style="max-width:460px"><img decoding="async" width="460" height="590" src="/images/posts/agent-patterns.svg" alt="Six small diagrams. Augmented LLM: one model with a few tools in a loop. Prompt chaining: three calls in a fixed sequence. Routing: a router sends the task to one of three handlers, an LLM, an ML model or a database lookup. Parallelisation: one task goes to three runs whose results are combined by a vote. Orchestrator and workers: a planner hands pieces to three workers. Evaluator and optimiser: a writer sends a draft to a critic, who sends back a critique, and the writer revises." loading="lazy"><figcaption>The patterns from Anthropic's post, as described below. The post sets out orchestrator and workers and evaluator and optimiser under separate headings, so there are six panels. Prompt chaining, routing and parallelisation are workflows, not agents.</figcaption></figure>
 
 ### The augmented LLM
 

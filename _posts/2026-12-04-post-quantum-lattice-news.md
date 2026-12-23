@@ -2,7 +2,7 @@
 layout: insight
 title: "Four AI-Found Lattice Papers and What They Mean for Encryption"
 date: 2026-12-04
-updated: 2026-12-14
+updated: 2026-12-23
 tags: [AI, Security]
 permalink: /insights/post-quantum-lattice-news/
 thumbnail: https://ytsang.com/images/insights/pq-news/thumb.png
@@ -36,6 +36,8 @@ Anthropic posted four papers on GitHub, together with a formal proof in Lean 4 t
 The main paper describes a quantum algorithm for certain lattice problems. Its authors call it galactic: it works on paper, but the computation it needs is far too large to use. Anthropic says the results have no practical consequence for security systems today, and that it found no faster classical (non-quantum) attacks. The other three papers connect different lattice problems to one another.
 
 The standards use a version called structured lattices, which gives smaller keys and faster operations. A heavier version, unstructured lattices, also exists. The review group introduced below reads the other three papers as strengthening the theory behind the unstructured kind. Anthropic itself says the results lower its long-term confidence in the structured kind.
+
+<figure class="post-figure" style="max-width:480px"><img decoding="async" width="480" height="462" src="/images/posts/pq-mapping.svg" alt="A map in three boxes. RSA and elliptic curves, used online today, could be opened by a large enough quantum computer, which does not exist yet. NIST standards from August 2024 replace them with ML-KEM and ML-DSA, built on structured lattices and already deployed. Cloudflare said 73 percent of human traffic to its network was protected with post-quantum encryption as of 1 December 2026. Separately, the 30 November 2026 papers describe a galactic quantum algorithm for certain lattice problems. It works on paper but is far too large to use, needing billions of logical qubits where today there are thousands of physical qubits. Anthropic says it has no practical consequence for security systems today." loading="lazy"><figcaption>A map, not a chart. The 73% figure and the qubit counts are Cloudflare's statements, and the line about no practical consequence is Anthropic's own.</figcaption></figure>
 
 ## What independent experts said
 

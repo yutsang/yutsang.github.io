@@ -2,7 +2,7 @@
 layout: insight
 title: "Fail-Closed Equity Research: Teaching Claude Code Not to Do the Maths"
 date: 2026-08-26
-updated: 2026-12-14
+updated: 2026-12-23
 tags: [AI, Agents, Engineering]
 permalink: /insights/fail-closed-equity-research/
 hero_image: https://ytsang.com/images/og/fail-closed-equity-research.png
@@ -54,6 +54,8 @@ events.py      replay named catalysts through the valuation model
 validation.py  fail-closed gates on the normalized data
 report.py      assemble a Markdown report from computed numbers + narrative
 ```
+
+<figure class="post-figure" style="max-width:480px"><img decoding="async" width="480" height="520" src="/images/posts/failclosed-architecture.svg" alt="Architecture in order from top to bottom. A language model works upstream, researching the filings and picking a reasonable WACC. Then five Python modules run in one direction: sources.py, model.py with events.py, validation.py with fail-closed gates, and report.py. A language model works downstream, turning the computed numbers into prose. Any warning makes the run review_required." loading="lazy"><figcaption>Module order as listed in this post. The model does nothing between the research and the prose, the report tables come from results.json, and the report prints every warning.</figcaption></figure>
 
 Every financial figure enters through `sources.py` carrying a source ID, a
 retrieval timestamp, and a document status: `preliminary`,

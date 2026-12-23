@@ -2,7 +2,7 @@
 layout: insight
 title: "When to Use Playwright for Web Data"
 date: 2026-04-10
-updated: 2026-12-14
+updated: 2026-12-23
 tags: [Tutorial, Engineering]
 permalink: /insights/playwright-scraping/
 hero_image: https://ytsang.com/images/og/playwright-scraping.png
@@ -37,6 +37,8 @@ Work through these in order. The order decides whether you need a browser at all
 3. If the data only appears after JavaScript runs, or the API calls are hard to reproduce on their own, use Playwright. Start with `playwright codegen` and tidy up what it records. Prefer reading the page's network responses over parsing the HTML.
 4. Check how the site treats automation before investing much time. A two-minute run with default Playwright tells you whether it blocks you straight away. If it does, that is usually the point to look for another source, an official API or a data licence, rather than an evasion project.
 5. If the goal is getting page content into an LLM rather than extracting exact fields, skip raw Playwright and use Crawl4AI or Firecrawl (below). Raw Playwright is for the cases that need fine control.
+
+<figure class="post-figure" style="max-width:480px"><img decoding="async" width="480" height="556" src="/images/posts/playwright-flow.svg" alt="Decision flowchart. Inspect the site first. If the data already arrives as JSON, request that endpoint directly. If the page is static HTML, use requests and BeautifulSoup. If the data only appears after JavaScript runs, use Playwright. If the site blocks default Playwright straight away, look for another source, such as an official API or a data licence, not an evasion project. A side question: if you want page content for an LLM rather than exact fields, skip raw Playwright and use Crawl4AI or Firecrawl." loading="lazy"><figcaption>The same steps as the list above. The order decides whether you need a browser at all.</figcaption></figure>
 
 Whatever the tool, three habits make scrapers last. Cache the raw HTML to disk before parsing, so a change to the parser never means hitting the site again; that saves your time and their bandwidth. Write the parser as a pure function, `parse_listing(html) -> Listing`, and test it against the cached pages, so a parser change can be checked without touching the site. And monitor in production with alerts for zero results, a parse error rate above 1%, or a drop in the average number of fields per record, because sites get redesigned and a scraper without alerts quietly starts returning empty records.
 

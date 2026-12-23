@@ -2,7 +2,7 @@
 layout: insight
 title: "Loop Engineering: The Stack Above Prompting"
 date: 2026-07-19
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [AI, Agents, Engineering]
 permalink: /insights/loop-engineering-agent-stack/
 hero_image: https://ytsang.com/images/og/loop-engineering-agent-stack.png
@@ -14,6 +14,8 @@ excerpt: "In June 2026 the vocabulary for building AI agents moved from context 
 Every few months the AI engineering community renames the hard part of building agents. First it was prompt engineering. Then, as agents started calling tools and carrying state across turns, context engineering took over: managing everything the model sees, not only what you type. In June 2026 it moved again. Peter Steinberger put it as "You shouldn't be prompting coding agents anymore. You should be designing loops that prompt your agents", and Addy Osmani wrote it up as [loop engineering](https://addyosmani.com/blog/loop-engineering/), describing it as sitting one floor above the harness.
 
 None of the old terms became wrong. A useful way to lay it out is four layers, each wrapping the one before. Prompt engineering is the words you send. Context engineering is everything the model sees in a turn, including the system prompt, tool definitions, retrieved data and message history. Harness engineering is the environment the agent runs in: which tools exist, what permissions they carry and what is sandboxed. Loop engineering is the repeating cycle that drives the agent toward a goal across many turns, restarts and context resets.
+
+<figure class="post-figure" style="max-width:480px"><img decoding="async" width="480" height="330" src="/images/posts/loop-layers.svg" alt="Four nested boxes. Prompt, the words you send, sits inside Context, everything the model sees in a turn. Context sits inside Harness, the environment the agent runs in. Harness sits inside Loop, the repeating cycle that drives the agent toward a goal across many turns, restarts and context resets." loading="lazy"><figcaption>Each layer wraps the one before it, and none of the older terms became wrong.</figcaption></figure>
 
 By the end of June 2026 Anthropic had published its own guide, [Getting started with loops](https://claude.com/blog/getting-started-with-loops), which defines loops as agents repeating cycles of work until a stop condition is met.
 

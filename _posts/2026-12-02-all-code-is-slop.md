@@ -2,7 +2,7 @@
 layout: insight
 title: "How Lauren Tan Works with Coding Agents"
 date: 2026-12-02
-updated: 2026-12-14
+updated: 2026-12-23
 tags: [AI, Agents, Engineering]
 permalink: /insights/all-code-is-slop/
 hero_image: https://ytsang.com/images/og/all-code-is-slop.png
@@ -27,6 +27,8 @@ The rule in the talk is to turn each correction into a deterministic check, or i
 On the team, `useEffect` is banned in product code and allowed only inside some APIs of Dune, their Electron framework. Main-process and renderer code sit in separate top-level directories, and a dependency analyser with lint rules rejects imports between them. About 99% of comments are banned, after agents in Cursor justified timer-based quick fixes in comments and the timers spread. Lint errors now tell the agent to fix the root cause.
 
 pstack turns the habit into a skill called `/correct`. It reads commits, reverts, review comments and agent instruction files, groups the mistakes into classes, and counts a class once it has happened twice. Each class is fixed at the highest level that works. The order, from best to last resort, is architecture (so the wrong way cannot be written), then types or a lint or CI check whose error names what to use instead, then a test of behaviour, and only then documentation or agent rules, which are kept for judgement calls.
+
+<figure class="post-figure" style="max-width:480px"><img decoding="async" width="480" height="372" src="/images/posts/code-enforcement-ladder.svg" alt="A ladder of four levels, strongest first. 1 Architecture, so the wrong way cannot be written. 2 Types, a lint rule or a CI check whose error names what to use instead. 3 A test of behaviour. 4 Documentation or agent rules, kept for judgement calls." loading="lazy"><figcaption>The order pstack's /correct skill uses, from best to last resort, as described above. It is Tan's own account and has not been tested independently.</figcaption></figure>
 
 A new check has to fail on a real past mistake. A table in the instruction file records what enforces each rule, and any exception needs a reason, an expiry date and a human's approval. The skill assumes an agent sees only the files it opened, copies the nearest example and takes the shortest path that compiles.
 

@@ -2,7 +2,7 @@
 layout: insight
 title: "Prompt Structure and Task Design"
 date: 2026-04-05
-updated: 2026-12-14
+updated: 2026-12-23
 tags: [Tutorial, AI]
 permalink: /insights/prompt-engineering-guide/
 hero_image: https://ytsang.com/images/og/prompt-engineering-guide.png
@@ -131,6 +131,8 @@ Older Claude models let you write the first part of the reply yourself: start th
 ## Putting it together
 
 A typical set-up for anything that isn't trivial has four parts: a system prompt with the role and the rules that never change; a user prompt split into XML tags such as `<context>`, `<examples>` and `<task>`; a step where the model writes its reasoning before answering (unless it is a reasoning model that does this anyway); and a fixed place for the answer, either an `<answer>` tag or a JSON schema. Setting that up takes a few minutes and saves a lot of tinkering with phrasing later.
+
+<figure class="post-figure" style="max-width:460px"><img decoding="async" width="460" height="424" src="/images/posts/prompt-anatomy.svg" alt="Four stacked boxes with arrows between them. System prompt: the role and the rules that never change. User prompt, split into three tags: context, examples and task. Reasoning: the model writes its reasoning before answering, unless a reasoning model does this on its own. Answer: a fixed place for it, either an answer tag or a JSON schema." loading="lazy"><figcaption>One typical arrangement, as described in the text. The tag names are examples.</figcaption></figure>
 
 ## Before you ship a prompt
 

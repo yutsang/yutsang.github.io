@@ -2,7 +2,7 @@
 layout: insight
 title: "The Agent Can't Grade Its Own Work"
 date: 2026-09-10
-updated: 2026-12-14
+updated: 2026-12-23
 tags: [AI, Agents, Engineering]
 permalink: /insights/agent-cant-grade-itself/
 hero_image: https://ytsang.com/images/og/agent-cant-grade-itself.png
@@ -24,6 +24,8 @@ The instinctive answer to "how do we know the agent's output is right" is to hav
 A [2026 paper](https://arxiv.org/abs/2606.09863), accepted to the FAGEN workshop at ICML 2026, tested that instinct at scale. It ran 9,876 tau2-bench trajectories and 1,879 AppWorld trajectories through five LLM judges, each with five prompting strategies. The judges had to spot false success, where the agent says it finished and the environment shows it didn't. No combination beat an AUROC of 0.65 on tau2-bench, and on AppWorld the best was 0.54, barely better than a coin flip.
 
 The same paper also built lightweight detectors from TF-IDF word features and an ordinary classifier, with no LLM involved. They scored 0.83 AUROC on tau2-bench and 0.95 on AppWorld, at about 1/3,300 the latency of the judges. They have to be trained for each domain, so they aren't free. Still, a word-weighting scheme from the 1970s beat every judge built on a frontier model.
+
+<figure class="post-figure" style="max-width:440px"><img decoding="async" width="440" height="316" src="/images/posts/agent-auroc.svg" alt="Grouped bar chart of AUROC. On tau2-bench the best LLM judge scores 0.65 and the TF-IDF classifier 0.83. On AppWorld the best LLM judge scores 0.54 and the TF-IDF classifier 0.95. A dashed line at 0.50 marks coin-flip level." loading="lazy"><figcaption>AUROC, higher is better. The figures are the ones quoted in the text above, as reported in the paper. The judge bars show the best result across five judges and five prompting strategies.</figcaption></figure>
 
 ## A number worth being suspicious of
 
