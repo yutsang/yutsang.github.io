@@ -2,7 +2,7 @@
 layout: insight
 title: "Antigravity, Claude Code and Codex: Three AIs That Write Programs for You"
 date: 2026-12-03
-updated: 2026-12-15
+updated: 2026-12-25
 tags: [AI, Agents, Engineering]
 permalink: /insights/antigravity-claude-code-codex/
 thumbnail: https://ytsang.com/images/insights/coding-agents/thumb.png
@@ -123,6 +123,30 @@ Prices and plan details in this section are as they stood on 3 December 2026, an
 
 All three cap how much you can use. When the allowance runs out you wait for it to reset or pay more. None of them promises a number of jobs per month, because what a job consumes depends on how long it runs and how much it reads.
 
+## Running several agents at once
+
+Everything above is about one agent doing one job. Another way of working is to start several at once, each on its own task, and review what comes back. Orca and cmux are two open-source apps for that. Other projects share both names, so the links in Sources point to the exact repositories. This comparison comes from their READMEs, read on 25 December 2026, not from a hands-on test.
+
+Orca is a desktop app built around a worktree for each task. A worktree is a second checkout of the same project, so several agents can edit side by side without touching each other's files. Its README also describes one agent that splits a large task and starts workers in their own workspaces, and a mobile app for replying when an agent needs you. cmux is a macOS terminal. Its README describes tabs that show each session's git branch, folder and latest output, and a coloured ring around a pane when an agent needs attention. It does not mention worktrees, so keeping agents out of each other's files is a separate step.
+
+Neither supplies a model. Both run agents you have already installed, so every parallel agent still draws on the allowance of the subscription behind it. That is where parallel work gets stuck.
+
+### Three ways to get more room
+
+I have two US$100 subscriptions, so two separate allowances, and with several agents running they are the limit. I have not decided what to do about it.
+
+Upgrading to a plan of about US$200 deepens one pool. It helps when a single heavy session keeps hitting that ceiling, but it is still one allowance with one reset time. A third subscription adds a pool. When one runs out the others carry on, and it can be a different tool. It costs a full extra monthly fee and leaves each pool's ceiling where it was. If it would be a second account with a vendor I already use, I would read that vendor's terms first. Doing neither is free. Agents wait for the reset, and the price is time.
+
+There is no figure here for how a subscription compares with paying per use through the API. Any such comparison only holds if you use up the whole allowance.
+
+### A fourth pool I already own
+
+A local model is a fourth pool of a different kind, with no monthly fee. A small PC of about 10 litres (Core Ultra 5 245K, RTX 5060 Ti with 16GB, 32GB of RAM) is already here, so running it costs mainly electricity. The post on [when a small language model earns its place](/insights/small-language-model-engineering-choice/) covers when a smaller model is worth using at all.
+
+The limits are real. With 16GB on the graphics card and 32GB of RAM, a large model has to be compressed to a low number of bits or pruned to fit, and speeds quoted for those versions do not describe the full-quality model. I have not measured heat or noise under load, and I do not know whether a local model is good enough to act as a reviewer. There are no speed or quality figures here because I have none.
+
+So a local pool does not replace a subscription. I would try the hardware I already own first, then decide whether another pool is worth buying.
+
 ## Checking in from your phone
 
 Each tool can be watched from a phone in two ways. Either the work stays on your computer and the phone is a window onto it, so the computer must stay on, or it runs in the vendor's cloud. This is from the vendors' documentation, read on 15 December 2026, with no hands-on test, and the features are still being rolled out.
@@ -178,6 +202,8 @@ Test scores: [Artificial Analysis coding-agent results](https://artificialanalys
 Antigravity: [Antigravity plans and usage limits](https://antigravity.google/docs/plans), [Antigravity plan changes and prices](https://antigravity.google/blog/changes-to-antigravity-plans/), [Antigravity feature overview](https://antigravity.google/docs/features), [Antigravity implementation plans](https://antigravity.google/docs/implementation-plan), [Antigravity artifacts](https://antigravity.google/docs/artifacts), [attaching video in the Antigravity CLI](https://antigravity.google/docs/cli/prompting), [Antigravity's image tool](https://antigravity.google/docs/hooks), [Antigravity voice mode](https://antigravity.google/docs/voice-mode), [Antigravity browser control](https://antigravity.google/docs/browser), [Antigravity sandbox](https://antigravity.google/docs/sandbox), [Antigravity permission presets](https://antigravity.google/docs/agent-settings), [Antigravity system requirements](https://antigravity.google/docs/getting-started), [Antigravity remote agents](https://antigravity.google/docs/remote-agents), [Antigravity remote control from a phone](https://antigravity.google/docs/remote-control), [Antigravity FAQ on supported regions](https://antigravity.google/docs/faq), [Antigravity terms](https://antigravity.google/terms), [Antigravity: working remotely](https://antigravity.google/docs/learn/working-remotely/)
 
 Claude Code: [Claude pricing](https://claude.com/pricing), [Claude Code platforms](https://code.claude.com/docs/en/platforms), [what Claude models accept](https://platform.claude.com/docs/en/models/overview), [Claude PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support), [Claude Code in Chrome](https://code.claude.com/docs/en/chrome), [Claude Code desktop and computer use](https://code.claude.com/docs/en/desktop), [Claude Code voice dictation](https://code.claude.com/docs/en/voice-dictation), [Claude Code permission modes](https://code.claude.com/docs/en/permission-modes), [Claude Code sandboxing](https://code.claude.com/docs/en/sandboxing), [Claude Code system requirements](https://code.claude.com/docs/en/setup), [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [Claude Code data usage](https://code.claude.com/docs/en/data-usage), [Anthropic supported countries](https://www.anthropic.com/supported-countries), [Claude Code Remote Control](https://code.claude.com/docs/en/remote-control), [Claude Code on mobile](https://code.claude.com/docs/en/mobile)
+
+Parallel tools, read on 25 December 2026: [Orca repository and README](https://github.com/stablyai/orca), [cmux repository and README](https://github.com/manaflow-ai/cmux)
 
 Codex: [ChatGPT and Codex pricing](https://learn.chatgpt.com/docs/pricing), [what GPT models accept](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [OpenAI file inputs and PDF](https://developers.openai.com/api/docs/guides/file-inputs), [Codex image generation](https://learn.chatgpt.com/docs/image-generation), [Codex voice](https://learn.chatgpt.com/docs/features/voice), [Codex in-app browser](https://learn.chatgpt.com/docs/browser), [Codex computer use](https://learn.chatgpt.com/docs/computer-use), [Codex sandboxing](https://learn.chatgpt.com/docs/sandboxing), [Codex permission modes](https://learn.chatgpt.com/docs/permission-modes), [Codex on Linux](https://learn.chatgpt.com/docs/linux/linux-app), [Codex cloud tasks](https://learn.chatgpt.com/docs/cloud), [Codex remote connections from a phone](https://learn.chatgpt.com/docs/remote-connections), [how OpenAI uses data to improve models](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance), [ChatGPT supported countries](https://help.openai.com/en/articles/7947663-chatgpt-supported-countries), [OpenAI services agreement](https://openai.com/policies/services-agreement/), [Codex remote connections](https://developers.openai.com/codex/remote-connections), [Codex on mobile](https://learn.chatgpt.com/docs/mobile), [Codex Cloud](https://developers.openai.com/codex/cloud), [OpenAI: Work with Codex from anywhere, 14 May 2026](https://openai.com/index/work-with-codex-from-anywhere/)
 
